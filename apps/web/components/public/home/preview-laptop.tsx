@@ -5,7 +5,7 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { prefersReducedMotion } from '@/lib/motion/reduced-motion';
 import { gsap, registerMotionPlugins } from '@/lib/motion/register';
 
-import { PortalScreen } from './portal-screen';
+import { SiteShowcase } from './site-showcase';
 
 /** Angles of the light streaks, spread round the laptop, with a stagger each. */
 const STREAKS = Array.from({ length: 26 }, (_, i) => ({
@@ -19,7 +19,7 @@ const STREAKS = Array.from({ length: 26 }, (_, i) => ({
  * green light drifting over the page, the header up top and a closed laptop
  * below it. As the reader scrolls the header lifts away, the lid opens, the
  * laptop rises to the middle and light streaks fly out past it; on the screen
- * a project moves in the portal (`PortalScreen`).
+ * the kinds of site we build play one after another (`SiteShowcase`).
  *
  * Built to stay smooth on a slow laptop, unlike the WebGL waves and the
  * scaled-up café site it replaced: no canvas, no filters, nothing animated
@@ -121,7 +121,7 @@ export function PreviewLaptop({ head }: { head: ReactNode }) {
           <div className="laptop-rig" data-lp-rig="">
             <div className="laptop-lid" data-lp-lid="">
               <div className="laptop-screen">
-                <PortalScreen />
+                <SiteShowcase />
               </div>
               <div className="laptop-back" />
             </div>

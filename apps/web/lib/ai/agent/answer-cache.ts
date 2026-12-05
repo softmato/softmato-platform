@@ -98,7 +98,10 @@ export function cacheable(events: AgentEvent[]): boolean {
   let text = false;
   for (const e of events) {
     if (e.type === 'error') return false;
-    if ((e.type === 'step' || e.type === 'tool_result') && !CACHEABLE_TOOLS.has(e.tool)) {
+    if (
+      (e.type === 'step' || e.type === 'tool_result') &&
+      !CACHEABLE_TOOLS.has(e.tool)
+    ) {
       return false;
     }
     if (e.type === 'tool_result' && !e.ok) return false;
@@ -127,7 +130,8 @@ export function createAnswerCache(options: {
     if (!v) {
       v = embed(key).catch(() => null);
       vectors.set(key, v);
-      if (vectors.size > 50) vectors.delete(vectors.keys().next().value as string);
+      if (vectors.size > 50)
+        vectors.delete(vectors.keys().next().value as string);
     }
     return v;
   };
@@ -142,7 +146,11 @@ export function createAnswerCache(options: {
       const users = turns.filter((t) => t.role === 'user');
       if (users.length !== 1) return null;
       const text = users[0]?.content ?? '';
-      if (!text.trim() || text.length > MAX_QUESTION_CHARS || PERSONAL.test(text)) {
+      if (
+        !text.trim() ||
+        text.length > MAX_QUESTION_CHARS ||
+        PERSONAL.test(text)
+      ) {
         return null;
       }
       const key = normalizeQuestion(text);
@@ -171,7 +179,9 @@ export function createAnswerCache(options: {
           best = e;
         }
       }
-      return best && score >= bar ? { events: best.events, how: 'meaning', score } : null;
+      return best && score >= bar
+        ? { events: best.events, how: 'meaning', score }
+        : null;
     },
 
     async store(question, events) {
@@ -179,7 +189,12 @@ export function createAnswerCache(options: {
       const kept = events.filter((e) => e.type !== 'done');
       const vector = await vectorFor(question);
       entries.delete(question);
-      entries.set(question, { key: question, vector, events: kept, storedAt: now() });
+      entries.set(question, {
+        key: question,
+        vector,
+        events: kept,
+        storedAt: now(),
+      });
       while (entries.size > MAX_ENTRIES) {
         entries.delete(entries.keys().next().value as string);
       }
@@ -191,7 +206,9 @@ export function createAnswerCache(options: {
 }
 
 /** Gemini embeddings, or null when there is no Gemini key. */
-export function geminiEmbedder(env: Record<string, string | undefined>): Embedder | null {
+export function geminiEmbedder(
+  env: Record<string, string | undefined>,
+): Embedder | null {
   const key = env.GEMINI_API_KEY || env.GOOGLE_GENERATIVE_AI_API_KEY;
   if (!key) return null;
   const model = env.GEMINI_EMBEDDING_MODEL || 'gemini-embedding-001';
@@ -230,7 +247,8 @@ export function sharedAnswerCache(
   const similarity = Number(env.AI_CACHE_SIMILARITY);
   shared = createAnswerCache({
     embed: geminiEmbedder(env),
-    ttlMs: (Number.isFinite(ttl) && ttl > 0 ? ttl : DEFAULT_TTL_MINUTES) * 60_000,
+    ttlMs:
+      (Number.isFinite(ttl) && ttl > 0 ? ttl : DEFAULT_TTL_MINUTES) * 60_000,
     ...(Number.isFinite(similarity) && similarity > 0 && similarity <= 1
       ? { similarity }
       : {}),

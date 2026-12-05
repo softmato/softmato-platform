@@ -10,14 +10,23 @@ import type { AgentEvent } from '@/lib/ai/agent/run';
 
 const servicesAnswer: AgentEvent[] = [
   { type: 'step', tool: 'list_services', label: 'Getting our services' },
-  { type: 'tool_result', tool: 'list_services', ok: true, data: { services: [] } },
+  {
+    type: 'tool_result',
+    tool: 'list_services',
+    ok: true,
+    data: { services: [] },
+  },
   { type: 'text', text: 'We build websites and apps.' },
   { type: 'done', provider: 'gemini:x' },
 ];
 
 // Fake embeddings: questions about services point one way, apps another.
 const embed: Embedder = async (text) =>
-  text.includes('service') ? [1, 0.05, 0] : text.includes('app') ? [0, 1, 0] : [0, 0, 1];
+  text.includes('service')
+    ? [1, 0.05, 0]
+    : text.includes('app')
+      ? [0, 1, 0]
+      : [0, 0, 1];
 
 describe('answer cache', () => {
   it('normalises case, punctuation and spaces', () => {
@@ -28,9 +37,9 @@ describe('answer cache', () => {
 
   it('only caches the first message, without personal details', () => {
     const cache = createAnswerCache({});
-    expect(cache.questionFor([{ role: 'user', content: 'Your services?' }])).toBe(
-      'your services',
-    );
+    expect(
+      cache.questionFor([{ role: 'user', content: 'Your services?' }]),
+    ).toBe('your services');
     expect(
       cache.questionFor([
         { role: 'user', content: 'hi' },
@@ -38,8 +47,12 @@ describe('answer cache', () => {
         { role: 'user', content: 'services?' },
       ]),
     ).toBeNull();
-    expect(cache.questionFor([{ role: 'user', content: 'mail me at a@b.com' }])).toBeNull();
-    expect(cache.questionFor([{ role: 'user', content: 'call 9801234567' }])).toBeNull();
+    expect(
+      cache.questionFor([{ role: 'user', content: 'mail me at a@b.com' }]),
+    ).toBeNull();
+    expect(
+      cache.questionFor([{ role: 'user', content: 'call 9801234567' }]),
+    ).toBeNull();
   });
 
   it('keeps read-only answers and refuses bookings, slots and failures', () => {
@@ -62,12 +75,16 @@ describe('answer cache', () => {
         { type: 'text', text: 'x' },
       ]),
     ).toBe(false);
-    expect(cacheable([{ type: 'tool_result', tool: 'get_plans', ok: true }])).toBe(false);
+    expect(
+      cacheable([{ type: 'tool_result', tool: 'get_plans', ok: true }]),
+    ).toBe(false);
   });
 
   it('answers the same question, and the same meaning, from the cache', async () => {
     const cache = createAnswerCache({ embed, similarity: 0.95 });
-    expect(await cache.store('what services do you offer', servicesAnswer)).toBe(true);
+    expect(
+      await cache.store('what services do you offer', servicesAnswer),
+    ).toBe(true);
 
     const exact = await cache.lookup('what services do you offer');
     expect(exact?.how).toBe('exact');

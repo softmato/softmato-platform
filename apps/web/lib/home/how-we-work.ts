@@ -67,6 +67,6 @@ export const OWN_PRODUCTS = [
 
 /** Bottom-right, where the reference puts a review score. */
 export const DIRECT_LINE = {
-  title: 'Straight to the engineer',
-  body: 'No account manager in between.',
+  title: 'Talk to the person building it',
+  body: 'Your messages go to your engineer.',
 } as const;

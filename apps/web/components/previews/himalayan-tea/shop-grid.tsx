@@ -17,7 +17,7 @@ export function ShopGrid() {
       <div
         role="group"
         aria-label="Filter by kind"
-        className="flex flex-wrap gap-2"
+        className="flex flex-wrap gap-x-6 gap-y-2 border-b border-[#1b1a17]/10"
       >
         {[null, ...KINDS].map((k) => (
           <button
@@ -26,17 +26,17 @@ export function ShopGrid() {
             aria-pressed={kind === k}
             onClick={() => setKind(k)}
             className={cn(
-              'h-9 rounded-full px-4 text-sm transition-colors',
+              '-mb-px h-10 border-b-2 text-sm transition-colors',
               kind === k
-                ? 'bg-[var(--ht-green)] text-[var(--ht-cream)]'
-                : 'bg-white text-[#1b1a17]/70 ring-1 ring-[#1b1a17]/10 hover:text-[#1b1a17]',
+                ? 'border-[var(--ht-ink)] font-medium text-[var(--ht-ink)]'
+                : 'border-transparent text-[#1b1a17]/55 hover:text-[#1b1a17]',
             )}
           >
             {k ?? 'All teas'}
           </button>
         ))}
       </div>
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         {shown.map((tea) => (
           <TeaCard key={tea.id} tea={tea} />
         ))}

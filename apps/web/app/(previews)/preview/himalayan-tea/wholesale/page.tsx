@@ -10,7 +10,7 @@ export default function HimalayanTeaWholesale() {
     <section className="mx-auto max-w-6xl px-5 pb-28 pt-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-medium text-[var(--ht-amber)]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--ht-ink)]/55">
             Wholesale
           </p>
           <h1 className="mt-1 font-[family-name:var(--font-tea)] text-[40px] leading-tight sm:text-[52px]">
@@ -21,7 +21,7 @@ export default function HimalayanTeaWholesale() {
             the tea company for your account.
           </p>
         </div>
-        <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm shadow-sm ring-1 ring-[#1b1a17]/8">
+        <p className="inline-flex items-center gap-2 rounded-sm bg-white px-4 py-2 text-sm ring-1 ring-[#1b1a17]/8">
           <BadgeCheck
             className="size-4 text-[var(--ht-leaf)]"
             aria-hidden="true"

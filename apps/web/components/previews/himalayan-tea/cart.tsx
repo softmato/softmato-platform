@@ -6,7 +6,7 @@ import { Check, Minus, Plus, ShoppingBag, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 import { TEAS, rupees, type Tea } from './catalogue';
-import { TeaTin } from './tea-tin';
+import { TeaPhoto } from './tea-photo';
 
 type Lines = Record<string, number>;
 
@@ -53,12 +53,12 @@ export function CartButton() {
     <button
       type="button"
       onClick={() => setOpen(true)}
-      className="relative grid size-10 place-items-center rounded-full bg-[var(--ht-green)] text-[var(--ht-cream)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--ht-amber)]/50"
+      className="relative grid size-10 place-items-center rounded-full text-[var(--ht-ink)] ring-1 ring-inset ring-[var(--ht-ink)]/20 transition-colors hover:ring-[var(--ht-ink)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--ht-amber)]/50"
       aria-label={`Basket, ${count} item${count === 1 ? '' : 's'}`}
     >
       <ShoppingBag className="size-[18px]" aria-hidden="true" />
       {count > 0 ? (
-        <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-[var(--ht-amber)] px-1 text-[11px] font-semibold text-white ring-2 ring-[var(--ht-cream)]">
+        <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-[var(--ht-ink)] px-1 text-[11px] font-semibold text-[var(--ht-cream)] ring-2 ring-[var(--ht-cream)]">
           {count}
         </span>
       ) : null}
@@ -90,10 +90,10 @@ export function AddToBasket({
         setAdded(true);
       }}
       className={cn(
-        'inline-flex h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--ht-amber)]/50',
+        'inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--ht-amber)]/50',
         added
-          ? 'bg-[var(--ht-amber)] text-white'
-          : 'bg-[var(--ht-green)] text-[var(--ht-cream)] hover:bg-[#173022]',
+          ? 'bg-[var(--ht-ink)] text-[var(--ht-cream)]'
+          : 'border border-[var(--ht-ink)]/25 text-[var(--ht-ink)] hover:border-[var(--ht-ink)]',
         className,
       )}
     >
@@ -168,7 +168,10 @@ export function CartDrawer() {
             <ul className="space-y-4">
               {items.map((tea) => (
                 <li key={tea.id} className="flex items-center gap-3">
-                  <TeaTin tea={tea} className="h-16 w-12 shrink-0" />
+                  <TeaPhoto
+                    tea={tea}
+                    className="h-16 w-12 shrink-0 rounded-sm"
+                  />
                   <div className="min-w-0 flex-1">
                     <p className="font-medium">{tea.name}</p>
                     <p className="text-xs text-[#1b1a17]/60">
@@ -212,7 +215,7 @@ export function CartDrawer() {
           {checkedOut ? (
             <p
               role="status"
-              className="mt-3 rounded-2xl bg-white p-3 text-[13px] leading-relaxed text-[#1b1a17]/80 shadow-sm"
+              className="mt-3 rounded-md bg-white p-3 text-[13px] leading-relaxed text-[#1b1a17]/80 shadow-sm"
             >
               In the finished shop this opens checkout with eSewa, Khalti,
               Fonepay or a card. This preview places no orders.
@@ -222,7 +225,7 @@ export function CartDrawer() {
             type="button"
             disabled={items.length === 0}
             onClick={() => setCheckedOut(true)}
-            className="mt-3 h-12 w-full rounded-full bg-[var(--ht-amber)] font-medium text-white transition-opacity hover:opacity-95 disabled:opacity-40"
+            className="mt-3 h-12 w-full rounded-sm bg-[var(--ht-ink)] font-medium text-[var(--ht-cream)] transition-opacity hover:opacity-95 disabled:opacity-40"
           >
             Checkout
           </button>

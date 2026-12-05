@@ -3,21 +3,11 @@
  * `.ht-root` so nothing here reaches Softmato's pages.
  */
 .ht-root {
-  --ht-green: #1f3d2b;
-  --ht-leaf: #3f6b45;
-  --ht-cream: #f7f1e6;
-  --ht-amber: #c8862a;
+  --ht-green: #24382a;
+  --ht-leaf: #4b6a4f;
+  --ht-cream: #f5f1e8;
+  --ht-amber: #8c5b2e;
   --ht-ink: #1b1a17;
-}
-
-.ht-drift {
-  animation: ht-drift 26s ease-in-out infinite alternate;
-}
-
-@keyframes ht-drift {
-  to {
-    transform: translateX(40px);
-  }
 }
 
 .ht-rise {
@@ -42,7 +32,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ht-drift,
   .ht-rise,
   .ht-reveal {
     animation: none;

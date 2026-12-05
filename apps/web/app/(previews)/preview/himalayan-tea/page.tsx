@@ -1,270 +1,252 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Flame,
-  Leaf,
-  Mountain,
-  PackageCheck,
-  Receipt,
-  Truck,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 import { TEAS } from '@/components/previews/himalayan-tea/catalogue';
-import { Hills } from '@/components/previews/himalayan-tea/hills';
 import { TeaCard } from '@/components/previews/himalayan-tea/tea-card';
-import { TeaTin } from '@/components/previews/himalayan-tea/tea-tin';
 
-const STEPS = [
-  {
-    icon: Leaf,
-    title: 'Picked by hand',
-    body: 'Two leaves and a bud, from bushes on the Ilam hillsides.',
-  },
-  {
-    icon: Flame,
-    title: 'Rolled and dried',
-    body: 'In the garden’s own factory, the same week it is picked.',
-  },
-  {
-    icon: PackageCheck,
-    title: 'Packed for you',
-    body: 'Sealed in tins in small batches, and on its way to you.',
-  },
+/**
+ * The sample client's home page, redesigned on photographs (founder,
+ * 2026-12-06: the drawn hills and tins read as AI-made). Every photo is the
+ * client's own, made in Google Flow and kept in `public/previews/himalayan-tea/`.
+ */
+const ART = '/previews/himalayan-tea';
+
+const FACTS = [
+  ['Three gardens', 'Ilam, Kanyam and Dhankuta, in the hills of Koshi.'],
+  [
+    'Packed the same week',
+    'Picked, rolled, dried and sealed in small batches.',
+  ],
+  ['Free valley delivery', 'Inside Kathmandu valley, on orders over Rs 2,000.'],
 ];
 
-const GARDEN_SKY = [
-  'linear-gradient(160deg,#9db88f,#3f6b45)',
-  'linear-gradient(160deg,#bccf9c,#58803c)',
-  'linear-gradient(160deg,#b3c6c3,#2b6f73)',
+const STEPS = [
+  [
+    'Picked by hand',
+    'Two leaves and a bud, from bushes on the Ilam hillsides.',
+  ],
+  [
+    'Rolled and dried',
+    'In the garden’s own factory, the same week it is picked.',
+  ],
+  ['Packed for you', 'Sealed in small batches, and on its way to you.'],
 ];
 
 const GARDENS = [
   {
     name: 'Ilam',
+    photo: 'garden-ilam',
     line: 'Nepal’s oldest tea district, and home to most of our black teas.',
   },
   {
     name: 'Kanyam',
+    photo: 'garden-kanyam',
     line: 'Rolling estates on the ridge road, known for bright green teas.',
   },
   {
     name: 'Dhankuta',
-    line: 'Higher and cooler — slow-grown leaf for our oolong.',
+    photo: 'garden-dhankuta',
+    line: 'Higher and cooler, in the cloud. Slow-grown leaf for our oolong.',
   },
 ];
 
+const label =
+  'text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--ht-ink)]/55';
+const heading =
+  'font-[family-name:var(--font-tea)] text-[34px] leading-[1.08] tracking-tight sm:text-[44px]';
+
 export default function HimalayanTeaHome() {
   const featured = TEAS.filter((t) => t.featured);
-  const [a, b, c] = featured;
 
   return (
     <>
-      <section className="relative isolate overflow-hidden">
-        <Hills />
-        <div className="relative mx-auto grid min-h-[34rem] max-w-6xl items-start gap-8 px-5 pb-56 pt-14 sm:min-h-[40rem] sm:pt-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-          <div className="ht-rise">
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-[var(--ht-leaf)] ring-1 ring-[var(--ht-leaf)]/15 backdrop-blur">
-              <Mountain className="size-3.5" aria-hidden="true" />
-              Single-estate tea from eastern Nepal
-            </p>
-            <h1 className="mt-5 max-w-[14ch] font-[family-name:var(--font-tea)] text-[44px] leading-[1.02] tracking-tight sm:text-[64px]">
-              Tea from the hills, packed the week it’s picked.
-            </h1>
-            <p className="mt-5 max-w-[46ch] text-[16px] leading-relaxed text-[#1b1a17]/70">
-              First and second flush, green, oolong and chai — straight from the
-              gardens of Ilam, Kanyam and Dhankuta.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/shop"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-[var(--ht-green)] px-6 font-medium text-[var(--ht-cream)] shadow-lg shadow-[#1f3d2b]/25 transition-transform hover:-translate-y-0.5"
-              >
-                Shop the teas
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/wholesale"
-                className="inline-flex h-12 items-center rounded-full bg-white/80 px-6 font-medium ring-1 ring-[#1b1a17]/10 backdrop-blur transition-colors hover:bg-white"
-              >
-                Wholesale price list
-              </Link>
-            </div>
+      <section className="relative isolate flex min-h-[38rem] items-end overflow-hidden sm:min-h-[44rem]">
+        <Image
+          src={`${ART}/hero.webp`}
+          alt="A tea picker on the terraces of an Ilam garden at sunrise"
+          fill
+          priority
+          sizes="100vw"
+          className="-z-10 object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(16,20,15,0.72),rgba(16,20,15,0.15)_55%,transparent)]"
+        />
+        <div className="ht-rise mx-auto w-full max-w-6xl px-5 pb-14 text-[var(--ht-cream)] sm:pb-20">
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--ht-cream)]/75">
+            Single-estate tea from eastern Nepal
+          </p>
+          <h1 className="mt-4 max-w-[15ch] font-[family-name:var(--font-tea)] text-[44px] leading-[1.02] tracking-tight sm:text-[68px]">
+            Tea from the hills, packed the week it’s picked.
+          </h1>
+          <p className="mt-5 max-w-[44ch] text-[16px] leading-relaxed text-[var(--ht-cream)]/80">
+            First and second flush, green, oolong and chai, straight from the
+            gardens of Ilam, Kanyam and Dhankuta.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/shop"
+              className="inline-flex h-12 items-center gap-2 rounded-sm bg-[var(--ht-cream)] px-6 font-medium text-[var(--ht-ink)] transition-opacity hover:opacity-90"
+            >
+              Shop the teas
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/wholesale"
+              className="inline-flex h-12 items-center rounded-sm px-6 font-medium ring-1 ring-inset ring-[var(--ht-cream)]/50 transition-colors hover:bg-[var(--ht-cream)]/10"
+            >
+              Wholesale price list
+            </Link>
           </div>
-
-          {a && b && c ? (
-            <div aria-hidden="true" className="relative hidden h-80 lg:block">
-              <TeaTin
-                tea={b}
-                className="ht-rise absolute left-[8%] top-16 h-56 w-auto -rotate-6 [animation-delay:150ms]"
-              />
-              <TeaTin
-                tea={a}
-                className="ht-rise absolute left-[34%] top-2 h-72 w-auto [animation-delay:60ms]"
-              />
-              <TeaTin
-                tea={c}
-                className="ht-rise absolute left-[62%] top-20 h-52 w-auto rotate-6 [animation-delay:240ms]"
-              />
-            </div>
-          ) : null}
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-20">
+      <section className="border-b border-[var(--ht-ink)]/10">
+        <dl className="mx-auto grid max-w-6xl gap-6 px-5 py-10 sm:grid-cols-3 sm:gap-0">
+          {FACTS.map(([term, line], i) => (
+            <div
+              key={term}
+              className={
+                i > 0
+                  ? 'sm:border-l sm:border-[var(--ht-ink)]/10 sm:pl-8'
+                  : 'sm:pr-8'
+              }
+            >
+              <dt className="font-[family-name:var(--font-tea)] text-xl">
+                {term}
+              </dt>
+              <dd className="mt-1 text-sm leading-relaxed text-[var(--ht-ink)]/60">
+                {line}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-20 sm:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-medium text-[var(--ht-amber)]">
-              This season
-            </p>
-            <h2 className="mt-1 font-[family-name:var(--font-tea)] text-[36px] leading-tight sm:text-[44px]">
-              Teas we are proud of
-            </h2>
+            <p className={label}>This season</p>
+            <h2 className={`mt-2 ${heading}`}>Teas we are proud of</h2>
           </div>
           <Link
             href="/shop"
-            className="inline-flex items-center gap-1.5 font-medium text-[var(--ht-green)] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
           >
             See all eight
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((tea) => (
             <TeaCard key={tea.id} tea={tea} />
           ))}
         </div>
       </section>
 
-      <section className="bg-white/60 py-20">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className="font-[family-name:var(--font-tea)] text-[36px] leading-tight sm:text-[44px]">
-            From garden to cup
-          </h2>
-          <ol className="mt-10 grid gap-6 sm:grid-cols-3">
-            {STEPS.map(({ icon: Icon, title, body }, i) => (
-              <li
-                key={title}
-                className="ht-reveal relative rounded-[28px] bg-[var(--ht-cream)] p-6 ring-1 ring-[#1b1a17]/6"
-              >
-                <span className="absolute right-6 top-5 font-[family-name:var(--font-tea)] text-5xl text-[#1b1a17]/8">
-                  {i + 1}
-                </span>
-                <span className="grid size-12 place-items-center rounded-2xl bg-[var(--ht-green)] text-[#c9e3b1]">
-                  <Icon className="size-6" aria-hidden="true" />
-                </span>
-                <p className="mt-5 text-lg font-semibold">{title}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#1b1a17]/65">
-                  {body}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <div className="ht-reveal relative overflow-hidden rounded-[36px] bg-[#16301f] px-7 py-12 text-[#e9e2d2] sm:px-12">
-          <div
-            aria-hidden="true"
-            className="absolute -right-20 -top-24 size-80 rounded-full bg-[var(--ht-amber)]/25 blur-3xl"
-          />
-          <div className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
-            <div>
-              <p className="text-sm font-medium text-[#c9e3b1]">
-                For cafés, hotels and shops
-              </p>
-              <h2 className="mt-2 max-w-[18ch] font-[family-name:var(--font-tea)] text-[36px] leading-tight text-white sm:text-[44px]">
-                Your own price list, ordered by the carton.
-              </h2>
-              <ul className="mt-6 space-y-2.5 text-sm text-[#e9e2d2]/80">
-                <li className="flex items-center gap-2.5">
-                  <Receipt
-                    className="size-4 text-[#c9e3b1]"
-                    aria-hidden="true"
-                  />{' '}
-                  Invoices with your PAN and VAT
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Truck className="size-4 text-[#c9e3b1]" aria-hidden="true" />{' '}
-                  Delivered across Nepal in 3–5 days
-                </li>
-              </ul>
-              <Link
-                href="/wholesale"
-                className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-[var(--ht-amber)] px-6 font-medium text-white transition-transform hover:-translate-y-0.5"
-              >
-                Open the wholesale page
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <div
-              aria-hidden="true"
-              className="hidden grid-cols-3 gap-3 lg:grid"
-            >
-              {TEAS.slice(0, 6).map((tea) => (
-                <div
-                  key={tea.id}
-                  className="grid size-24 place-items-center rounded-2xl bg-white/6 ring-1 ring-white/10"
+      <section className="bg-[#ece6da]">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16">
+          <div className="ht-reveal overflow-hidden rounded-sm">
+            <Image
+              src={`${ART}/hands.webp`}
+              alt="A picker’s hands taking two leaves and a bud"
+              width={1376}
+              height={768}
+              sizes="(min-width: 1024px) 560px, 100vw"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <div>
+            <p className={label}>How it is made</p>
+            <h2 className={`mt-2 ${heading}`}>From garden to cup</h2>
+            <ol className="mt-8 border-t border-[var(--ht-ink)]/15">
+              {STEPS.map(([title, body], i) => (
+                <li
+                  key={title}
+                  className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-2 border-b border-[var(--ht-ink)]/15 py-5"
                 >
-                  <TeaTin tea={tea} className="h-16 w-auto" />
-                </div>
+                  <span className="font-[family-name:var(--font-tea)] text-lg text-[var(--ht-ink)]/40 tabular-nums">
+                    0{i + 1}
+                  </span>
+                  <div>
+                    <p className="font-medium">{title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--ht-ink)]/65">
+                      {body}
+                    </p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </div>
       </section>
 
-      <section id="gardens" className="scroll-mt-24 pb-24">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className="font-[family-name:var(--font-tea)] text-[36px] leading-tight sm:text-[44px]">
-            Our gardens
-          </h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
-            {GARDENS.map((garden, i) => (
-              <article
-                key={garden.name}
-                className="ht-reveal overflow-hidden rounded-[28px] bg-white ring-1 ring-[#1b1a17]/6"
-              >
-                <svg
-                  viewBox="0 0 300 110"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  className="block h-28 w-full"
-                  style={{ background: GARDEN_SKY[i] }}
-                >
-                  <path
-                    d="M0 58 60 30l40 22 55-34 50 30 45-18 50 26v54H0Z"
-                    fill="#fff"
-                    opacity="0.18"
-                  />
-                  <path
-                    d="M0 80c60-22 120-6 180-20s90-4 120 4v46H0Z"
-                    fill="#000"
-                    opacity="0.14"
-                  />
-                  {[0, 1, 2].map((row) => (
-                    <path
-                      key={row}
-                      d={`M-10 ${88 + row * 9}C90 ${80 + row * 9} 200 ${92 + row * 9} 310 ${84 + row * 9}`}
-                      fill="none"
-                      stroke="#000"
-                      strokeOpacity="0.18"
-                      strokeWidth="5"
-                      strokeDasharray="1 9"
-                      strokeLinecap="round"
-                    />
-                  ))}
-                </svg>
-                <div className="p-6">
-                  <p className="font-[family-name:var(--font-tea)] text-2xl">
-                    {garden.name}
-                  </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#1b1a17]/65">
-                    {garden.line}
-                  </p>
-                </div>
-              </article>
-            ))}
+      <section
+        id="gardens"
+        className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:py-24"
+      >
+        <p className={label}>Where it grows</p>
+        <h2 className={`mt-2 ${heading}`}>Our gardens</h2>
+        <div className="mt-12 grid gap-8 sm:grid-cols-3">
+          {GARDENS.map((garden) => (
+            <article key={garden.name} className="ht-reveal">
+              <div className="overflow-hidden rounded-sm">
+                <Image
+                  src={`${ART}/${garden.photo}.webp`}
+                  alt={`Tea bushes in ${garden.name}`}
+                  width={1376}
+                  height={768}
+                  sizes="(min-width: 640px) 360px, 100vw"
+                  className="aspect-[4/5] w-full object-cover"
+                />
+              </div>
+              <p className="mt-4 font-[family-name:var(--font-tea)] text-2xl">
+                {garden.name}
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--ht-ink)]/65">
+                {garden.line}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-[var(--ht-green)] text-[var(--ht-cream)]">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+          <div>
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--ht-cream)]/60">
+              For cafés, hotels and shops
+            </p>
+            <h2 className="mt-2 max-w-[16ch] font-[family-name:var(--font-tea)] text-[34px] leading-[1.08] tracking-tight sm:text-[44px]">
+              Your own price list, ordered by the carton.
+            </h2>
+            <ul className="mt-8 border-t border-[var(--ht-cream)]/15 text-sm">
+              <li className="border-b border-[var(--ht-cream)]/15 py-3.5 text-[var(--ht-cream)]/80">
+                Invoices with your PAN and VAT
+              </li>
+              <li className="border-b border-[var(--ht-cream)]/15 py-3.5 text-[var(--ht-cream)]/80">
+                Delivered across Nepal in 3–5 days
+              </li>
+            </ul>
+            <Link
+              href="/wholesale"
+              className="mt-8 inline-flex h-12 items-center gap-2 rounded-sm bg-[var(--ht-cream)] px-6 font-medium text-[var(--ht-ink)] transition-opacity hover:opacity-90"
+            >
+              Open the wholesale page
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="ht-reveal overflow-hidden rounded-sm">
+            <Image
+              src={`${ART}/cafe.webp`}
+              alt="Tea being poured at a café counter in Kathmandu"
+              width={1376}
+              height={768}
+              sizes="(min-width: 1024px) 600px, 100vw"
+              className="aspect-[4/3] w-full object-cover"
+            />
           </div>
         </div>
       </section>

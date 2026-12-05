@@ -7,7 +7,9 @@ export const metadata: Metadata = { title: 'Shop' };
 export default function HimalayanTeaShop() {
   return (
     <section className="mx-auto max-w-6xl px-5 pb-28 pt-12">
-      <p className="text-sm font-medium text-[var(--ht-amber)]">The shop</p>
+      <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--ht-ink)]/55">
+        The shop
+      </p>
       <h1 className="mt-1 font-[family-name:var(--font-tea)] text-[40px] leading-tight sm:text-[52px]">
         All our teas
       </h1>

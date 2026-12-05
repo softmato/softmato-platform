@@ -299,10 +299,6 @@
     }
   }
 
-  .showcase--bare {
-    border-radius: 0;
-  }
-
   .showcase__chrome {
     display: flex;
     align-items: center;

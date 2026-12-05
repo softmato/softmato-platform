@@ -6,7 +6,7 @@ import { CircleCheckBig, Minus, Plus } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 import { TEAS, rupees } from './catalogue';
-import { TeaTin } from './tea-tin';
+import { TeaPhoto } from './tea-photo';
 
 /** The minimum a wholesale order may be — the sample client asked for this in their portal thread. */
 const MINIMUM_CARTONS = 10;
@@ -35,7 +35,7 @@ export function WholesaleOrder() {
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-      <div className="overflow-hidden rounded-[28px] bg-white shadow-[0_20px_40px_-30px_rgba(27,26,23,0.4)] ring-1 ring-[#1b1a17]/6">
+      <div className="overflow-hidden rounded-md bg-white ring-1 ring-[#1b1a17]/6">
         <div className="hidden grid-cols-[minmax(0,1fr)_7rem_7rem_8.5rem] gap-4 border-b border-[#1b1a17]/8 px-5 py-3 text-xs font-medium uppercase tracking-wider text-[#1b1a17]/50 md:grid">
           <span>Tea</span>
           <span className="text-right">Retail / tin</span>
@@ -58,7 +58,10 @@ export function WholesaleOrder() {
                 )}
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <TeaTin tea={tea} className="h-12 w-9 shrink-0" />
+                  <TeaPhoto
+                    tea={tea}
+                    className="h-12 w-10 shrink-0 rounded-sm"
+                  />
                   <div className="min-w-0">
                     <p className="truncate font-medium">{tea.name}</p>
                     <p className="text-xs text-[#1b1a17]/55">
@@ -103,7 +106,7 @@ export function WholesaleOrder() {
         </ul>
       </div>
 
-      <aside className="rounded-[28px] bg-[#16301f] p-6 text-[#e9e2d2] shadow-xl lg:sticky lg:top-24">
+      <aside className="rounded-md bg-[var(--ht-green)] p-6 text-[#e9e2d2] lg:sticky lg:top-24">
         <p className="font-[family-name:var(--font-tea)] text-2xl">
           Order summary
         </p>
@@ -128,7 +131,7 @@ export function WholesaleOrder() {
 
         <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/10">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#c9e3b1] to-[var(--ht-amber)] transition-[width] duration-500"
+            className="h-full rounded-full bg-[var(--ht-cream)] transition-[width] duration-500"
             style={{
               width: `${Math.min(100, (total / MINIMUM_CARTONS) * 100)}%`,
             }}
@@ -158,7 +161,7 @@ export function WholesaleOrder() {
           type="button"
           disabled={short > 0}
           onClick={() => setSent(true)}
-          className="mt-5 h-12 w-full rounded-full bg-[var(--ht-amber)] font-medium text-white transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-white/45"
+          className="mt-5 h-12 w-full rounded-sm bg-[var(--ht-cream)] font-medium text-[var(--ht-ink)] transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-white/45"
         >
           Send order
         </button>

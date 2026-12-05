@@ -185,7 +185,6 @@
       animation: laptop-bob 6s ease-in-out infinite alternate;
     }
 
-
     .laptop-floats > li:nth-child(1) {
       left: 3vw;
       top: 30svh;
@@ -272,8 +271,7 @@
         #0000 calc(var(--radius) + 0.5px)
       ),
       radial-gradient(
-        circle at calc(100% - var(--notch-width) - var(--radius))
-          var(--radius),
+        circle at calc(100% - var(--notch-width) - var(--radius)) var(--radius),
         #000 calc(var(--radius) - 0.5px),
         #0000 calc(var(--radius) + 0.5px)
       ),
@@ -410,20 +408,33 @@
     animation-delay: calc(var(--i) * 3s - 0.5s);
   }
 
+  /*
+   * No blank page between sites: the next slide fades in on top (z-index 3)
+   * while the one before stays fully drawn underneath, and only drops out
+   * once it is covered.
+   */
   @keyframes showcase-cycle {
     0% {
+      z-index: 3;
       opacity: 0;
-      transform: translateY(2.5%) scale(0.985);
+      transform: translateY(1.5%);
     }
-    2%,
-    12.5% {
+    2.5% {
+      z-index: 3;
       opacity: 1;
       transform: none;
     }
-    14.5%,
+    3%,
+    15% {
+      z-index: 2;
+      opacity: 1;
+      transform: none;
+    }
+    15.6%,
     100% {
+      z-index: 1;
       opacity: 0;
-      transform: translateY(-2%);
+      transform: none;
     }
   }
 
@@ -786,246 +797,6 @@
     margin-inline: auto;
   }
 
-  /* --- Shared bits of the newer slides --- */
-  .site__stage {
-    position: relative;
-    height: 26cqw;
-  }
-
-  .site__chip {
-    position: absolute;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.3cqw;
-    padding: 1.1cqw 1.5cqw;
-    border-radius: 1.1cqw;
-    font-size: 1.1cqw;
-    color: #5b6b65;
-    background: #fff;
-    box-shadow: 0 1.2cqw 3cqw -1cqw rgba(4, 18, 13, 0.35);
-  }
-
-  .site__chip b {
-    font-size: 2cqw;
-    color: #0f1a16;
-  }
-
-  .site__chip--a {
-    --k: 5;
-    left: -3cqw;
-    bottom: 2.4cqw;
-  }
-
-  .site__chip--b {
-    --k: 8;
-    right: -2cqw;
-    top: 2cqw;
-  }
-
-  .site__card--dark {
-    color: #eaffc2;
-    background: #0d3b2e !important;
-  }
-
-  /* Agency: deep teal and lime. */
-  .site--agency {
-    --site-accent: #b8f53d;
-    --site-on-accent: #0d3b2e;
-    --site-card: #fff;
-    padding-top: 0;
-    color: #0d3b2e;
-    background: linear-gradient(160deg, #f4fbf2, #e3f7da 70%, #f7f4ec);
-  }
-
-  .site__topbar {
-    display: flex;
-    justify-content: space-between;
-    margin: 0 -3.2cqw;
-    padding: 0.8cqw 3.2cqw;
-    font-size: 1cqw;
-    color: #d8ffb0;
-    background: #0d3b2e;
-  }
-
-  .site--agency .site__kicker {
-    color: #0d3b2e;
-  }
-
-  .site--agency .site__card i {
-    background: #b8f53d;
-  }
-
-  /* AI growth SaaS: warm orange over our mountains. */
-  .site--growth {
-    --site-accent: #f97316;
-    padding-bottom: 0;
-    background: linear-gradient(to bottom, #fbfaf8 40%, #fde3cf);
-  }
-
-  .site--growth h4 {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-
-  .site__ridge {
-    position: relative;
-    flex: 1;
-    min-height: 0;
-    margin: 0 -3.2cqw;
-    mask-image: linear-gradient(to bottom, transparent, #000 35%);
-  }
-
-  .site__ridge .site__chip--a {
-    left: 14cqw;
-    top: 3cqw;
-    bottom: auto;
-  }
-
-  .site__ridge .site__chip--b {
-    right: 14cqw;
-    top: 6cqw;
-  }
-
-  /* Trading board: dark navy, green and red candles. */
-  .site--trade {
-    flex-direction: row;
-    gap: 0;
-    padding: 0;
-    color: #dfe6ff;
-    background: #12142b;
-  }
-
-  .site--trade .site__side {
-    background: #0c0e20;
-  }
-
-  .site--trade .site__side [data-on] {
-    color: #fff;
-    background: #4f6ef7;
-  }
-
-  .site__ticker {
-    display: flex;
-    gap: 3cqw;
-    padding: 1.4cqw 1.8cqw;
-    border-radius: 1cqw;
-    font-size: 1.1cqw;
-    color: #8b93c9;
-    background: #181b38;
-  }
-
-  .site__ticker span {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3cqw;
-  }
-
-  .site__ticker b {
-    font-size: 1.5cqw;
-    color: #dfe6ff;
-  }
-
-  .site__ticker span:first-child b {
-    color: #34d399;
-  }
-
-  .site__ticker .is-down {
-    color: #f87171 !important;
-  }
-
-  .site__chart {
-    position: relative;
-    display: flex;
-    flex: 1;
-    gap: 0.5cqw;
-    min-height: 0;
-    padding: 1.4cqw;
-    border-radius: 1cqw;
-    background: #181b38;
-  }
-
-  .site__chart i {
-    position: relative;
-    flex: 1;
-    height: 100%;
-  }
-
-  .site__chart i::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: var(--y);
-    height: var(--h);
-    border-radius: 0.2cqw;
-    background: #f87171;
-    transform-origin: 50% 100%;
-    animation: site-candle 24s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
-    animation-delay: calc(var(--t) + 0.3s + var(--c) * 0.03s);
-  }
-
-  .site__chart i[data-up]::before {
-    background: #34d399;
-  }
-
-  @keyframes site-candle {
-    0% {
-      opacity: 0;
-      transform: scaleY(0);
-    }
-    3%,
-    100% {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  .site__orders {
-    display: flex;
-    gap: 1.4cqw;
-    font-size: 1.2cqw;
-  }
-
-  .site__orders span {
-    flex: 1;
-    padding: 1.2cqw 1.6cqw;
-    border-radius: 1cqw;
-    background: #181b38;
-  }
-
-  .site__orders em {
-    font-style: normal;
-    font-weight: 700;
-    color: #34d399;
-  }
-
-  .site__orders em[data-sell] {
-    color: #f87171;
-  }
-
-  /* Fintech: mint light, black buttons. */
-  .site--fintech {
-    --site-accent: #0a0a0a;
-    background: linear-gradient(160deg, #e6f7f3, #fff 60%);
-  }
-
-  .site--fintech .site__hero .site__stage .site__photo {
-    border-radius: 50% 50% 1.4cqw 1.4cqw;
-  }
-
-  .site__ctas {
-    display: flex;
-    gap: 1cqw;
-  }
-
-  .site__cta--ghost {
-    color: #0a0a0a;
-    background: #fff;
-    box-shadow: inset 0 0 0 1px #d6dedb;
-  }
-
   .site__stats {
     display: flex;
     flex-direction: column;
@@ -1158,11 +929,7 @@
   .site__grid > *,
   .site__kpis > *,
   .site__table > *,
-  .site__side > *,
-  .site__stage > *,
-  .site__ridge > *,
-  .site__ticker > *,
-  .site__orders > * {
+  .site__side > * {
     animation: site-up 24s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
     animation-delay: calc(var(--t) + 0.15s + var(--k, 0) * 0.09s);
   }
@@ -1198,19 +965,16 @@
     --k: 6;
   }
 
-  .site > .site__bg,
-  .site__ridge > .site__bg {
+  .site > .site__bg {
     animation: none;
   }
 
   @keyframes site-up {
     0% {
-      opacity: 0;
-      transform: translateY(2cqw);
+      transform: translateY(1.6cqw);
     }
     4.5%,
     100% {
-      opacity: 1;
       transform: none;
     }
   }

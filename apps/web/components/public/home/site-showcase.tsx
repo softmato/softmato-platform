@@ -1,6 +1,10 @@
-import { Fragment } from 'react';
-
 import { ProviderMark } from '@/components/brand/provider-mark';
+
+import { Photo, Title } from './showcase/parts';
+import { AgencySite } from './showcase/site-agency';
+import { FintechSite } from './showcase/site-fintech';
+import { GrowthSite } from './showcase/site-growth';
+import { TradingSite } from './showcase/site-trading';
 
 /**
  * What the laptop in the client-portal chapter shows: the kinds of site we
@@ -26,14 +30,6 @@ const SLIDES = [
   { key: 'fintech', url: 'paisa.softmato.com', Site: FintechSite },
   { key: 'software', url: 'stockpilot.softmato.com', Site: SoftwareSite },
 ] as const;
-
-/** Candles for the trading board: a made-up walk, fixed so SSR matches. */
-const CANDLES = Array.from({ length: 34 }, (_, i) => {
-  const base = 12 + i * 1.7 + Math.sin(i * 0.9) * 10 + Math.sin(i * 2.3) * 5;
-  const up = Math.sin(i * 1.7) > -0.2;
-  const body = 8 + ((i * 7) % 12);
-  return { y: Math.round(base), h: body, up };
-});
 
 export function SiteShowcase() {
   return (
@@ -65,31 +61,6 @@ export function SiteShowcase() {
         </span>
       </div>
     </div>
-  );
-}
-
-/** A photo in a clipping frame, so it can drift in (scale) without spilling. */
-function Photo({ src, className }: { src: string; className?: string }) {
-  return (
-    <span className={className}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" loading="lazy" decoding="async" />
-    </span>
-  );
-}
-
-/** A headline whose words rise out of a mask, one after another. */
-function Title({ text }: { text: string }) {
-  return (
-    <h4>
-      {text.split(' ').map((w, i) => (
-        <Fragment key={i}>
-          <span className="site__w">
-            <span style={{ '--w': i } as React.CSSProperties}>{w}</span>
-          </span>{' '}
-        </Fragment>
-      ))}
-    </h4>
   );
 }
 
@@ -151,7 +122,10 @@ function StoreSite() {
         ].map(([k, n, p]) => (
           <span key={k} className="site__product">
             {/* Product shots made in Google Flow (2026-12-06). */}
-            <Photo src={`/home/photos/kapada-${k}.webp`} className="site__shot" />
+            <Photo
+              src={`/home/photos/kapada-${k}.webp`}
+              className="site__shot"
+            />
             <span>{n}</span>
             <b>{p}</b>
           </span>
@@ -236,173 +210,6 @@ function SoftwareSite() {
               <i>{s === 'low' ? 'Reorder' : 'In stock'}</i>
             </span>
           ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function AgencySite() {
-  return (
-    <div className="site site--agency">
-      <p className="site__topbar">
-        <span>Talk to us · 01-5550167</span>
-        <span>Sun – Fri 10:00 – 18:00</span>
-      </p>
-      <nav className="site__nav">
-        <b>Brightside</b>
-        <span>About</span>
-        <span>Services</span>
-        <span>Work</span>
-        <em>Start a campaign</em>
-      </nav>
-      <div className="site__hero">
-        <div>
-          <p className="site__kicker">Marketing agency</p>
-          <Title text="Get Kathmandu talking about your brand." />
-          <em className="site__cta">See our work</em>
-        </div>
-        <div className="site__stage">
-          <Photo src="/home/photos/team.webp" className="site__photo" />
-          <span className="site__chip site__chip--a">
-            Campaigns live<b>32</b>
-          </span>
-          <span className="site__chip site__chip--b">
-            Reach this month<b>+48%</b>
-          </span>
-        </div>
-      </div>
-      <div className="site__row">
-        <span className="site__card">
-          <i />
-          Social media
-        </span>
-        <span className="site__card">
-          <i />
-          Brand design
-        </span>
-        <span className="site__card site__card--dark">
-          <i />
-          Business growth
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function GrowthSite() {
-  return (
-    <div className="site site--growth">
-      <nav className="site__nav">
-        <b>✦ Bazaar AI</b>
-        <span>Features</span>
-        <span>Pricing</span>
-        <span>Resources</span>
-        <em>Get in touch</em>
-      </nav>
-      <div className="site__hero site__hero--center">
-        <Title text="Grow your online store with AI that never sleeps." />
-        <p className="site__lede">
-          Track sales, fix weak pages and bring in buyers, from one dashboard.
-        </p>
-        <em className="site__cta">Start free trial</em>
-      </div>
-      <div className="site__ridge">
-        <Photo src="/home/photos/himalaya-kathmandu.webp" className="site__bg" />
-        <span className="site__chip site__chip--a">
-          Total sales<b>NPR 12.4L</b>
-        </span>
-        <span className="site__chip site__chip--b">
-          AI insight<b>+15% checkout</b>
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function TradingSite() {
-  return (
-    <div className="site site--trade">
-      <aside className="site__side">
-        <b>Tradeboard</b>
-        {['Markets', 'Trading', 'Wallet', 'Portfolio', 'Swap'].map((t, i) => (
-          <span key={t} data-on={i === 1 ? '' : undefined}>
-            {t}
-          </span>
-        ))}
-      </aside>
-      <div className="site__app">
-        <div className="site__ticker">
-          <span>
-            <b>NEPSE</b> 2,748.35
-          </span>
-          <span>
-            24h<b className="is-down">−0.44%</b>
-          </span>
-          <span>
-            High / Low<b>2,771 / 2,735</b>
-          </span>
-          <span>
-            Volume<b>3.35 Ar</b>
-          </span>
-        </div>
-        <div className="site__chart">
-          {CANDLES.map((c, i) => (
-            <i
-              key={i}
-              data-up={c.up ? '' : undefined}
-              style={
-                {
-                  '--y': `${c.y}%`,
-                  '--h': `${c.h}%`,
-                  '--c': i,
-                } as React.CSSProperties
-              }
-            />
-          ))}
-        </div>
-        <div className="site__orders">
-          <span>
-            NABIL <em>Buy</em> 120 @ 512
-          </span>
-          <span>
-            NTC <em data-sell="">Sell</em> 40 @ 890
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function FintechSite() {
-  return (
-    <div className="site site--fintech">
-      <nav className="site__nav">
-        <b>◎ Paisa</b>
-        <span>Business</span>
-        <span>Pricing</span>
-        <span>Features</span>
-        <em>Sign up</em>
-      </nav>
-      <div className="site__hero">
-        <div>
-          <Title text="Take control of your business money." />
-          <p className="site__lede">
-            Take payments, track spending and see every rupee in one place.
-          </p>
-          <span className="site__ctas">
-            <em className="site__cta">Get started</em>
-            <em className="site__cta site__cta--ghost">See details</em>
-          </span>
-        </div>
-        <div className="site__stage">
-          <Photo src="/home/photos/qr-payment.webp" className="site__photo" />
-          <span className="site__chip site__chip--a">
-            Balance<b>NPR 1,55,600</b>
-          </span>
-          <span className="site__chip site__chip--b">
-            Paid by QR today<b>86</b>
-          </span>
         </div>
       </div>
     </div>

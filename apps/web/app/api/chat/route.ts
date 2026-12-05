@@ -1,3 +1,4 @@
+import { sharedAnswerCache } from '@/lib/ai/agent/answer-cache';
 import { runAgent, type AgentEvent, type ChatTurn } from '@/lib/ai/agent/run';
 import { providersFromEnv } from '@/lib/ai/agent/llm';
 import { databaseStore } from '@/lib/ai/agent/store';
@@ -55,28 +56,52 @@ export async function POST(req: Request) {
   const encoder = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
-      const emit = (event: AgentEvent) =>
+      const send = (event: AgentEvent) =>
         controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
 
+      // A first question asked before (in any words) is answered from the
+      // cache instead of the model. See lib/ai/agent/answer-cache.ts.
+      const cache = sharedAnswerCache();
+      const question = cache?.questionFor(turns) ?? null;
+
       try {
+        if (cache && question) {
+          const hit = await cache.lookup(question).catch(() => null);
+          if (hit) {
+            for (const event of hit.events) send(event);
+            send({ type: 'done', provider: `cache:${hit.how}` });
+            return;
+          }
+        }
+
+        const seen: AgentEvent[] = [];
+        const emit = (event: AgentEvent) => {
+          seen.push(event);
+          send(event);
+        };
         await runAgent(turns, ctx, providersFromEnv(), emit);
+        if (cache && question) {
+          await cache.store(question, seen).catch((err: unknown) => {
+            console.warn('[api/chat] answer cache store failed:', err);
+          });
+        }
       } catch (err) {
         console.error('[api/chat] assistant unavailable:', err);
         // No model could answer. Still give the visitor a way forward.
         const slots = await executeTool('get_available_slots', {}, ctx);
-        emit({
+        send({
           type: 'text',
           text: "Sorry, I can't answer properly right now. You can pick a call time below, or write to us on the [contact page](/contact) and the founders will reply.",
         });
         if (slots.ok) {
-          emit({
+          send({
             type: 'tool_result',
             tool: 'get_available_slots',
             ok: true,
             ...(slots.data ? { data: slots.data } : {}),
           });
         }
-        emit({ type: 'done' });
+        send({ type: 'done' });
       } finally {
         controller.close();
       }

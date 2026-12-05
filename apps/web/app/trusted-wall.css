@@ -37,6 +37,8 @@
   .trusted-col {
     flex: none;
     width: var(--tile-w);
+    /* Each column moves as one composited layer under its parallax. */
+    will-change: transform;
   }
 
   .trusted-stack {
@@ -99,21 +101,13 @@
       0 22px 40px -24px color-mix(in oklab, var(--tint) 80%, transparent);
   }
 
-  /*
-   * The picture stands forward of its tile, so a tile leaning under `Tilt`
-   * moves its picture against it, and a hover brings it further out.
-   */
-  .trusted-tile:not(.trusted-ghost) {
-    transform-style: preserve-3d;
-  }
-
+  /* The picture grows a little when its tile is hovered. */
   .trusted-pop {
-    transform: translateZ(24px);
-    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .tilt:hover .trusted-pop {
-    transform: translateZ(48px);
+    transform: scale(1.06);
   }
 
   .trusted-string {

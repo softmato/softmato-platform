@@ -6,15 +6,14 @@ import { SITE_TITLE, siteUrl } from '@/lib/seo/site';
 import { metadataFor } from '@/lib/cms/metadata';
 import { JsonLd } from '@/lib/seo/json-ld';
 import { siteGraph } from '@/lib/seo/organization';
-import { splitLede } from '@/lib/markdown/lede';
-import { homeTagline } from '@/lib/home/tagline';
+import { HERO_LEDE, HERO_TAGLINE } from '@/lib/home/hero-copy';
 import { Hero } from '@/components/public/home/hero';
 import { PaymentsSection } from '@/components/public/home/payments-section';
 import { PlaceSection } from '@/components/public/home/place-section';
 import { PreviewSection } from '@/components/public/home/preview-section';
-import { PrinciplesSection } from '@/components/public/home/principles-section';
+import { ProjectSteps } from '@/components/public/home/project-steps';
 import { RecentPosts } from '@/components/public/home/recent-posts';
-import { ServicesSection } from '@/components/public/home/services-section';
+import { ServicesSphere } from '@/components/public/home/services-sphere';
 import { Statement } from '@/components/public/home/statement';
 import { TrustedSection } from '@/components/public/home/trusted-section';
 
@@ -36,16 +35,19 @@ export async function generateMetadata(): Promise<Metadata> {
  * The home page: the chapters under the dark hero, each a different shape, on
  * one near-white ground.
  *
- * **Every section is a different shape, and that is the rule the page is built
- * on.** This is the portfolio for a company that sells websites; a repeating
- * card grid down the page reads as one work sample shown seven times, however
- * well the cards are made. So: a sentence over a scatter of discs, then a
- * browser window open on a client's live preview, then a panel
- * held still while copy scrolls past it, then payments, then a route diagram,
- * then a photograph beside a globe, then a plain list, then a wall of names
- * that closes the page. Each shape is used once.
+ * **Every section is a different shape, and each thing is said once.** This
+ * is the portfolio for a company that sells websites; a repeating card grid
+ * down the page reads as one work sample shown seven times. So: a globe of
+ * every service, the ask-and-answer story of how we work, the client's site
+ * opening to full screen, payments as a bento, the steps of a project as a
+ * stack of cards, a photograph beside a globe, a plain list of posts, and the
+ * wall of our own products with one closing ask. Reorganised on 2026-12-05 at
+ * the founder's request: the three-service chapter and the service cards said
+ * the same things as the globe and went, the blueprint diagram gave way to
+ * the steps, and the wall now says plainly that its names are our own.
  *
- * The hero is the `home` page row (title and lede are founder-edited). Every
+ * The hero's words are in `lib/home/hero-copy.ts`; the `home` page row still
+ * has to exist (it carries the page's title and meta description). Every
  * section below reads its own content kind and returns null when that kind has
  * nothing published, which is why this reads as an unconditional list: the page
  * shortens on its own.
@@ -59,8 +61,6 @@ export default async function HomePage() {
 
   if (!page) notFound();
 
-  const { lede } = splitLede(page.body);
-
   return (
     <>
       {/*
@@ -71,12 +71,12 @@ export default async function HomePage() {
       */}
       <JsonLd id="site-graph" data={await siteGraph()} />
 
-      <Hero tagline={homeTagline(page.title, page.metaTitle)} lede={lede} />
+      <Hero tagline={HERO_TAGLINE} lede={HERO_LEDE} />
+      <ServicesSphere />
       <Statement />
       <PreviewSection />
-      <ServicesSection />
       <PaymentsSection />
-      <PrinciplesSection />
+      <ProjectSteps />
       <PlaceSection />
       <RecentPosts />
       <TrustedSection />

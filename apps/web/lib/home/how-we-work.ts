@@ -19,7 +19,7 @@
 export const REQUEST = 'Can you add our new branch to the website?';
 
 /** Beat two, right: the engineer answers, with the written scope attached. */
-export const REPLY = 'On it. Scope first, then I build it.';
+export const REPLY = 'Sure. I will send the plan today, then start.';
 export const REPLY_ATTACHMENT = 'Change note';
 
 /**
@@ -51,19 +51,6 @@ export const CARE = {
  * linked. Link it once the portal is live. Project names are the drawing's own
  * data.
  */
-export const PORTAL = {
-  url: 'client.softmato.com',
-  title: 'Your projects',
-  projects: [
-    { name: 'Website', kind: 'web', stage: 'Live', progress: 100 },
-    { name: 'Mobile app', kind: 'app', stage: 'Building', progress: 64 },
-    { name: 'New branch page', kind: 'web', stage: 'Scoping', progress: 22 },
-  ],
-  update: {
-    title: 'Security patches applied',
-    body: 'Your website is up to date',
-  },
-} as const;
 
 /**
  * Bottom-left, where the reference puts client logos: products we run. Mark

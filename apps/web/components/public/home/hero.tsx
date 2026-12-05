@@ -89,8 +89,8 @@ export function Hero({
             className="hero-stagger mt-6 text-center sm:mt-8"
           >
             {/*
-              `text-balance` and a bounded measure, because this line comes
-              from the CMS and its length is not ours to choose. The
+              `text-balance` and a bounded measure, because this line's length
+              changes whenever the copy is rewritten. The
               reference's tagline is four words on one line; ours is nine, and
               left to wrap on its own it broke into three ragged lines with one
               orphan. Balanced across two, it reads as a deliberate stack.
@@ -107,7 +107,7 @@ export function Hero({
               Start a project
             </Link>
             <Link href="/products" className="pill-cta pill-quiet">
-              See what we run
+              See our products
             </Link>
           </div>
 

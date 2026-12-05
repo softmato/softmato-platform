@@ -7,7 +7,10 @@ import { TRUSTED_HEADING } from '@/lib/home/sentences';
 import { TrustedWall } from './trusted-wall';
 
 /**
- * The close: the names that run on our work, hung on a wall, and one action.
+ * The close: our own products hung on a wall, and one action.
+ *
+ * Reworded on 2026-12-05: there are no client names to hang yet, so the copy
+ * says the named tiles are ours and the empty ones are for the reader.
  *
  * Light, and floating free on the page, where the old close was a dark band
  * with a WebGL carousel in it — the founder found that one lagged, and asked
@@ -26,7 +29,7 @@ export function TrustedSection() {
           className="relative z-10 mx-auto mt-10 max-w-2xl text-center sm:mt-14"
         >
           <p className="inline-flex rounded-full bg-surface px-3.5 py-1.5 text-[12.5px] font-medium text-foreground ring-1 ring-border">
-            In production
+            Our work
           </p>
 
           <ToneReveal
@@ -35,8 +38,8 @@ export function TrustedSection() {
           />
 
           <p className="mx-auto mt-6 max-w-[40ch] text-[clamp(1rem,1.3vw,1.125rem)] leading-relaxed text-foreground/80">
-            Every tile with a name on it is live, and we still look after it.
-            The rest are waiting for yours.
+            The tiles with a name are our own products, live and looked after by
+            us. The empty ones are waiting for your business.
           </p>
 
           <div className="mt-9">

@@ -13,42 +13,37 @@ import type { ToneSentence } from './tone';
  */
 
 export const INTEGRATIONS_HEADING: ToneSentence = [
-  { text: 'Plugged into' },
-  { text: 'the tools your customers', tone: 'dim' },
+  { text: 'Works with' },
+  { text: 'the apps your customers', tone: 'dim' },
   { text: 'already use.' },
 ];
 
 export const BENTO_COPY = {
   wallets: {
-    name: 'Take payment the way Nepal pays',
+    name: 'Take payments with eSewa, Khalti and Fonepay',
     description:
-      'eSewa, Khalti and Fonepay at one checkout, built into your product rather than bolted beside it.',
+      'Your customers pay inside your website or app. No extra steps and no separate payment page.',
     cta: 'Talk to us about payments',
     href: '/contact',
   },
   flow: {
-    name: 'Wired into what you already run',
+    name: 'Added to what you already have',
     description:
-      'We integrate eSewa, Khalti and Fonepay into your website, your app or your own software, so customers pay without leaving it.',
+      'We add the payment step to your current website, app or software. You do not need to start again.',
     cta: 'Read the developer docs',
     href: '/developers',
   },
   activity: {
-    name: 'Your app hears about it first',
+    name: 'Know the moment someone pays',
     description:
-      'A signed webhook for every payment and refund, the moment it settles.',
+      'Your system gets a message for every payment and every refund, right away.',
   },
   integrations: {
-    name: 'AI and the apps people live in',
+    name: 'AI and the apps you use every day',
     description:
-      'ChatGPT, Claude, Grok, Gemini, WhatsApp, Notion — we wire your product into the services around it.',
+      'ChatGPT, Claude, Gemini, WhatsApp, Notion and more, connected to your product.',
     cta: 'Start a project',
     href: '/contact',
-  },
-  hosting: {
-    name: 'Hosted and looked after',
-    description:
-      'Servers, domains and certificates, set up at launch and watched after it.',
   },
 } as const;
 
@@ -101,9 +96,4 @@ export const ACTIVITY: ActivityItem[] = [
     title: 'Refund sent back',
     detail: 'payment.refunded · 200',
   },
-];
-
-/** Kathmandu, from `place.ts`, as numbers. */
-export const GLOBE_MARKERS = [
-  { location: [27.7172, 85.324] as [number, number], size: 0.08 },
 ];

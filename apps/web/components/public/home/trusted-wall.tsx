@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, type CSSProperties } from 'react';
 
-import { Drift } from '@/components/motion/drift';
 import { Parallax } from '@/components/motion/parallax';
 import { cn } from '@/lib/cn';
 import { OWN_PRODUCTS } from '@/lib/home/how-we-work';
@@ -52,10 +51,16 @@ const SLOTS: TrustedSlot[][] = COLUMNS.map((column, index) => {
  * reference, floating free on the page rather than inside a card.
  *
  * It replaced the closing light-form, which lagged. Nothing here is WebGL or
- * a filter. Three motions, each on its own element so they never fight: the
- * column drops in once on arrival, bobs on its own `Drift` clock, and rides
- * the scroll at its own `Parallax` rate. A tile leans toward the pointer.
- * Transforms and opacity only.
+ * a filter. Two motions, each on its own element so they never fight: the
+ * column drops in once on arrival, then rides the scroll at its own
+ * `Parallax` rate. A tile leans toward the pointer.
+ *
+ * It lagged too, and was trimmed on 2026-12-05: each column also bobbed on
+ * an endless `Drift` tween (nine JS loops running whenever it was on screen),
+ * and every tile was its own 3D layer with its picture pushed forward in
+ * `translateZ`, so each scroll frame recomposited a stack of 3D layers with
+ * large soft shadows. Now the columns are plain promoted layers and the
+ * picture just grows a little on hover.
  */
 export function TrustedWall() {
   const ref = useRef<HTMLDivElement>(null);
@@ -109,32 +114,27 @@ export function TrustedWall() {
                 (index < 2 || index > 6) && 'hidden md:block',
               )}
             >
-              <Drift
-                distance={5 + ((index * 3) % 5) * 2}
-                duration={4.6 + ((index * 7) % 5) * 0.55}
+              <div
+                data-trusted-col=""
+                className="trusted-stack"
+                style={{ '--drop': column.drop } as CSSProperties}
               >
-                <div
-                  data-trusted-col=""
-                  className="trusted-stack"
-                  style={{ '--drop': column.drop } as CSSProperties}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="trusted-tile trusted-ghost"
-                  />
-                  {slots.map((slot, tile) => (
-                    <TrustedTile key={tile} slot={slot} />
-                  ))}
-                  <span
-                    aria-hidden="true"
-                    data-trusted-string=""
-                    data-lit={
-                      slots.some((slot) => 'name' in slot) ? '' : undefined
-                    }
-                    className="trusted-string"
-                  />
-                </div>
-              </Drift>
+                <span
+                  aria-hidden="true"
+                  className="trusted-tile trusted-ghost"
+                />
+                {slots.map((slot, tile) => (
+                  <TrustedTile key={tile} slot={slot} />
+                ))}
+                <span
+                  aria-hidden="true"
+                  data-trusted-string=""
+                  data-lit={
+                    slots.some((slot) => 'name' in slot) ? '' : undefined
+                  }
+                  className="trusted-string"
+                />
+              </div>
             </Parallax>
           );
         })}

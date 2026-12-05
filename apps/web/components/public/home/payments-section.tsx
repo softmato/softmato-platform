@@ -4,13 +4,8 @@ import { ToneReveal } from '@/components/motion/tone-reveal';
 import MagicBento, {
   type MagicBentoItem,
 } from '@/components/react-bits/magic-bento';
-import { Globe } from '@/components/three/globe';
 import { cn } from '@/lib/cn';
-import {
-  BENTO_COPY,
-  GLOBE_MARKERS,
-  INTEGRATIONS_HEADING,
-} from '@/lib/home/payments-bento';
+import { BENTO_COPY, INTEGRATIONS_HEADING } from '@/lib/home/payments-bento';
 
 import { IntegrationOrbit } from './integration-orbit';
 import { PaymentActivity } from './payment-activity';
@@ -28,8 +23,9 @@ import { PaymentFlow } from './payment-flow';
  * so it follows light and dark like the cards it replaced.
  *
  * Each tile is still a small live picture of one thing we do with its caption
- * underneath — cards bob, the beam sweeps, the feed ticks, the icons orbit,
- * the globe turns — and every one of them stops when it is off screen.
+ * underneath — cards bob, the beam sweeps, the feed ticks, the icons orbit —
+ * and every one of them stops when it is off screen. Hosting moved to the
+ * "What we do" globe on 2026-12-05, and the map globe is in "Where we are".
  * A tile with somewhere to go is a link as a whole; its call to action is the
  * line under the caption.
  *
@@ -74,24 +70,9 @@ export function PaymentsSection() {
     {
       id: 'integrations',
       href: BENTO_COPY.integrations.href,
+      colSpan: 2,
       content: (
         <Tile copy={BENTO_COPY.integrations} art={<IntegrationOrbit />} />
-      ),
-    },
-    {
-      id: 'hosting',
-      content: (
-        <Tile
-          copy={BENTO_COPY.hosting}
-          art={
-            <div className="absolute inset-x-0 top-0 h-[70%] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]">
-              <Globe
-                markers={GLOBE_MARKERS}
-                className="absolute left-1/2 top-4 w-[118%] max-w-[26rem] -translate-x-1/2"
-              />
-            </div>
-          }
-        />
       ),
     },
   ];
@@ -111,12 +92,13 @@ export function PaymentsSection() {
           items={items}
           columns={3}
           minCellWidth={300}
-          rowHeight={368}
+          rowHeight={384}
           gap={16}
           radius={24}
           theme="light"
-          glowColor="#10b981"
-          spotlightRadius={320}
+          glowColor="#059669"
+          spotlightRadius={420}
+          enableTilt
           enableBorderGlow
           enableSpotlight
           clickEffect
@@ -144,6 +126,10 @@ const BENTO_VARS = {
   '--mb-muted': 'var(--muted-foreground)',
   '--mb-line': 'var(--border)',
   '--mb-focus': 'var(--ring)',
+  // Stronger than MagicBento's light defaults (0.5 and 0.035), which barely
+  // show on these pale tiles.
+  '--mb-glow-alpha': 1,
+  '--mb-spot-alpha': 0.11,
 } as CSSProperties;
 
 type TileCopy = {

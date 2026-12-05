@@ -51,10 +51,9 @@ export function PlaceSection() {
             </h2>
 
             <p className="mt-7 max-w-[46ch] text-[16px] leading-relaxed text-muted-foreground">
-              Softmato Technology Pvt Ltd is a registered Nepali company,
-              working from Kathmandu. What we build understands how Nepal runs
-              from day one: Nepali calendar dates, eSewa and Khalti payments,
-              and a Sunday-to-Friday week.
+              Softmato Technology Pvt Ltd is a registered company in Kathmandu.
+              We know how business works here, so what we build already handles
+              Nepali dates, eSewa and Khalti, and a Sunday to Friday work week.
             </p>
 
             {/*

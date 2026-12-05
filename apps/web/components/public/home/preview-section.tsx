@@ -42,7 +42,7 @@ const POINT_LOOK: Record<
 export function PreviewSection() {
   return (
     <section id="client-portal" className="stage pb-24 pt-20 sm:pb-32 sm:pt-28">
-      <div className="mx-auto w-full max-w-6xl px-6">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6">
         <div className="mx-auto max-w-[44rem] text-center">
           <p className="eyebrow">Client portal · {PORTAL_HOST}</p>
           <ToneReveal

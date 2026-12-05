@@ -27,22 +27,22 @@ export const PORTAL_HOST = 'client.softmato.com';
 export const PREVIEW_POINTS = [
   {
     key: 'preview',
-    title: 'Your own preview address',
-    body: 'The site in progress at your-project.softmato.com, framed right inside the portal.',
+    title: 'Your own preview link',
+    body: 'See the site while we build it, at your-project.softmato.com.',
   },
   {
     key: 'devices',
-    title: 'Desktop, tablet, phone',
-    body: 'Switch the frame between screen sizes, or open it full screen.',
+    title: 'Phone, tablet, laptop',
+    body: 'Check how it looks on each screen size, or open it full screen.',
   },
   {
     key: 'stages',
-    title: 'Every stage in the open',
-    body: 'Where the project stands, what is next, and what is waiting on you.',
+    title: 'Know where things stand',
+    body: 'What is done, what comes next, and what we need from you.',
   },
   {
     key: 'thread',
-    title: 'Files, messages, invoices',
-    body: 'One thread with the engineer and one place for every document.',
+    title: 'Files, messages, bills',
+    body: 'Talk to the engineer and keep every document in one place.',
   },
 ] as const;

@@ -21,32 +21,39 @@ import { LiveBuildSite } from './live-build-site';
  * a `BuildContext`, so every section is simply there. Decorative: the heading,
  * lede and the points carry the meaning.
  *
- * A phone gets a wider, shorter window to start from, or it opens on a sliver.
+ * A phone starts from a bigger window, or the site would open from a sliver.
  */
 export function PreviewExpand({ children }: { children: ReactNode }) {
   const narrow = useNarrow();
-  const startHeight = narrow ? 46 : 62;
-  const inset = (100 - startHeight) / 2;
+  // Window and site start at the same fraction of the screen, so the whole
+  // café shows in the small window and both grow together.
+  const start = narrow ? 82 : 56;
+  const inset = (100 - start) / 2;
 
   return (
-    <div className="relative mt-12 w-full sm:mt-16">
+    <div
+      className="relative w-full"
+      // Pull the stage up so the small window starts just under the lede,
+      // not a quarter-screen below it.
+      style={{ marginTop: `calc(3rem - ${inset}svh)` }}
+    >
       <ScrollExpand
         useWindowScroll
-        startWidth={narrow ? 86 : 54}
-        startHeight={startHeight}
-        startRadius={narrow ? 18 : 28}
+        startWidth={start}
+        startHeight={start}
+        startRadius={narrow ? 16 : 22}
         endRadius={0}
-        mediaZoom={1}
+        mediaZoom={start / 100}
         scrollDistance={1}
         holdDistance={0.6}
-        overlayScrim={0.55}
+        overlayScrim={0.88}
         backdrop={
           <>
             <AuroraBackdrop />
             <AddressPill inset={inset} />
           </>
         }
-        media={<SitePreview inset={inset} />}
+        media={<SitePreview />}
       >
         {children}
       </ScrollExpand>
@@ -67,9 +74,10 @@ function AuroraBackdrop() {
     >
       <GradientWaves
         lightMode
-        horizonColor="#a7f3d0"
+        horizonColor="#6ee7b7"
         waveColor="#34d399"
         crestColor="#ecfdf5"
+        brightness={1.35}
         amplitude={2.6}
         swell={38}
         lightAngle={170}
@@ -83,18 +91,13 @@ function AuroraBackdrop() {
   );
 }
 
-/**
- * The site, pushed down by the window's starting inset so its header sits at
- * the top of the small window rather than above it. The café's header is dark
- * once built, so the band above it reads as more header as the window opens.
- */
-function SitePreview({ inset }: { inset: number }) {
+/** The café site the portal frames, at full screen size; the window scales it. */
+function SitePreview() {
   return (
     <div
       aria-hidden="true"
       inert
-      className="absolute inset-0 overflow-hidden bg-slate-950"
-      style={{ paddingTop: `${inset}svh` }}
+      className="absolute inset-0 overflow-hidden bg-white"
     >
       <LiveBuildSite />
     </div>

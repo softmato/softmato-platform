@@ -33,7 +33,7 @@ export async function RecentPosts() {
           <div>
             <p className="eyebrow">Writing</p>
             <h2 className="headline mt-4 text-[clamp(1.75rem,3.5vw,2.5rem)]">
-              What we have been working out
+              Notes from our work
             </h2>
           </div>
 

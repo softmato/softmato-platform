@@ -1,19 +1,16 @@
 import { Drift } from '@/components/motion/drift';
 import { Parallax } from '@/components/motion/parallax';
-import { StatusPill } from '@/components/public/products/status-pill';
-import { DIRECT_LINE, OWN_PRODUCTS } from '@/lib/home/how-we-work';
-import { UPCOMING_PRODUCTS } from '@/lib/products/upcoming';
+import { DIRECT_LINE } from '@/lib/home/how-we-work';
 
 import { WorkAvatar } from './work-avatar';
 import { WorkCareCard } from './work-care-card';
-import { WorkPortalCard } from './work-portal-card';
 
 /**
  * The composition under the headline: cards stacked on a curved horizon, as in
  * the reference. It is the story's third beat — what we keep doing once the
- * software is live — with the client portal beside it, where that and
- * every other project the client has with us is followed stage by stage, and
- * a small card saying the same change lands on the website and the app.
+ * software is live — and a small card saying the same change lands on the
+ * website and the app. The client portal card that sat beside them went on
+ * 2026-12-05: the next section is the portal, and the page says it once.
  *
  * Where the reference puts client logos bottom-left, this puts our own
  * products (the CMS says HostelPalika and QuestionCall are ours, built and run
@@ -31,7 +28,7 @@ export function WorkShowcase() {
 
       <div
         aria-hidden="true"
-        className="relative z-20 lg:absolute lg:left-[24%] lg:top-0"
+        className="relative z-20 lg:absolute lg:left-[30%] lg:top-0"
       >
         <Parallax speed={0.06}>
           <WorkCareCard />
@@ -55,7 +52,7 @@ export function WorkShowcase() {
       {/* Web and app: the same change, both places. Icons carry it. */}
       <div
         aria-hidden="true"
-        className="relative z-10 hidden lg:absolute lg:left-[58%] lg:top-[2%] lg:block"
+        className="relative z-10 hidden lg:absolute lg:left-[57%] lg:top-[18%] lg:block"
       >
         <Drift distance={8} duration={5.4}>
           <div className="float-card flex gap-2 p-2.5">
@@ -88,52 +85,7 @@ export function WorkShowcase() {
         </Drift>
       </div>
 
-      <div className="relative z-10 lg:absolute lg:left-[54%] lg:top-[17%]">
-        <Parallax speed={0.12}>
-          <WorkPortalCard />
-        </Parallax>
-      </div>
-
-      <div className="relative z-10 mt-4 text-center lg:absolute lg:bottom-[6%] lg:left-0 lg:mt-0 lg:text-left">
-        <p className="text-[12.5px] text-muted-foreground">
-          Products we build and run
-        </p>
-        <ul className="mt-2.5 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 lg:justify-start">
-          {OWN_PRODUCTS.map((product) => (
-            <li key={product.name} className="flex items-center gap-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={product.src}
-                alt=""
-                height={26}
-                width={Math.round(26 * product.ratio)}
-                className="h-[26px] w-auto"
-              />
-              <span className="text-[15px] font-semibold text-foreground">
-                {product.name}
-              </span>
-            </li>
-          ))}
-          {UPCOMING_PRODUCTS.map((product) => (
-            <li key={product.slug} className="flex items-center gap-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={product.logoUrl}
-                alt=""
-                height={26}
-                width={26}
-                className="h-[26px] w-auto"
-              />
-              <span className="text-[15px] font-semibold text-foreground">
-                {product.title}
-              </span>
-              <StatusPill>{product.status}</StatusPill>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="relative z-10 flex items-center gap-3 lg:absolute lg:bottom-[6%] lg:right-0">
+      <div className="relative z-10 flex items-center gap-3 lg:absolute lg:bottom-[6%] lg:left-1/2 lg:-translate-x-1/2">
         <span className="flex -space-x-2.5">
           <WorkAvatar who="client" className="size-10" />
           <WorkAvatar who="engineer" className="size-10" />

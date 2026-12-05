@@ -10,12 +10,12 @@ export type TrustedSlot = { name: TrustedName } | { art: TrustedArt };
 
 /**
  * One tile on the wall: a name and its mark on white, or a 3D icon on a
- * coloured ground. The picture sits forward of the tile in 3D, so when the
- * tile leans toward the pointer the picture parallaxes against it.
+ * coloured ground. The tile leans toward the pointer and its picture grows a
+ * little on hover.
  */
 export function TrustedTile({ slot }: { slot: TrustedSlot }) {
   return (
-    <Tilt max={14} className="[transform-style:preserve-3d]">
+    <Tilt max={10}>
       {'name' in slot ? (
         <div className="trusted-tile trusted-filled">
           {/* eslint-disable-next-line @next/next/no-img-element */}

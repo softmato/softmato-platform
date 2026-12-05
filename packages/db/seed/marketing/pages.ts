@@ -15,7 +15,7 @@ export const pageSeeds: PageSeed[] = [
   {
     slug: 'home',
     title: 'Softmato',
-    metaTitle: 'Softmato — software products and project work, built in Nepal',
+    metaTitle: 'Softmato — websites and apps for your business, built in Nepal',
     metaDescription:
       'A Nepali software company in Kathmandu. We build and run our own products, and take on project work for companies who need software that lasts.',
     body: `We build software in Kathmandu — our own products, and project work for

@@ -50,6 +50,8 @@ export interface ScrollExpandProps {
   holdDistance?: number;
   smoothing?: number;
   overlayScrim?: number;
+  /** Softmato: classes for the scrim, to swap the dark wash for a light one. */
+  scrimClassName?: string;
   useWindowScroll?: boolean;
   enabled?: boolean;
   children?: ReactNode;
@@ -76,6 +78,7 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
   holdDistance = 0.35,
   smoothing = 0.1,
   overlayScrim = 0.45,
+  scrimClassName,
   useWindowScroll = false,
   enabled = true,
   children,
@@ -96,6 +99,10 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
   const propsRef = useRef<Required<Pick<ScrollExpandProps, ConfigKey>>>(
     {} as Required<Pick<ScrollExpandProps, ConfigKey>>,
   );
+  // A custom (light) scrim comes in late, once the frame is nearly full, so
+  // the small window is not washed out while it grows.
+  const lateScrimRef = useRef(false);
+  lateScrimRef.current = Boolean(scrimClassName);
   propsRef.current = {
     startWidth,
     startHeight,
@@ -128,7 +135,7 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
     media.style.transform = `scale(${c.mediaZoom + (1 - c.mediaZoom) * e})`;
 
     if (scrimRef.current)
-      scrimRef.current.style.opacity = `${c.overlayScrim * e}`;
+      scrimRef.current.style.opacity = `${c.overlayScrim * (lateScrimRef.current ? smoothstep(0.55, 0.9, p) : e)}`;
 
     if (titleRef.current) {
       const out = smoothstep(0.4, 0.88, p);
@@ -143,7 +150,7 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
     }
 
     if (overlayRef.current) {
-      const inn = smoothstep(0.68, 1, p);
+      const inn = smoothstep(0.74, 0.94, p);
       overlayRef.current.style.opacity = `${inn}`;
       overlayRef.current.style.transform = `translate3d(0, ${18 * (1 - inn)}px, 0)`;
     }
@@ -300,7 +307,11 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
             {media}
             <div
               ref={scrimRef}
-              className="absolute inset-0 opacity-0 pointer-events-none bg-[linear-gradient(to_top,rgba(0,0,0,0.75),rgba(0,0,0,0.1)_45%,rgba(0,0,0,0.35))]"
+              className={
+                'absolute inset-0 opacity-0 pointer-events-none ' +
+                (scrimClassName ??
+                  'bg-[linear-gradient(to_top,rgba(0,0,0,0.75),rgba(0,0,0,0.1)_45%,rgba(0,0,0,0.35))]')
+              }
             />
             {children ? (
               <div

@@ -141,7 +141,9 @@ function Node({
       >
         {children}
       </div>
-      <span className="text-[12.5px] text-muted-foreground">{label}</span>
+      <span className="text-[12.5px] font-medium text-foreground/80">
+        {label}
+      </span>
     </div>
   );
 }

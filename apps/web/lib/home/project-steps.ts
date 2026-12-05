@@ -18,21 +18,21 @@ export const PROJECT_STEPS: ProjectStep[] = [
   {
     title: 'Tell us what you need',
     body: 'Send us a message or pick a plan. We talk it through with you and help you choose the right size of project. The scope decides the price, so there are no surprise bills.',
-    image: '/home/believe/ux.webp',
+    image: '/home/photos/team.webp',
   },
   {
     title: 'See the design first',
     body: 'You see the pages before we build them. Changing a design is quick, so this is the best time to say what you like and what you do not.',
-    image: '/home/disciplines/uiux.webp',
+    image: '/home/photos/app-mockups.webp',
   },
   {
     title: 'Launch on your own domain',
     body: 'When you are happy, we put it live on your domain. We can register the domain in your name or in ours, whichever suits you.',
-    image: '/home/services/product-engineering.webp',
+    image: '/home/photos/server-room.webp',
   },
   {
     title: 'The code is your choice',
     body: 'After launch the code can move to your own GitHub account, or stay with us while we look after it. It is up to you.',
-    image: '/home/believe/trust.webp',
+    image: '/home/photos/code-monitor.webp',
   },
 ];

@@ -11,6 +11,59 @@ import {
   SPHERE_SERVICES,
 } from '@/lib/home/services-sphere';
 
+/**
+ * The clip that plays over the front tile, for the services that have one.
+ * It sits exactly on the tile (same size, same rounded corners), so the
+ * photo seems to come alive once the globe stops, and it fades out as soon
+ * as the globe moves again. The canvas can only draw still images, which is
+ * why the clip is a video laid on top rather than a GIF in the atlas.
+ */
+function TileClip({
+  src,
+  poster,
+  playing,
+}: {
+  src: string | undefined;
+  poster: string | undefined;
+  playing: boolean;
+}) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const node = video.current;
+    if (!node) return;
+    if (
+      playing &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      node.currentTime = 0;
+      void node.play().catch(() => {});
+    } else node.pause();
+  }, [playing, src]);
+
+  if (!src) return null;
+  return (
+    <video
+      key={src}
+      ref={video}
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-hidden
+      onPlaying={() => setReady(true)}
+      onEmptied={() => setReady(false)}
+      className={cn(
+        'absolute left-1/2 top-[calc(50%_-_var(--infinite-menu-lift,0px))] size-[calc(var(--infinite-menu-tile,160px)_*_2)] -translate-x-1/2 -translate-y-1/2 rounded-[calc(var(--infinite-menu-tile,160px)_*_0.28)] object-cover transition-opacity duration-500',
+        playing && ready ? 'opacity-100 delay-150' : 'opacity-0 duration-150',
+      )}
+    />
+  );
+}
+
 const ITEMS = SPHERE_SERVICES.map((service) => ({
   image: service.image,
   title: service.title,
@@ -80,13 +133,23 @@ export function ServicesSphere() {
               count={120}
               tileSize={0.66}
               roundness={0.28}
-              zoom={1.6}
-              autoplay={3.5}
+              zoom={1.15}
+              autoplay={4.5}
               grayscale={false}
-              dim={0.45}
+              dim={0.18}
               theme="light"
               accentColor="#047857"
               onItemClick={(item) => router.push(item.link ?? '/services')}
+              overlay={(_, index, moving) => (
+                <TileClip
+                  src={SPHERE_SERVICES[index]?.clip}
+                  poster={SPHERE_SERVICES[index]?.clip?.replace(
+                    /\.mp4$/,
+                    '.webp',
+                  )}
+                  playing={!moving}
+                />
+              )}
             />
           )}
         </div>

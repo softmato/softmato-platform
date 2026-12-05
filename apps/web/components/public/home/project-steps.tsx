@@ -48,7 +48,7 @@ export function ProjectSteps() {
                   'inset 0 0 0 1px var(--border), 0 -12px 40px -20px color-mix(in oklab, var(--foreground) 25%, transparent), 0 24px 48px -28px color-mix(in oklab, var(--foreground) 35%, transparent)',
               }}
             >
-              <div className="grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_14rem] sm:gap-10">
+              <div className="grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] sm:gap-10">
                 <div className="text-left">
                   <span className="numeric inline-flex size-10 items-center justify-center rounded-full bg-primary text-[14px] font-semibold text-primary-foreground">
                     {index + 1}
@@ -63,10 +63,10 @@ export function ProjectSteps() {
                 <Image
                   src={step.image}
                   alt=""
-                  width={448}
-                  height={448}
-                  sizes="(min-width: 640px) 14rem, 9rem"
-                  className="mx-auto h-auto w-36 object-contain sm:w-56"
+                  width={640}
+                  height={480}
+                  sizes="(min-width: 640px) 20rem, 90vw"
+                  className="aspect-[4/3] w-full rounded-2xl object-cover shadow-[0_18px_40px_-24px_color-mix(in_oklab,var(--foreground)_45%,transparent)]"
                 />
               </div>
             </ScrollStackItem>

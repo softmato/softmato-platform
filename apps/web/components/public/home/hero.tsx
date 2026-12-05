@@ -95,7 +95,7 @@ export function Hero({
               left to wrap on its own it broke into three ragged lines with one
               orphan. Balanced across two, it reads as a deliberate stack.
             */}
-            <span className="mx-auto block max-w-[46ch] text-balance text-[clamp(0.8rem,1.35vw,0.98rem)] font-medium uppercase tracking-[0.22em] text-foreground/70">
+            <span className="mx-auto block max-w-[46ch] text-balance text-[clamp(0.8rem,1.35vw,0.98rem)] font-medium uppercase tracking-[0.22em] text-foreground [text-shadow:0_1px_14px_var(--background),0_0_2px_var(--background)]">
               {tagline}
             </span>
           </StaggerIn>

@@ -758,7 +758,7 @@ export default function DomeGallery({
     .sphere-root * { box-sizing: border-box; }
     .sphere, .sphere-item, .item__image { transform-style: preserve-3d; }
     
-    .stage {
+    .dg-stage {
       width: 100%;
       height: 100%;
       display: grid;
@@ -804,17 +804,6 @@ export default function DomeGallery({
         width: 100% !important;
       }
     }
-    
-    // body.dg-scroll-lock {
-    //   position: fixed !important;
-    //   top: 0;
-    //   left: 0;
-    //   width: 100% !important;
-    //   height: 100% !important;
-    //   overflow: hidden !important;
-    //   touch-action: none !important;
-    //   overscroll-behavior: contain !important;
-    // }
     .item__image {
       position: absolute;
       inset: 10px;
@@ -856,12 +845,12 @@ export default function DomeGallery({
           ref={mainRef}
           className="absolute inset-0 grid place-items-center overflow-hidden select-none"
           style={{
-            touchAction: 'none',
+            touchAction: 'pan-y',
             WebkitUserSelect: 'none',
             backgroundColor: `var(--overlay-blur-color, ${overlayBlurColor})`,
           }}
         >
-          <div className="stage">
+          <div className="dg-stage">
             <div ref={sphereRef} className="sphere">
               {items.map((it, i) => (
                 <div

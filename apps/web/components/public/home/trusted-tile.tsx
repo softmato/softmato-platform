@@ -9,8 +9,8 @@ export type TrustedName = (typeof OWN_PRODUCTS)[number];
 export type TrustedSlot = { name: TrustedName } | { art: TrustedArt };
 
 /**
- * One tile on the wall: a name and its mark on white, or a 3D icon on a
- * coloured ground. The tile leans toward the pointer and its picture grows a
+ * One tile on the wall: a name and its mark on white, or a real photo of
+ * the kind of work we do. The tile leans toward the pointer and its picture grows a
  * little on hover.
  */
 export function TrustedTile({ slot }: { slot: TrustedSlot }) {
@@ -35,18 +35,18 @@ export function TrustedTile({ slot }: { slot: TrustedSlot }) {
       ) : (
         <div
           aria-hidden="true"
-          className="trusted-tile trusted-art"
+          className="trusted-tile trusted-art relative overflow-hidden"
           style={{ '--tint': slot.art.tint } as CSSProperties}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={slot.art.src}
             alt=""
-            width={240}
-            height={240}
+            width={320}
+            height={320}
             loading="lazy"
             decoding="async"
-            className="trusted-pop h-auto max-h-[70%] w-[74%] object-contain"
+            className="trusted-pop absolute inset-0 size-full object-cover"
           />
         </div>
       )}

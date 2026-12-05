@@ -6,6 +6,8 @@ import { ElasticPhoto } from '@/components/three/elastic-photo';
 import { LightForm } from '@/components/three/light-form';
 import { PLACE_COORDINATES, PLACE_PHOTO } from '@/lib/home/place';
 
+import { PlaceDome } from './place-dome';
+
 /**
  * Where the company is: a photograph of the city, the globe behind it, and the
  * one figure on this page that can be checked against something.
@@ -96,6 +98,8 @@ export function PlaceSection() {
             </Parallax>
           </div>
         </div>
+
+        <PlaceDome />
       </div>
     </section>
   );

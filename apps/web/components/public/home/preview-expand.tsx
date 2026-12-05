@@ -45,8 +45,9 @@ export function PreviewExpand({ children }: { children: ReactNode }) {
         endRadius={0}
         mediaZoom={start / 100}
         scrollDistance={1}
-        holdDistance={0.6}
-        overlayScrim={0.88}
+        holdDistance={0.4}
+        overlayScrim={0.8}
+        scrimClassName="bg-[var(--background)]"
         backdrop={
           <>
             <AuroraBackdrop />
@@ -119,7 +120,7 @@ function AddressPill({ inset }: { inset: number }) {
   );
 }
 
-function useNarrow() {
+export function useNarrow() {
   const [narrow, setNarrow] = useState(false);
 
   useEffect(() => {

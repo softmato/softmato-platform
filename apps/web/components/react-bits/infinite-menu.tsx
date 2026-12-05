@@ -23,6 +23,17 @@ export interface InfiniteMenuProps {
   dim?: number;
   intro?: boolean;
   showInfo?: boolean;
+  /**
+   * Softmato: drawn under the default title and text, inside the same layer,
+   * so it can sit over the front tile. `--infinite-menu-tile` (the front
+   * tile's half-size in px) and `--infinite-menu-lift` (how far the globe is
+   * raised in the stacked layout) place it.
+   */
+  overlay?: (
+    item: InfiniteMenuItem,
+    index: number,
+    moving: boolean,
+  ) => React.ReactNode;
   renderInfo?: (
     item: InfiniteMenuItem,
     index: number,
@@ -247,6 +258,7 @@ const InfiniteMenu = ({
   intro = true,
   showInfo = true,
   renderInfo,
+  overlay,
   theme = 'dark',
   accentColor,
   backgroundColor,
@@ -790,6 +802,10 @@ const InfiniteMenu = ({
       const shiftTarget =
         state.layout === 'stacked' ? Math.min(0.3, 72 / state.height) : 0;
       state.shift += (shiftTarget - state.shift) * (1 - Math.exp(-dt * 6));
+      root.style.setProperty(
+        '--infinite-menu-lift',
+        `${((state.shift * state.height) / 2).toFixed(1)}px`,
+      );
       render();
 
       const busy =
@@ -1082,6 +1098,7 @@ const InfiniteMenu = ({
           </div>
         ) : (
           <div className={LAYER} data-moving={moving} data-layout={layout}>
+            {overlay?.(current, active % items.length, moving)}
             {current.title && <h2 className={TITLE}>{current.title}</h2>}
             {current.description && (
               <p className={DESCRIPTION}>{current.description}</p>

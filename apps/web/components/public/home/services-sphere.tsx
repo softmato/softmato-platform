@@ -115,7 +115,10 @@ export function ServicesSphere() {
       ([entry]) => {
         if (entry?.isIntersecting) setReached(true);
       },
-      { rootMargin: '0px 0px -15% 0px' },
+      // Mount well before the section is on screen, so the globe's
+      // start-up and clip loading don't freeze the scroll. The entrance
+      // still waits until the globe is actually visible.
+      { rootMargin: '900px 0px 900px 0px' },
     );
     io.observe(node);
     return () => io.disconnect();

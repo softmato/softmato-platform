@@ -441,8 +441,8 @@ const InfiniteMenu = ({
     // turns, a few per tick: the side tiles are small and faded, so a lower
     // frame rate there doesn't show.
     let clipTurn = 0;
-    const CLIP_TICK = 80;
-    const CLIPS_PER_TICK = 3;
+    const CLIP_TICK = 100;
+    const CLIPS_PER_TICK = 2;
     const drawClips = (now: number) => {
       if (!clips.length || !clipCtx || now - clipDrawn < CLIP_TICK) return;
       clipDrawn = now;
@@ -1116,7 +1116,9 @@ const InfiniteMenu = ({
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      // Softmato: 1.25, not 1.5: the canvas fills the screen's width, and
+      // on a laptop the extra pixels halved the page's frame rate.
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       state.width = Math.max(1, root.clientWidth);
       state.height = Math.max(1, root.clientHeight);
       canvas.width = Math.round(state.width * dpr);

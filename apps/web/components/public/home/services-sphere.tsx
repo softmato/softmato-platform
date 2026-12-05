@@ -119,7 +119,7 @@ export function ServicesSphere() {
       <div
         ref={ref}
         className={cn(
-          'relative mt-8 h-[min(82svh,760px)] min-h-[460px] w-full transition-[opacity,transform] duration-1000 ease-out [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)]',
+          'relative mt-8 h-[min(82svh,760px)] min-h-[460px] w-full transition-[opacity,transform] duration-1000 ease-out',
           reached ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0',
         )}
       >
@@ -135,6 +135,8 @@ export function ServicesSphere() {
             dim={0.12}
             theme="light"
             accentColor="#047857"
+            // The globe fades out at every edge instead of being cut off.
+            canvasClassName="[mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent),linear-gradient(to_bottom,transparent,#000_14%,#000_86%,transparent)] [-webkit-mask-composite:source-in]"
             onItemClick={(item) => router.push(item.link ?? '/services')}
             renderInfo={(item, index, moving) => (
               <ServiceCaption

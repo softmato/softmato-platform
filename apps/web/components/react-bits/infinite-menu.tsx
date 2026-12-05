@@ -51,6 +51,8 @@ export interface InfiniteMenuProps {
   onActiveChange?: (item: InfiniteMenuItem, index: number) => void;
   onItemClick?: (item: InfiniteMenuItem, index: number) => void;
   className?: string;
+  /** Softmato: extra classes for the canvas alone (e.g. an edge fade). */
+  canvasClassName?: string;
   style?: React.CSSProperties;
 }
 
@@ -265,6 +267,7 @@ const InfiniteMenu = ({
   showInfo = true,
   renderInfo,
   overlay,
+  canvasClassName,
   theme = 'dark',
   accentColor,
   backgroundColor,
@@ -431,7 +434,7 @@ const InfiniteMenu = ({
       clips = [];
     };
     const drawClips = (now: number) => {
-      if (!clips.length || !clipCtx || now - clipDrawn < 40) return;
+      if (!clips.length || !clipCtx || now - clipDrawn < 66) return;
       clipDrawn = now;
       const size = atlas.cell;
       if (clipCell.width !== size) {
@@ -854,8 +857,9 @@ const InfiniteMenu = ({
       if (
         s.autoplay > 0 &&
         !moving &&
-        !state.hovered &&
-        !state.focused &&
+        // Softmato: hover and focus no longer pause it. Clicking the globe
+        // focused it, and the turning then stopped for good, which read as a
+        // bug. A drag still pauses it, and the wait restarts after one.
         !reduce
       ) {
         state.idle += dt;
@@ -892,11 +896,11 @@ const InfiniteMenu = ({
       else {
         last = 0;
         const auto =
-          s.autoplay > 0 && !state.hovered && !state.focused && !reduce
+          s.autoplay > 0 && !reduce
             ? Math.max(16, (s.autoplay - state.idle) * 1000)
             : Infinity;
         // Clips keep the globe drawing at their own pace while it rests.
-        const wait = Math.min(auto, clips.length ? 42 : Infinity);
+        const wait = Math.min(auto, clips.length ? 66 : Infinity);
         if (wait < Infinity) {
           clearTimeout(timer);
           timer = window.setTimeout(wake, wait);
@@ -1057,7 +1061,7 @@ const InfiniteMenu = ({
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       state.width = Math.max(1, root.clientWidth);
       state.height = Math.max(1, root.clientHeight);
       canvas.width = Math.round(state.width * dpr);
@@ -1163,7 +1167,10 @@ const InfiniteMenu = ({
         } as React.CSSProperties
       }
     >
-      <canvas ref={canvasRef} className={CANVAS} />
+      <canvas
+        ref={canvasRef}
+        className={canvasClassName ? `${CANVAS} ${canvasClassName}` : CANVAS}
+      />
       {showInfo &&
         current &&
         (renderInfo ? (

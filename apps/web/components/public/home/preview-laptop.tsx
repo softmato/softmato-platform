@@ -5,6 +5,7 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { prefersReducedMotion } from '@/lib/motion/reduced-motion';
 import { gsap, registerMotionPlugins } from '@/lib/motion/register';
 
+import { screenTransform } from './laptop-screen-quads';
 import { SiteShowcase } from './site-showcase';
 
 /** Angles of the light streaks, spread round the laptop, with a stagger each. */
@@ -23,9 +24,8 @@ const frameSrc = (i: number) =>
  * The client-portal chapter as the founder's reference film (2026-12-06):
  * green smoke drifting over the page, the header up top and a closed laptop
  * low below it. As the reader scrolls the header lifts away, the lid opens,
- * the laptop rises to the middle, its screen wakes and light streaks fly out
- * past it; on the
- * screen the kinds of site we build play one after another (`SiteShowcase`).
+ * the laptop rises to the middle and light streaks fly out past it; on the
+ * screen, from the moment the glass shows, the kinds of site we build play one after another (`SiteShowcase`).
  * The laptop is real footage (founder, 2026-12-06: "the real laptop", then
  * "generate the frames"): a Flow film of the lid opening, cut into 40
  * see-through frames that the scroll steps through on one <img>. The frames
@@ -48,6 +48,7 @@ export function PreviewLaptop({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLImageElement>(null);
+  const screenRef = useRef<HTMLDivElement>(null);
 
   // Fetch and decode every frame once the chapter is near, so stepping
   // through them on scroll never waits on the network.
@@ -84,12 +85,26 @@ export function PreviewLaptop({
     const ctx = gsap.context(() => {
       if (reduce) {
         if (frameRef.current) frameRef.current.src = frameSrc(FRAMES - 1);
+        if (screenRef.current) screenRef.current.style.opacity = '1';
         gsap.set('[data-lp-word]', { opacity: 1 });
         gsap.set('[data-lp-floats] > li', { opacity: 1 });
         return;
       }
       const lid = { f: 0 };
-      let shown = 0;
+      let shown = -1;
+      // The site rides the glass from the moment it shows: each frame's
+      // screen shape (laptop-screen-quads.ts) bends the overlay to fit.
+      const showFrame = (i: number) => {
+        const img = frameRef.current;
+        const screen = screenRef.current;
+        if (!img || !screen) return;
+        shown = i;
+        img.src = frameSrc(i);
+        const rig = screen.parentElement as HTMLElement;
+        const t = screenTransform(i, rig.offsetWidth / 960);
+        screen.style.transform = t ?? '';
+        screen.style.opacity = t ? (i < 8 ? '0.6' : '1') : '0';
+      };
       gsap
         .timeline({
           defaults: { ease: 'none' },
@@ -116,20 +131,10 @@ export function PreviewLaptop({
             duration: 0.42,
             onUpdate: () => {
               const i = Math.round(lid.f);
-              if (i !== shown && frameRef.current) {
-                shown = i;
-                frameRef.current.src = frameSrc(i);
-              }
+              if (i !== shown) showFrame(i);
             },
           },
           0.04,
-        )
-        // The screen wakes once the lid is up: dark glass, then the site.
-        .fromTo(
-          '[data-lp-screen]',
-          { opacity: 0, scale: 1.04 },
-          { opacity: 1, scale: 1, duration: 0.12, ease: 'power2.out' },
-          0.44,
         )
         .fromTo(
           '[data-lp-word]',
@@ -224,7 +229,7 @@ export function PreviewLaptop({
               decoding="sync"
               className="laptop-frame"
             />
-            <div className="laptop-screen" data-lp-screen="">
+            <div ref={screenRef} className="laptop-screen" data-lp-screen="">
               <SiteShowcase />
             </div>
           </div>

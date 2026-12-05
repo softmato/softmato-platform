@@ -311,6 +311,7 @@
     border-radius: 0.3%;
     background: #0a0f0d;
     opacity: 0;
+    transform-origin: 0 0;
   }
 
   /* --- The sites on the screen (site-showcase.tsx) --- */

@@ -3,14 +3,15 @@ import { Parallax } from '@/components/motion/parallax';
 import { CmsImage } from '@/components/public/cms-image';
 import { MarkSquiggle } from '@/components/public/marks';
 import { ElasticPhoto } from '@/components/three/elastic-photo';
-import { LightForm } from '@/components/three/light-form';
 import { PLACE_COORDINATES, PLACE_PHOTO } from '@/lib/home/place';
 
 import { PlaceDome } from './place-dome';
 
 /**
- * Where the company is: a photograph of the city, the globe behind it, and the
- * one figure on this page that can be checked against something.
+ * Where the company is: a photograph of the city, a dome of photos below it,
+ * and the one figure on this page that can be checked against something. The
+ * dotted light-form globe that sat behind it was removed on 2026-12-05 (the
+ * founder found it an unwanted strip above the dome).
  *
  * The first reference film rings its globe with figures — 50 locations, 40 of
  * something else. **We have no figures like that and will not invent them**, so
@@ -41,7 +42,6 @@ export function PlaceSection() {
           { '--bloom-x': '30%', '--bloom-y': '58%' } as React.CSSProperties
         }
       />
-      <LightForm kind="globe" />
 
       <div className="mx-auto w-full max-w-6xl">
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">

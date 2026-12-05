@@ -58,16 +58,23 @@ export function PreviewSection() {
     );
   });
 
-  // Round the laptop the points float as pills, not cards (founder, same day).
-  const pills = PREVIEW_POINTS.map((point) => {
+  // Round the laptop the points float as notched cards, the icon sitting in
+  // the notch (the founder's mask, 2026-12-06).
+  const notes = PREVIEW_POINTS.map((point) => {
     const look = POINT_LOOK[point.key];
     return (
-      <li key={point.key} className="laptop-pill">
-        <IconChip icon={look.icon} tone={look.tone} size="md" solid />
-        <span>
+      <li key={point.key} className="laptop-note">
+        <div className="laptop-note__card mask-inner-round">
           <b>{point.title}</b>
-          {point.body}
-        </span>
+          <span>{point.body}</span>
+        </div>
+        <IconChip
+          icon={look.icon}
+          tone={look.tone}
+          size="lg"
+          solid
+          className="laptop-note__icon"
+        />
       </li>
     );
   });
@@ -91,7 +98,7 @@ export function PreviewSection() {
             </p>
           </div>
         }
-        floats={pills}
+        floats={notes}
       />
 
       <div className="relative z-10 mx-auto -mt-[12svh] flex lg:mt-0 w-full max-w-6xl flex-col items-center px-6">

@@ -31,35 +31,46 @@ const SLIDES = [
   { key: 'software', url: 'stockpilot.softmato.com', Site: SoftwareSite },
 ] as const;
 
-export function SiteShowcase() {
+/**
+ * `bare` drops the per-slide address bar and the corner tag, for when the
+ * sites fill a real browser frame (the portal demo's live preview).
+ */
+export function SiteShowcase({ bare = false }: { bare?: boolean }) {
   return (
-    <div className="showcase" aria-hidden="true">
+    <div
+      className={bare ? 'showcase showcase--bare' : 'showcase'}
+      aria-hidden="true"
+    >
       {SLIDES.map(({ key, url, Site }, i) => (
         <div
           key={key}
           className="showcase__slide"
           style={{ '--i': i } as React.CSSProperties}
         >
-          <div className="showcase__chrome">
-            <span className="showcase__dots">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="showcase__url">{url}</span>
-          </div>
+          {bare ? null : (
+            <div className="showcase__chrome">
+              <span className="showcase__dots">
+                <i />
+                <i />
+                <i />
+              </span>
+              <span className="showcase__url">{url}</span>
+            </div>
+          )}
           <div className="showcase__page">
             <Site />
           </div>
         </div>
       ))}
 
-      <div className="showcase__tag">
-        <i />
-        <span>
-          Live in your portal · <b>Build 62%</b>
-        </span>
-      </div>
+      {bare ? null : (
+        <div className="showcase__tag">
+          <i />
+          <span>
+            Live in your portal · <b>Build 62%</b>
+          </span>
+        </div>
+      )}
     </div>
   );
 }

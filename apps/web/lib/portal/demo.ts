@@ -1,13 +1,14 @@
 /**
  * The sample project on the public portal demo (`/client-portal`).
  *
- * Invented and labelled as a sample on the page: the shop is the in-app
- * preview `himalayan-tea`, the people are first names only, and every date is
- * counted from today so the demo never goes stale or "late".
+ * Invented and labelled as a sample on the page: the live preview is the
+ * home page's eight showcase sites (`showcase`), the people are first names
+ * only, and every date is counted from today so the demo never goes stale
+ * or "late".
  */
 import type { ProjectBundle } from '@/lib/projects/bundle';
 
-export const DEMO_PREVIEW_SLUG = 'himalayan-tea';
+export const DEMO_PREVIEW_SLUG = 'showcase';
 
 /** The one sample file, served by `client-portal/sample-brief.pdf/route.ts`. */
 export const DEMO_BRIEF_HREF = '/client-portal/sample-brief.pdf';

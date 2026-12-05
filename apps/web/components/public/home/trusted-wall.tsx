@@ -5,7 +5,6 @@ import { useEffect, useRef, type CSSProperties } from 'react';
 import { Parallax } from '@/components/motion/parallax';
 import { cn } from '@/lib/cn';
 import { OWN_PRODUCTS } from '@/lib/home/how-we-work';
-import { TRUSTED_ART } from '@/lib/home/trusted-art';
 import { prefersReducedMotion } from '@/lib/motion/reduced-motion';
 import { gsap, registerMotionPlugins } from '@/lib/motion/register';
 
@@ -33,15 +32,12 @@ const COLUMNS = [
 /** Which column's top tile each name takes, in turn — either side of the centre first. */
 const FEATURE_ORDER = [3, 5, 1, 7, 2, 6, 4, 0, 8];
 
-/** Every tile's content, worked out once: a name where one is due, art in the rest. */
-let artIndex = 0;
+/** Every tile's content, worked out once: a name where one is due, an open slot in the rest. */
 const SLOTS: TrustedSlot[][] = COLUMNS.map((column, index) => {
   const name = OWN_PRODUCTS[FEATURE_ORDER.indexOf(index)];
 
   return Array.from({ length: column.tiles }, (_, tile) =>
-    tile === 0 && name
-      ? { name }
-      : { art: TRUSTED_ART[artIndex++ % TRUSTED_ART.length]! },
+    tile === 0 && name ? { name } : { open: true as const },
   );
 });
 

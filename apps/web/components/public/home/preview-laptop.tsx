@@ -11,7 +11,7 @@ import { SiteShowcase } from './site-showcase';
 const STREAKS = Array.from({ length: 26 }, (_, i) => ({
   angle: (i * 360) / 26 + ((i * 37) % 11),
   delay: -((i * 0.53) % 1.8),
-  length: 14 + ((i * 7) % 10),
+  length: 5 + ((i * 7) % 6),
 }));
 
 /**
@@ -158,7 +158,7 @@ export function PreviewLaptop({
         </div>
 
         <p className="laptop-word" data-lp-word="" aria-hidden="true">
-          Live
+          softmato
         </p>
 
         {floats ? (

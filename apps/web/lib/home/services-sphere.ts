@@ -1,3 +1,5 @@
+import type { ToneSentence } from './tone';
+
 /**
  * Copy for the home page's "What we do" globe (`services-sphere.tsx`).
  *
@@ -9,11 +11,16 @@
  *
  * Titles and lines stay short: they sit above and below the front tile.
  */
-export const SPHERE_HEADING =
-  'Everything you need to sell, get paid and grow online.';
+/** Two-tone, like the other section headlines (`sentences.ts`). */
+export const SPHERE_HEADING: ToneSentence = [
+  { text: 'Everything you need' },
+  { text: 'to', tone: 'dim' },
+  { text: 'grow', mark: 'fill' },
+  { text: 'online.' },
+];
 
 export const SPHERE_LEDE =
-  'Websites, apps, design, payments, bookings and marketing, all from one team. Tap any tile to see how it helps your business.';
+  'Websites, apps, payments, bookings and marketing, all from one team. Tap a tile to see how it helps.';
 
 export interface SphereService {
   title: string;

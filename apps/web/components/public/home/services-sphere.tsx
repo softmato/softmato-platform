@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
+import { ToneReveal } from '@/components/motion/tone-reveal';
 import InfiniteMenu from '@/components/react-bits/infinite-menu';
 import { cn } from '@/lib/cn';
 import {
@@ -125,10 +126,11 @@ export function ServicesSphere() {
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-[40rem] text-center">
           <p className="eyebrow">What we do</p>
-          <h2 className="headline mx-auto mt-6 max-w-[18ch] text-balance text-[clamp(2rem,5.2vw,3.75rem)] leading-[1.06]">
-            {SPHERE_HEADING}
-          </h2>
-          <p className="mx-auto mt-6 max-w-[48ch] text-[16px] leading-relaxed text-muted-foreground">
+          <ToneReveal
+            sentence={SPHERE_HEADING}
+            className="display mx-auto mt-7 max-w-[19ch] text-balance text-[clamp(2.25rem,4.6vw,3.9rem)]"
+          />
+          <p className="mx-auto mt-7 max-w-[44ch] text-[16px] leading-relaxed text-muted-foreground">
             {SPHERE_LEDE}
           </p>
         </div>

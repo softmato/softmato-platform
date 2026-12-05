@@ -28,24 +28,3 @@ export const PLACE_COORDINATES = {
   longitude: '85.3240° E',
   label: 'Kathmandu, Nepal',
 } as const;
-
-/**
- * The photos in the dome under the section: the city first, then the work.
- * All from the Google Flow set; none of them shows a client or claims one.
- */
-export const PLACE_DOME = [
-  { src: '/home/photos/patan.webp', alt: 'Patan Durbar Square in the morning' },
-  { src: '/home/photos/dev-night.webp', alt: 'A developer at work at night' },
-  { src: '/home/photos/boudhanath.webp', alt: 'Boudhanath stupa at sunset' },
-  { src: '/home/photos/fiber-switch.webp', alt: 'Network cables in a switch' },
-  { src: '/home/photos/street-dusk.webp', alt: 'A Kathmandu street at dusk' },
-  { src: '/home/photos/circuit-board.webp', alt: 'A circuit board up close' },
-  {
-    src: '/home/photos/prayer-flags.webp',
-    alt: 'Prayer flags above the valley',
-  },
-  {
-    src: '/home/photos/dc-aisle.webp',
-    alt: 'A row of servers in a data centre',
-  },
-];

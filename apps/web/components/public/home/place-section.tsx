@@ -5,13 +5,12 @@ import { MarkSquiggle } from '@/components/public/marks';
 import { ElasticPhoto } from '@/components/three/elastic-photo';
 import { PLACE_COORDINATES, PLACE_PHOTO } from '@/lib/home/place';
 
-import { PlaceDome } from './place-dome';
 
 /**
- * Where the company is: a photograph of the city, a dome of photos below it,
- * and the one figure on this page that can be checked against something. The
- * dotted light-form globe that sat behind it was removed on 2026-12-05 (the
- * founder found it an unwanted strip above the dome).
+ * Where the company is: a photograph of the city and the one figure on this
+ * page that can be checked against something. The dotted light-form globe and
+ * the photo dome below it were both removed on 2026-12-05, at the founder's
+ * ask.
  *
  * The first reference film rings its globe with figures — 50 locations, 40 of
  * something else. **We have no figures like that and will not invent them**, so
@@ -99,7 +98,6 @@ export function PlaceSection() {
           </div>
         </div>
 
-        <PlaceDome />
       </div>
     </section>
   );

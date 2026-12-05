@@ -8,7 +8,6 @@ import { JsonLd } from '@/lib/seo/json-ld';
 import { siteGraph } from '@/lib/seo/organization';
 import { HERO_LEDE, HERO_TAGLINE } from '@/lib/home/hero-copy';
 import { Hero } from '@/components/public/home/hero';
-import { BusinessesSection } from '@/components/public/home/businesses-section';
 import { PaymentsSection } from '@/components/public/home/payments-section';
 import { PlaceSection } from '@/components/public/home/place-section';
 import { PreviewSection } from '@/components/public/home/preview-section';
@@ -77,7 +76,6 @@ export default async function HomePage() {
       <Statement />
       <PreviewSection />
       <PaymentsSection />
-      <BusinessesSection />
       <ProjectSteps />
       <PlaceSection />
       <RecentPosts />

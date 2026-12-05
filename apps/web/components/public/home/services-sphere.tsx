@@ -138,7 +138,7 @@ export function ServicesSphere() {
       <div
         ref={ref}
         className={cn(
-          'relative mt-8 h-[min(82svh,760px)] min-h-[460px] w-full transition-[opacity,transform] duration-1000 ease-out',
+          'relative mx-auto mt-8 h-[min(80svh,720px)] min-h-[460px] w-full max-w-[1180px] transition-[opacity,transform] duration-1000 ease-out',
           reached ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0',
         )}
       >
@@ -150,12 +150,17 @@ export function ServicesSphere() {
             roundness={0.28}
             zoom={1.4}
             autoplay={4.5}
+            // Open on the close-up, not a fly-in, and only lean back a
+            // little on a drag, so it slides across half the globe rather
+            // than pulling out to the whole ball.
+            intro={false}
+            pullBack={0.28}
             grayscale={false}
             dim={0.12}
             theme="light"
             accentColor="#047857"
             // The globe fades out at every edge instead of being cut off.
-            canvasClassName="[mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent),linear-gradient(to_bottom,transparent,#000_14%,#000_86%,transparent)] [-webkit-mask-composite:source-in]"
+            canvasClassName="[mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_16%,#000_84%,transparent),linear-gradient(to_bottom,transparent,#000_14%,#000_86%,transparent)] [-webkit-mask-composite:source-in]"
             onItemClick={(item) => router.push(item.link ?? '/services')}
             renderInfo={(item, _index, moving) => (
               <TileText

@@ -864,8 +864,10 @@ const InfiniteMenu = ({
       const target =
         rest +
         s.pullBack * pullAmount * RADIUS * 1.25 +
-        (1 - state.reveal) * RADIUS * 1.5;
-      if (!state.camera) state.camera = target + RADIUS;
+        // Softmato: with `intro` off it also skips the fly-in from far out,
+        // and opens straight on the close-up.
+        (s.intro ? (1 - state.reveal) * RADIUS * 1.5 : 0);
+      if (!state.camera) state.camera = s.intro ? target + RADIUS : target;
       state.camera += (target - state.camera) * (1 - Math.exp(-dt * 4.5));
 
       if (

@@ -1,99 +1,92 @@
 /**
- * Copy for the home page's "What we do" sphere (`services-sphere.tsx`).
+ * Copy for the home page's "What we do" globe (`services-sphere.tsx`).
  *
- * One tile per kind of work, one plain sentence each. Written the way the
- * founder asked on 2026-12-05: simple words, short sentences, as someone here
- * would say it, and nothing a client could not check.
+ * Each tile is something a business gets from working with us, said as the
+ * owner would feel it, not as a tech list: the founder asked on 2026-12-05
+ * for no "databases, servers" here and no people's faces, only the work
+ * itself. Each tile is a short loop of a product screen (rendered from CSS
+ * scenes), or a no-face Flow clip, in `public/home/clips`.
  *
- * Payments are not a tile: they have their own section further down, and the
- * page says each thing once.
+ * Titles and lines stay short: they sit above and below the front tile.
  */
-export const SPHERE_HEADING =
-  'Everything you need to get your business online.';
+export const SPHERE_HEADING = 'What your business gets from us.';
 
 export const SPHERE_LEDE =
-  'Drag the globe, or wait and it turns by itself. Each tile is one thing we do.';
-
-/*
- * Titles and lines are kept short on purpose (founder, 2026-12-05): the globe
- * sets them large beside the front tile, like React Bits' own demo, so a
- * long sentence crowds it. The services page has the full story.
- */
+  'More orders, quicker payments and less paperwork. Drag the globe, or wait and it turns by itself.';
 
 export interface SphereService {
   title: string;
   description: string;
-  /** A real photo from the Google Flow set in `public/home/photos`. */
+  /** The clip's first frame, shown until the clip can play. */
   image: string;
-  /** A short looping clip that plays over the tile once it is in front. */
-  clip?: string;
+  /** A short muted loop drawn into every copy of this tile. */
+  clip: string;
 }
 
-const photo = (name: string) => `/home/photos/${name}.webp`;
-const clip = (name: string) => `/home/clips/${name}.mp4`;
+const tile = (name: string) => ({
+  image: `/home/clips/${name}.webp`,
+  clip: `/home/clips/${name}.mp4`,
+});
 
 export const SPHERE_SERVICES: SphereService[] = [
   {
-    title: 'Websites',
-    description: 'Fast sites, easy to update.',
-    image: photo('dev-typing'),
-    clip: clip('typing'),
+    title: 'Websites that sell',
+    description: 'Fast, clear sites that bring enquiries.',
+    ...tile('website'),
   },
   {
-    title: 'Mobile apps',
-    description: 'Android and iPhone, one build.',
-    image: photo('app-testing'),
+    title: 'Your own app',
+    description: 'Android and iPhone, with your name on it.',
+    ...tile('app'),
   },
   {
-    title: 'Web design',
-    description: 'See the design first.',
-    image: photo('wireframes'),
-    clip: clip('wireframes'),
+    title: 'Paid on the spot',
+    description: 'eSewa, Khalti or Fonepay in one scan.',
+    ...tile('payment'),
   },
   {
-    title: 'App design',
-    description: 'Screens people get at once.',
-    image: photo('tablet-design'),
+    title: 'Sell online',
+    description: 'Orders, stock and delivery in one place.',
+    ...tile('shop'),
   },
   {
-    title: 'SEO',
-    description: 'Be found on Google.',
-    image: photo('seo-laptop'),
+    title: 'Bookings, day and night',
+    description: 'Customers pick a time and pay.',
+    ...tile('bookings'),
   },
   {
-    title: 'Marketing',
-    description: 'Social, ads and email.',
-    image: photo('social-shoot'),
+    title: 'Your sales, any time',
+    description: "Today's numbers on your phone.",
+    ...tile('sales'),
   },
   {
-    title: 'Online shops',
-    description: 'Sell with eSewa and Khalti.',
-    image: photo('parcel'),
+    title: 'Found on Google',
+    description: 'Show up when people search for you.',
+    ...tile('seo'),
   },
   {
-    title: 'Custom software',
-    description: 'Billing, stock, bookings.',
-    image: photo('billing-tablet'),
+    title: 'Reach more people',
+    description: 'Posts and ads that bring customers.',
+    ...tile('marketing'),
   },
   {
-    title: 'Dashboards',
-    description: 'Your numbers on one screen.',
-    image: photo('analytics-laptop'),
+    title: 'Answers day and night',
+    description: 'A chat helper on your site and WhatsApp.',
+    ...tile('chat'),
   },
   {
-    title: 'AI chat',
-    description: 'Answers customers day and night.',
-    image: photo('chat-assistant'),
+    title: 'Design you see first',
+    description: 'Check every screen before we build.',
+    ...tile('design'),
   },
   {
-    title: 'Databases',
-    description: 'Safe, backed up, quick.',
-    image: photo('storage-array'),
+    title: 'Built by hand',
+    description: 'Clean code, written for your business.',
+    ...tile('typing'),
   },
   {
-    title: 'Hosting',
-    description: 'We keep it running.',
-    image: photo('server-cables'),
-    clip: clip('servers'),
+    title: 'Plan before code',
+    description: 'We sketch every page with you first.',
+    ...tile('wireframes'),
   },
 ];

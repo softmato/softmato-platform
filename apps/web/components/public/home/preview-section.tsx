@@ -8,7 +8,6 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-import { StaggerIn } from '@/components/motion/stagger-in';
 import { ToneReveal } from '@/components/motion/tone-reveal';
 import { IconChip } from '@/components/portal/icon-chip';
 import type { Tone } from '@/components/portal/tone';
@@ -19,7 +18,7 @@ import {
   PREVIEW_POINTS,
 } from '@/lib/home/live-preview';
 
-import { LiveBuild } from './live-build';
+import { PreviewExpand } from './preview-expand';
 
 const POINT_LOOK: Record<
   (typeof PREVIEW_POINTS)[number]['key'],
@@ -32,22 +31,18 @@ const POINT_LOOK: Record<
 };
 
 /**
- * The live-preview chapter: a browser window open on a client's site at its
- * own softmato.com address, the same page on a phone beside it, and what the
- * portal holds under it. The one chapter shaped as a product shot.
+ * The live-preview chapter: the header, then a client's site in a small
+ * window over green light that opens to fill the screen as the reader
+ * scrolls (`PreviewExpand`), with what the portal holds rising over it once
+ * it is open. The one chapter shaped as a product shot.
  *
- * The browser plays a build (`LiveBuild`): the site assembled section by
- * section, a client message, the engineer's answer, the site changing to
- * match. Decorative (`aria-hidden`) — the heading, lede and points carry the
- * meaning.
+ * Until 2026-12-05 the header sat over an editor-and-browser build
+ * (`LiveBuild`); the founder kept the header and swapped what is under it.
  */
 export function PreviewSection() {
   return (
-    <section
-      id="client-portal"
-      className="stage px-6 pb-24 pt-20 sm:pb-32 sm:pt-28"
-    >
-      <div className="mx-auto w-full max-w-6xl">
+    <section id="client-portal" className="stage pb-24 pt-20 sm:pb-32 sm:pt-28">
+      <div className="mx-auto w-full max-w-6xl px-6">
         <div className="mx-auto max-w-[44rem] text-center">
           <p className="eyebrow">Client portal · {PORTAL_HOST}</p>
           <ToneReveal
@@ -58,30 +53,28 @@ export function PreviewSection() {
             {PREVIEW_LEDE}
           </p>
         </div>
+      </div>
 
-        <LiveBuild />
-
-        <StaggerIn
-          as="ul"
-          onScroll
-          className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
-        >
+      <PreviewExpand>
+        <ul className="grid w-full max-w-5xl grid-cols-2 gap-3 text-left sm:gap-4 lg:grid-cols-4">
           {PREVIEW_POINTS.map((point) => {
             const look = POINT_LOOK[point.key];
             return (
-              <li key={point.key} className="float-card p-5">
+              <li key={point.key} className="float-card p-4 sm:p-5">
                 <IconChip icon={look.icon} tone={look.tone} size="md" solid />
-                <p className="mt-4 text-[15px] font-semibold text-foreground">
+                <p className="mt-3 text-[14px] font-semibold text-foreground sm:mt-4 sm:text-[15px]">
                   {point.title}
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-1 hidden text-sm leading-relaxed text-muted-foreground sm:block">
                   {point.body}
                 </p>
               </li>
             );
           })}
-        </StaggerIn>
+        </ul>
+      </PreviewExpand>
 
+      <div className="mx-auto w-full max-w-6xl px-6">
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Link
             href="/contact"

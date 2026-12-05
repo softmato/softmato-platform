@@ -1398,23 +1398,6 @@ html[data-nav='over-dark'] header {
   }
 
   /*
-   * The payments & integrations bento (components/public/bento): an opaque
-   * soft-green fill, a hairline ring and a long shadow lifting it off the page.
-   */
-  .bento-card {
-    border-radius: calc(var(--radius) * 1.75);
-    background: radial-gradient(
-      120% 120% at 50% 0%,
-      color-mix(in oklab, var(--primary) 5%, var(--surface-strong)) 0%,
-      var(--surface-strong) 62%,
-      color-mix(in oklab, var(--surface-strong) 82%, var(--background)) 100%
-    );
-    box-shadow:
-      inset 0 0 0 1px var(--border),
-      0 24px 48px -34px color-mix(in oklab, var(--foreground) 45%, transparent);
-  }
-
-  /*
    * Magic UI's orbit. The resting transform *is* the first frame, so with the
    * animation off (reduced motion) every child still sits at its own angle on
    * the ring instead of stacking in the centre.

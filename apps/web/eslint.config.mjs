@@ -11,6 +11,16 @@ const eslintConfig = defineConfig([
     files: ['components/animate-ui/**'],
     rules: { 'react-hooks/set-state-in-effect': 'off' },
   },
+  // React Bits components, copied from its registry, mirror the latest props
+  // into a ref during render so their animation loops read fresh values
+  // without restarting, and draw plain <img> elements for caller-given media.
+  {
+    files: ['components/react-bits/**'],
+    rules: {
+      'react-hooks/refs': 'off',
+      '@next/next/no-img-element': 'off',
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

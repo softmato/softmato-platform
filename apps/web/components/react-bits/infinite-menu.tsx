@@ -423,6 +423,7 @@ const InfiniteMenu = ({
     type Clip = { el: HTMLVideoElement; index: number };
     let clips: Clip[] = [];
     let clipDrawn = 0;
+    let clipFrames = 0;
     const clipCell = document.createElement('canvas');
     const clipCtx = clipCell.getContext('2d');
     const stopClips = () => {
@@ -462,7 +463,11 @@ const InfiniteMenu = ({
         );
         drew = true;
       }
-      if (drew) gl.generateMipmap(gl.TEXTURE_2D);
+      if (drew) {
+        gl.generateMipmap(gl.TEXTURE_2D);
+        clipFrames += 1;
+        if (clipFrames % 24 === 0) root.dataset.clipFrames = String(clipFrames);
+      }
     };
     const playClips = (on: boolean) => {
       clips.forEach(({ el }) => {
@@ -636,9 +641,11 @@ const InfiniteMenu = ({
           // Chrome pauses a muted video that is not in the page, or not on
           // screen, to save power. Keep it in the globe, tiny and invisible.
           el.setAttribute('aria-hidden', 'true');
+          // It sits behind the canvas, under the front tile, at a size Chrome
+          // still treats as on screen, so its frames keep being decoded.
           el.style.cssText =
-            'position:absolute;left:50%;top:50%;width:2px;height:2px;opacity:0.01;pointer-events:none';
-          root.appendChild(el);
+            'position:absolute;left:50%;top:50%;width:96px;height:54px;transform:translate(-50%,-50%);opacity:0.02;pointer-events:none';
+          root.insertBefore(el, canvas);
           clips.push({ el, index });
           if (visible) void el.play().catch(() => {});
         }

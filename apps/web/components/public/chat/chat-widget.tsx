@@ -13,7 +13,6 @@ import {
   Square,
   X,
 } from 'lucide-react';
-import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 import ThoughtLine from '@/components/react-bits/ThoughtLine/ThoughtLine';
@@ -65,26 +64,9 @@ export function ChatWidget() {
   const reduce = useReducedMotion();
   const chat = useChat();
 
-  // A card or link in the chat can take the visitor to another page. Then the
-  // page is what they came to see: drop the blur and let it scroll. Their next
-  // message brings the blur back.
-  const pathname = usePathname();
-  const lastPath = useRef(pathname);
-  const [dim, setDim] = useState(true);
-  useEffect(() => {
-    if (pathname === lastPath.current) return;
-    lastPath.current = pathname;
-    setDim(false);
-  }, [pathname]);
-  const shaded = open && dim;
-  const send = (text: string) => {
-    setDim(true);
-    chat.send(text);
-  };
-
   // The page behind is blurred and should not scroll under the panel.
   useEffect(() => {
-    if (!shaded) return;
+    if (!open) return;
     const html = document.documentElement;
     const { overflow, scrollbarGutter } = html.style;
     html.style.overflow = 'hidden';
@@ -93,7 +75,7 @@ export function ChatWidget() {
       html.style.overflow = overflow;
       html.style.scrollbarGutter = scrollbarGutter;
     };
-  }, [shaded]);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -105,7 +87,7 @@ export function ChatWidget() {
   return (
     <>
       <AnimatePresence>
-        {shaded ? (
+        {open ? (
           <motion.div
             key="backdrop"
             aria-hidden
@@ -168,11 +150,11 @@ export function ChatWidget() {
             <Conversation
               messages={chat.messages}
               busy={chat.busy}
-              onSend={send}
+              onSend={chat.send}
             />
             <Composer
               busy={chat.busy}
-              onSend={send}
+              onSend={chat.send}
               onStop={chat.stop}
               autoFocus
             />
@@ -185,10 +167,7 @@ export function ChatWidget() {
           <motion.button
             key="launcher"
             type="button"
-            onClick={() => {
-              setDim(true);
-              setOpen(true);
-            }}
+            onClick={() => setOpen(true)}
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}

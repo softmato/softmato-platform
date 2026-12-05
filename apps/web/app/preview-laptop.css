@@ -148,7 +148,7 @@
 
     .laptop-floats > li {
       position: absolute;
-      width: min(15rem, 19vw);
+      width: min(19rem, 24vw);
       opacity: 0;
       pointer-events: auto;
       animation: laptop-bob 6s ease-in-out infinite alternate;
@@ -158,13 +158,13 @@
     .laptop-floats > li:nth-child(1) {
       left: 3vw;
       top: 30svh;
-      rotate: -3deg;
+      rotate: -2deg;
     }
 
     .laptop-floats > li:nth-child(2) {
       right: 3vw;
       top: 22svh;
-      rotate: 2.5deg;
+      rotate: 1.5deg;
       animation-delay: -2s;
     }
 
@@ -181,6 +181,40 @@
       rotate: -2deg;
       animation-delay: -1s;
     }
+  }
+
+  /* A point as a glassy pill: round icon, bold title, one muted line. */
+  .laptop-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 1.1rem 0.55rem 0.55rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--card) 82%, transparent);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, white 70%, transparent),
+      0 0 0 1px color-mix(in oklab, var(--border) 60%, transparent),
+      0 18px 40px -22px color-mix(in oklab, var(--foreground) 40%, transparent);
+  }
+
+  .laptop-pill > :first-child {
+    flex: none;
+    border-radius: 999px !important;
+  }
+
+  .laptop-pill > span {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted-foreground);
+  }
+
+  .laptop-pill b {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--foreground);
   }
 
   @keyframes laptop-bob {
@@ -230,7 +264,7 @@
    */
   .laptop-rig {
     position: relative;
-    width: min(86vw, 1180px, 112svh);
+    width: min(70vw, 960px, 92svh);
     will-change: transform;
   }
 

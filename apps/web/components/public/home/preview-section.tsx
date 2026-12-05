@@ -58,6 +58,20 @@ export function PreviewSection() {
     );
   });
 
+  // Round the laptop the points float as pills, not cards (founder, same day).
+  const pills = PREVIEW_POINTS.map((point) => {
+    const look = POINT_LOOK[point.key];
+    return (
+      <li key={point.key} className="laptop-pill">
+        <IconChip icon={look.icon} tone={look.tone} size="md" solid />
+        <span>
+          <b>{point.title}</b>
+          {point.body}
+        </span>
+      </li>
+    );
+  });
+
   return (
     <section id="client-portal" className="stage pb-24 sm:pb-32">
       <PreviewLaptop
@@ -77,7 +91,7 @@ export function PreviewSection() {
             </p>
           </div>
         }
-        floats={points}
+        floats={pills}
       />
 
       <div className="relative z-10 mx-auto -mt-[12svh] flex lg:mt-0 w-full max-w-6xl flex-col items-center px-6">

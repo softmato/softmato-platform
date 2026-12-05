@@ -609,23 +609,20 @@
     font-size: 1.3cqw;
   }
 
-  .site__product i {
+  .site__shot {
+    display: block;
+    overflow: hidden;
     flex: 1;
     min-height: 6cqw;
     border-radius: 1cqw;
-    background: linear-gradient(160deg, #fbcfe8, #f9a8d4);
+    background: #fbf6f1;
   }
 
-  .site__product i[data-tone='1'] {
-    background: linear-gradient(160deg, #fde68a, #fbbf24);
-  }
-
-  .site__product i[data-tone='2'] {
-    background: linear-gradient(160deg, #bfdbfe, #93c5fd);
-  }
-
-  .site__product i[data-tone='3'] {
-    background: linear-gradient(160deg, #d9f99d, #a3e635);
+  .site__shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .site__product b {

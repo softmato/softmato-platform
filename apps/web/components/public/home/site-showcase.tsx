@@ -144,13 +144,14 @@ function StoreSite() {
       </div>
       <div className="site__grid">
         {[
-          ['Pashmina shawl', 'NPR 4,800'],
-          ['Dhaka topi', 'NPR 950'],
-          ['Wool jacket', 'NPR 6,200'],
-          ['Felt bag', 'NPR 1,400'],
-        ].map(([n, p], i) => (
-          <span key={n} className="site__product">
-            <i data-tone={i} />
+          ['shawl', 'Pashmina shawl', 'NPR 4,800'],
+          ['topi', 'Dhaka topi', 'NPR 950'],
+          ['jacket', 'Wool jacket', 'NPR 6,200'],
+          ['bag', 'Felt bag', 'NPR 1,400'],
+        ].map(([k, n, p]) => (
+          <span key={k} className="site__product">
+            {/* Product shots made in Google Flow (2026-12-06). */}
+            <Photo src={`/home/photos/kapada-${k}.webp`} className="site__shot" />
             <span>{n}</span>
             <b>{p}</b>
           </span>

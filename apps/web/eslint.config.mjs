@@ -19,6 +19,13 @@ const eslintConfig = defineConfig([
     rules: {
       'react-hooks/refs': 'off',
       '@next/next/no-img-element': 'off',
+      // DomeGallery and Masonry as published: gesture handlers typed `any`,
+      // a random rotation seeded during render, and state synced in effects.
+      '@typescript-eslint/no-explicit-any': 'off',
+      'prefer-const': 'off',
+      'react-hooks/purity': 'off',
+      'react-hooks/set-state-in-effect': 'off',
+      'react-hooks/preserve-manual-memoization': 'off',
     },
   },
   // Override default ignores of eslint-config-next.

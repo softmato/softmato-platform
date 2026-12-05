@@ -81,6 +81,9 @@ importers:
       '@softmato/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@use-gesture/react':
+        specifier: ^10.2.27
+        version: 10.3.1(react@19.2.8)
       cobe:
         specifier: ^0.6.4
         version: 0.6.5

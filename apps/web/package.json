@@ -27,6 +27,7 @@
     "@softmato/payment-core": "workspace:*",
     "@softmato/sdk": "workspace:*",
     "@softmato/ui": "workspace:*",
+    "@use-gesture/react": "^10.2.27",
     "cobe": "^0.6.4",
     "drizzle-orm": "^0.38.3",
     "gsap": "^3.15.0",

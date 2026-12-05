@@ -153,7 +153,6 @@ export function ServicesSphere() {
             // Open on the close-up, not a fly-in, and only lean back a
             // little on a drag, so it slides across half the globe rather
             // than pulling out to the whole ball.
-            intro={false}
             pullBack={0.28}
             grayscale={false}
             dim={0.12}

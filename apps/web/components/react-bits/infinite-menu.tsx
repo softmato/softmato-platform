@@ -820,7 +820,10 @@ const InfiniteMenu = ({
               state.orientation,
             ),
           );
-          state.speed *= Math.exp(-dt * (6 - 5 * s.inertia));
+          // Softmato: the entrance spin holds until the tiles have loaded,
+          // so it plays as the visitor arrives instead of burning out
+          // behind blank tiles.
+          if (state.started) state.speed *= Math.exp(-dt * (6 - 5 * s.inertia));
         } else {
           state.speed = 0;
         }
@@ -861,13 +864,11 @@ const InfiniteMenu = ({
 
       const rest = restDistance();
       const pullAmount = clamp(drag.active ? 1 : state.speed / 2.2, 0, 1);
-      const target =
-        rest +
-        s.pullBack * pullAmount * RADIUS * 1.25 +
-        // Softmato: with `intro` off it also skips the fly-in from far out,
-        // and opens straight on the close-up.
-        (s.intro ? (1 - state.reveal) * RADIUS * 1.5 : 0);
-      if (!state.camera) state.camera = s.intro ? target + RADIUS : target;
+      // Softmato: no fly-in from the whole globe. The entrance is the spin
+      // alone: it starts in the pulled-back "held" view (from the speed
+      // above) and settles into the close-up as the spin slows.
+      const target = rest + s.pullBack * pullAmount * RADIUS * 1.25;
+      if (!state.camera) state.camera = target;
       state.camera += (target - state.camera) * (1 - Math.exp(-dt * 4.5));
 
       if (

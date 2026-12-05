@@ -9,10 +9,11 @@
  *
  * Titles and lines stay short: they sit above and below the front tile.
  */
-export const SPHERE_HEADING = 'What your business gets from us.';
+export const SPHERE_HEADING =
+  'Everything you need to sell, get paid and grow online.';
 
 export const SPHERE_LEDE =
-  'More orders, quicker payments and less paperwork. Drag the globe, or wait and it turns by itself.';
+  'Websites, apps, design, payments, bookings and marketing, all from one team. Tap any tile to see how it helps your business.';
 
 export interface SphereService {
   title: string;

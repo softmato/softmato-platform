@@ -154,7 +154,7 @@ export function ServicesSphere() {
             tileSize={0.7}
             roundness={0.28}
             zoom={1.4}
-            autoplay={4.5}
+            autoplay={2.5}
             // Open on the close-up, not a fly-in, and only lean back a
             // little on a drag, so it slides across half the globe rather
             // than pulling out to the whole ball.

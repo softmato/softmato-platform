@@ -12,10 +12,13 @@ import type { ToneSentence } from './tone';
  * has said we connect products to. No counts, no clients, no prices.
  */
 
+// Plain words for what the section shows: customers pay with the wallets
+// they already use (eSewa, Khalti, Fonepay), inside the client's product.
 export const INTEGRATIONS_HEADING: ToneSentence = [
-  { text: 'Works with' },
-  { text: 'the apps your customers', tone: 'dim' },
-  { text: 'already use.' },
+  { text: 'Get' },
+  { text: 'paid', mark: 'fill' },
+  { text: 'the way Nepal', tone: 'dim' },
+  { text: 'already pays.' },
 ];
 
 export const BENTO_COPY = {

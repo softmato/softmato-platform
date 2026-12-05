@@ -203,7 +203,7 @@ export function PreviewLaptop({
         </div>
 
         <p className="laptop-word" data-lp-word="" aria-hidden="true">
-          softmato
+          LIVE
         </p>
 
         {floats ? (

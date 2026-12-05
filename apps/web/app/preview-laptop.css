@@ -179,7 +179,6 @@
 
     .laptop-floats > li {
       position: absolute;
-      width: min(17.5rem, 22vw);
       opacity: 0;
       pointer-events: auto;
       animation: laptop-bob 6s ease-in-out infinite alternate;
@@ -213,96 +212,25 @@
     }
   }
 
-  /*
-   * A point as a card with a rounded notch cut from its top-right corner
-   * (`.mask-inner-round`, the founder's mask), the icon floating in the
-   * notch. The mask clips box-shadow, so the shadow is a drop-shadow on the
-   * <li>, which follows the cut shape.
-   */
+  /* A point as a small floating pill: icon chip and title. */
   .laptop-note {
-    filter: drop-shadow(0 14px 22px rgba(4, 18, 13, 0.14));
-  }
-
-  .laptop-note__card {
-    display: block;
-    padding: 1.1rem 1.25rem 1.2rem;
-    background: var(--card);
-    font-size: 13px;
-    line-height: 1.45;
-    color: var(--muted-foreground);
-  }
-
-  /* Text wraps round the notch instead of running under it. */
-  .laptop-note__card::before {
-    content: '';
-    float: right;
-    width: calc(72px - 1.25rem + 0.6rem);
-    height: calc(72px - 1.1rem + 0.3rem);
-  }
-
-  .laptop-note__card b {
-    display: block;
-    margin-bottom: 0.35rem;
-    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 1.1rem 0.4rem 0.4rem;
+    border-radius: 999px;
+    font-size: 13.5px;
     font-weight: 600;
-    line-height: 1.3;
+    white-space: nowrap;
     color: var(--foreground);
+    background: var(--card);
+    box-shadow:
+      0 10px 24px -8px rgba(4, 18, 13, 0.22),
+      0 0 0 1px rgba(4, 18, 13, 0.05);
   }
 
   .laptop-note__icon {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    width: 60px !important;
-    height: 60px !important;
     border-radius: 999px !important;
-  }
-
-  .mask-inner-round {
-    --notch-width: 72px;
-    --notch-height: 72px;
-    --radius: 20px;
-    border-radius: var(--radius);
-    mask:
-      radial-gradient(
-        circle at calc(100% - var(--radius))
-          calc(var(--notch-height) + var(--radius)),
-        #000 calc(var(--radius) - 0.5px),
-        #0000 calc(var(--radius) + 0.5px)
-      ),
-      radial-gradient(
-        circle at calc(100% - var(--notch-width) - var(--radius)) var(--radius),
-        #000 calc(var(--radius) - 0.5px),
-        #0000 calc(var(--radius) + 0.5px)
-      ),
-      conic-gradient(
-        at calc(100% - var(--radius)) calc(var(--notch-height) + var(--radius)),
-        #0000 90deg,
-        #000 0
-      ),
-      conic-gradient(
-        at calc(100% - var(--notch-width) - var(--radius)) var(--radius),
-        #0000 90deg,
-        #000 0
-      ),
-      radial-gradient(
-        circle at calc(100% - var(--notch-width) + var(--radius))
-          calc(var(--notch-height) - var(--radius)),
-        #0000 calc(var(--radius) - 0.5px),
-        #000 calc(var(--radius) + 0.5px)
-      ),
-      conic-gradient(
-        at calc(100% - var(--notch-width) + var(--radius)) var(--notch-height),
-        #0000 90deg,
-        #000 0
-      ),
-      conic-gradient(
-        at calc(100% - var(--notch-width))
-          calc(var(--notch-height) - var(--radius)),
-        #0000 90deg,
-        #000 0
-      );
-    mask-composite: add, add, intersect, intersect, intersect, intersect, add;
   }
 
   @keyframes laptop-bob {
@@ -311,7 +239,7 @@
     }
   }
 
-  /* The big soft word behind the laptop, after the reference's brand word. */
+  /* The big soft LIVE behind the laptop, after the reference's brand word. */
   .laptop-word {
     position: absolute;
     inset-inline: 0;
@@ -319,15 +247,15 @@
     z-index: 1;
     margin: 0;
     text-align: center;
-    font-size: clamp(5rem, 15vw, 15rem);
+    font-size: clamp(7rem, 24vw, 24rem);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.05em;
     color: transparent;
     background: linear-gradient(
       to bottom,
-      color-mix(in oklab, #10b981 42%, white),
-      color-mix(in oklab, #34d399 18%, white) 75%
+      color-mix(in oklab, #10b981 55%, white),
+      color-mix(in oklab, #34d399 26%, white) 75%
     );
     background-clip: text;
     -webkit-background-clip: text;

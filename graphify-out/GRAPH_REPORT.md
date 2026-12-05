@@ -1,11 +1,11 @@
 # Graph Report - company  (2026-12-06)
 
 ## Corpus Check
-- 934 files · ~1,273,502 words
+- 934 files · ~1,257,978 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 5474 nodes · 12107 edges · 253 communities (238 shown, 15 thin omitted)
+- 5474 nodes · 12107 edges · 249 communities (236 shown, 13 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 169 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
@@ -241,15 +241,11 @@
 - [[_COMMUNITY_Community 223|Community 223]]
 - [[_COMMUNITY_Community 224|Community 224]]
 - [[_COMMUNITY_Community 225|Community 225]]
-- [[_COMMUNITY_Community 226|Community 226]]
-- [[_COMMUNITY_Community 227|Community 227]]
-- [[_COMMUNITY_Community 228|Community 228]]
 - [[_COMMUNITY_Community 229|Community 229]]
+- [[_COMMUNITY_Community 231|Community 231]]
 - [[_COMMUNITY_Community 233|Community 233]]
-- [[_COMMUNITY_Community 235|Community 235]]
-- [[_COMMUNITY_Community 237|Community 237]]
-- [[_COMMUNITY_Community 238|Community 238]]
-- [[_COMMUNITY_Community 240|Community 240]]
+- [[_COMMUNITY_Community 234|Community 234]]
+- [[_COMMUNITY_Community 236|Community 236]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `[Unreleased]` - 249 edges
@@ -275,7 +271,7 @@
 - `removeDomainAction()` --calls--> `removeDomain()`  [INFERRED]
   apps/web/app/(admin)/admin/applications/domain-actions.ts → packages/payment-core/applications/domains-manage.ts
 
-## Communities (253 total, 15 thin omitted)
+## Communities (249 total, 13 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.01
@@ -283,243 +279,243 @@ Nodes (244): Added, Added, Added, Added, Added, Added, Added, Added (+236 more)
 
 ### Community 1 - "Community 1"
 Cohesion: 0.05
-Nodes (46): 1. When to stop and ask, 2. Money — absolute rules, 3. Never weaken a constraint, 4. Libraries, 5. Error handling, 6. Security, 7. Wrong even if it works, 8. Working method (+38 more)
+Nodes (72): AccountsPage(), adminMode(), AccountLedgerPage(), isSource(), JournalsPage(), metadata, AccountLedger, BALANCE_SHEET (+64 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.14
-Nodes (44): addDeliverableAction(), addMilestoneAction(), addPersonAction(), schema, addStageAction(), createClientAction(), InviteState, schema (+36 more)
+Cohesion: 0.05
+Nodes (65): MessageState, postMessage(), reviewDeliverable(), ReviewState, addClientPerson(), createClient(), NewClientInput, AdminClientsPage() (+57 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.05
-Nodes (62): CssIcon(), IconProps, JsonIcon(), TsIcon(), TsxIcon(), CommonControlledStateProps, useControlledState(), getStrictContext() (+54 more)
+Cohesion: 0.1
+Nodes (42): CLASSES, metadata, NUMERIC_FIELDS, DashboardSnapshot, FILTERS, FilterLink(), Chip(), PostSummary (+34 more)
 
 ### Community 4 - "Community 4"
-Cohesion: 0.06
-Nodes (45): ClientPortalDemoPage(), metadata, listPublishedPosts(), BuildTiers(), ClosingCta(), DeviceScreen(), PlaceDome(), PLACE_COORDINATES (+37 more)
+Cohesion: 0.14
+Nodes (47): addDeliverableAction(), addMilestoneAction(), addPersonAction(), schema, addStageAction(), createClientAction(), InviteState, schema (+39 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.06
-Nodes (53): MessageState, postMessage(), reviewDeliverable(), ReviewState, addClientPerson(), createClient(), NewClientInput, AdminClientsPage() (+45 more)
+Cohesion: 0.05
+Nodes (46): 1. When to stop and ask, 2. Money — absolute rules, 3. Never weaken a constraint, 4. Libraries, 5. Error handling, 6. Security, 7. Wrong even if it works, 8. Working method (+38 more)
 
 ### Community 6 - "Community 6"
-Cohesion: 0.09
-Nodes (30): EnrolmentHandoff(), RecordRefundDialog(), RotateTotpFormProps, SubmitButton(), TotpSetupProps, ActionForm(), ActionFormState, InviteDetails (+22 more)
+Cohesion: 0.06
+Nodes (41): callbackUrl(), decodeResponse(), EsewaConfig, EsewaProviderAdapter, HOSTS, missing(), STATUS, transactionUuidFor() (+33 more)
 
 ### Community 7 - "Community 7"
-Cohesion: 0.12
-Nodes (39): NUMERIC_FIELDS, DashboardActivity(), DashboardInvoices(), DASHBOARD_TABS, DashboardInvoice, DashboardMethod, DashboardMonth, DashboardPaymentFilter (+31 more)
-
-### Community 8 - "Community 8"
 Cohesion: 0.03
 Nodes (66): Added, Added, Added, Added, Added, Added, Added, Added (+58 more)
+
+### Community 8 - "Community 8"
+Cohesion: 0.05
+Nodes (47): INVOICE_STATUSES, InvoiceFilter, InvoiceRow, InvoiceTotals, listInvoices(), numberingGaps(), whereFor(), listPayments() (+39 more)
 
 ### Community 9 - "Community 9"
 Cohesion: 0.05
 Nodes (53): BlogPostSeed, blogPostSeeds, PageSeed, pageSeeds, ProductPageSeed, productPageSeeds, ServiceSeed, serviceSeeds (+45 more)
 
 ### Community 10 - "Community 10"
-Cohesion: 0.06
-Nodes (43): AdminProject, BrowserFrame(), DEVICES, DeliverableReview(), demoBundle(), EmptyArt(), ProjectView(), RefreshOnReturn() (+35 more)
+Cohesion: 0.07
+Nodes (43): AdminProject, BrowserFrame(), DEVICES, DeliverableReview(), demoBundle(), ProjectView(), RefreshOnReturn(), STYLE (+35 more)
 
 ### Community 11 - "Community 11"
-Cohesion: 0.07
-Nodes (44): AGING_BUCKETS, AgingBucket, AgingRow, receivablesAging(), AgingReport(), BalanceSheetReport(), Cell, rupees() (+36 more)
+Cohesion: 0.1
+Nodes (27): EnrolmentHandoff(), RecordRefundDialog(), RotateTotpFormProps, SubmitButton(), TotpSetupProps, ActionForm(), ActionFormState, InviteDetails (+19 more)
 
 ### Community 12 - "Community 12"
-Cohesion: 0.09
-Nodes (43): AccountsPage(), CLASSES, metadata, adminMode(), AccountLedgerPage(), metadata, isSource(), JournalsPage() (+35 more)
+Cohesion: 0.07
+Nodes (45): aim(), Ask, ASK_MS, askOf(), LiveBuildAsks(), Tweak, AskState, BASE_REQUESTS (+37 more)
 
 ### Community 13 - "Community 13"
-Cohesion: 0.06
-Nodes (40): INVOICE_STATUSES, InvoiceFilter, InvoiceRow, InvoiceTotals, listInvoices(), numberingGaps(), whereFor(), listPayments() (+32 more)
+Cohesion: 0.05
+Nodes (42): Application, APPLICATION_SCOPES, ApplicationCredential, applicationCredentials, ApplicationDomain, applicationDomains, applications, ApplicationScope (+34 more)
 
 ### Community 14 - "Community 14"
-Cohesion: 0.08
-Nodes (45): confirmOfflinePayment(), pendingCash(), RecordedOfflinePayment, RecordOfflinePaymentInput, rejectOfflinePayment(), buildReceipt(), Receipt, ReceiptInput (+37 more)
+Cohesion: 0.06
+Nodes (52): CommonControlledStateProps, useControlledState(), getStrictContext(), Accordion(), AccordionContent(), AccordionContentProps, AccordionContextType, AccordionHeader() (+44 more)
 
 ### Community 15 - "Community 15"
 Cohesion: 0.07
-Nodes (43): acceptInvitation(), AcceptInviteState, MESSAGES, signIn(), SignInState, metadata, PortalLoginPage(), AuthFrame() (+35 more)
+Nodes (38): listPublishedProducts(), BuildTiers(), ClosingCta(), DeviceScreen(), PlaceDome(), PLACE_COORDINATES, PLACE_DOME, PLACE_PHOTO (+30 more)
 
 ### Community 16 - "Community 16"
+Cohesion: 0.08
+Nodes (44): confirmOfflinePayment(), pendingCash(), RecordedOfflinePayment, RecordOfflinePaymentInput, rejectOfflinePayment(), buildReceipt(), Receipt, ReceiptInput (+36 more)
+
+### Community 17 - "Community 17"
 Cohesion: 0.09
 Nodes (24): covering, DarkNavZone(), BLOOM_LAYERS, EXIT_DX, HeroArc(), CRESCENT_LAYERS, HeroEye(), EXIT_DX (+16 more)
 
-### Community 17 - "Community 17"
+### Community 18 - "Community 18"
 Cohesion: 0.06
 Nodes (53): 1. Conventions, 2. Authentication, 3. Endpoints, 4. Outbound webhooks, 5.1 `manual_qr`, 5.1 `manual_qr` — **removed 2026-08-16**, 5.2 Khalti (KPG v2), 5.3 eSewa (+45 more)
 
-### Community 18 - "Community 18"
-Cohesion: 0.06
-Nodes (35): Breadcrumbs(), CashRow, listCash(), Offline, ContentTable(), AdminCashPage(), CashCard(), metadata (+27 more)
-
 ### Community 19 - "Community 19"
-Cohesion: 0.08
-Nodes (32): BankReply, FonepayConfig, HOSTS, STATUS, StatusReply, PAYMENT_ERROR_STATUS, PaymentError, PaymentErrorCode (+24 more)
-
-### Community 20 - "Community 20"
-Cohesion: 0.1
-Nodes (41): dmSans, inter, metadata, outfit, plexMono, robots(), sitemap(), isIndexableLegalDocument() (+33 more)
-
-### Community 21 - "Community 21"
-Cohesion: 0.1
-Nodes (35): amountInWords(), numberInWords(), ONES, SCALES, TENS, underHundred(), underThousand(), InvoiceSheet() (+27 more)
-
-### Community 22 - "Community 22"
-Cohesion: 0.15
-Nodes (31): AboutPage(), generateMetadata(), BlogIndexPage(), generateMetadata(), PostList(), CareersPage(), generateMetadata(), metadataFor() (+23 more)
-
-### Community 23 - "Community 23"
 Cohesion: 0.07
 Nodes (34): BentoCard(), BentoGrid(), BANK_SLUGS, bankMark(), BankSlug, BrandMark(), MarkAsset, ProviderBadge() (+26 more)
 
-### Community 24 - "Community 24"
-Cohesion: 0.08
-Nodes (39): identityContext(), retrieveContext(), chunkMarkdown(), KnowledgeChunk, getIndex(), KNOWLEDGE_FILES, knowledgeDir(), loadChunks() (+31 more)
+### Community 20 - "Community 20"
+Cohesion: 0.07
+Nodes (32): Breadcrumbs(), CashRow, listCash(), Offline, ContentTable(), AdminCashPage(), CashCard(), metadata (+24 more)
 
-### Community 25 - "Community 25"
-Cohesion: 0.1
-Nodes (31): createContent(), publishContent(), unpublishContent(), revalidateContent(), saveContent(), ActionResult, databaseMessage(), parseId() (+23 more)
-
-### Community 26 - "Community 26"
+### Community 21 - "Community 21"
 Cohesion: 0.04
 Nodes (47): 0. How to use this brief, 1. What this product is, 2. Palette — soil ⚠ SUPERSEDED, 3.1 Public site — `softmato.com`, 3.2 Admin panel — `admin.softmato.com`, 3.3 Checkout — `payment.softmato.com`, 3.4 Client portal — `agency.softmato.com`, 3.4 Client portal — `client.softmato.com` (+39 more)
 
-### Community 27 - "Community 27"
+### Community 22 - "Community 22"
+Cohesion: 0.14
+Nodes (28): generateMetadata(), BlogIndexPage(), generateMetadata(), PostList(), generateMetadata(), metadataFor(), getPage, listPublishedPosts() (+20 more)
+
+### Community 23 - "Community 23"
+Cohesion: 0.1
+Nodes (30): createContent(), publishContent(), unpublishContent(), revalidateContent(), saveContent(), ActionResult, databaseMessage(), parseId() (+22 more)
+
+### Community 24 - "Community 24"
 Cohesion: 0.11
-Nodes (34): buildInvoiceDocument(), customerParty(), documentStatus(), documentIssues(), SheetWarning(), findInvoice(), findPayment(), InvoiceLineRecord (+26 more)
+Nodes (33): amountInWords(), numberInWords(), ONES, SCALES, TENS, underHundred(), underThousand(), InvoiceSheet() (+25 more)
+
+### Community 25 - "Community 25"
+Cohesion: 0.11
+Nodes (36): receiptAttachment(), buildInvoiceDocument(), customerParty(), documentStatus(), documentIssues(), SheetWarning(), findInvoice(), findPayment() (+28 more)
+
+### Community 26 - "Community 26"
+Cohesion: 0.14
+Nodes (28): NotFound(), sitemap(), isIndexableLegalDocument(), LegalReadiness, getLegalDocument, getPost, getProductPage, getService (+20 more)
+
+### Community 27 - "Community 27"
+Cohesion: 0.09
+Nodes (36): identityContext(), retrieveContext(), chunkMarkdown(), KnowledgeChunk, getIndex(), KNOWLEDGE_FILES, knowledgeDir(), loadChunks() (+28 more)
 
 ### Community 28 - "Community 28"
-Cohesion: 0.15
-Nodes (25): NotFound(), getLegalDocument, getPost, getProductPage, getService, listPublishedLegalDocuments(), published(), publishedSlugs() (+17 more)
+Cohesion: 0.09
+Nodes (31): DocumentFormat, joinReference(), encodeRandom(), encodeTime(), newRequestId(), apiError(), apiJson(), secretExpiryHeaders() (+23 more)
 
 ### Community 29 - "Community 29"
 Cohesion: 0.08
-Nodes (27): ApplicationHeader(), DeleteApplicationForm(), DomainList(), FieldError(), KeyLegend(), KEYS, KIND_LABEL, NewProductDraft (+19 more)
+Nodes (26): ApplicationHeader(), DeleteApplicationForm(), FieldError(), KeyLegend(), KEYS, KIND_LABEL, NewProductDraft, ProductField() (+18 more)
 
 ### Community 30 - "Community 30"
-Cohesion: 0.07
-Nodes (37): products, Application, APPLICATION_SCOPES, ApplicationCredential, applicationCredentials, ApplicationDomain, applicationDomains, applications (+29 more)
-
-### Community 31 - "Community 31"
 Cohesion: 0.08
 Nodes (22): Business, BUSINESSES, BusinessesSection(), ITEMS, PREVIEW_HEADING, PREVIEW_POINTS, PreviewExpand(), useNarrow() (+14 more)
 
-### Community 32 - "Community 32"
+### Community 31 - "Community 31"
 Cohesion: 0.12
-Nodes (33): attach(), invoiceAttachment(), receiptAttachment(), safe(), documentPdf(), DocumentPdfResult, documentKeyFor(), isFinal() (+25 more)
+Nodes (34): documentFile(), safeFilename(), attach(), invoiceAttachment(), safe(), documentPdf(), DocumentPdfResult, documentKeyFor() (+26 more)
+
+### Community 32 - "Community 32"
+Cohesion: 0.08
+Nodes (32): AccountingError, allocateDocumentNo(), allocateSequence(), COLUMN, formatDocumentNo(), SequenceKind, TABLE, WIDTH (+24 more)
 
 ### Community 33 - "Community 33"
-Cohesion: 0.08
-Nodes (31): AccountingError, allocateDocumentNo(), allocateSequence(), COLUMN, formatDocumentNo(), SequenceKind, TABLE, WIDTH (+23 more)
+Cohesion: 0.09
+Nodes (33): expireOne(), ExpireSessionsResult, expireStaleSessions(), OPEN, PAYMENT_ERROR_STATUS, PaymentErrorCode, PUBLIC_MESSAGE, FormPost (+25 more)
 
 ### Community 34 - "Community 34"
 Cohesion: 0.08
-Nodes (30): callbackUrl(), decodeResponse(), EsewaConfig, EsewaProviderAdapter, HOSTS, missing(), STATUS, transactionUuidFor() (+22 more)
+Nodes (34): SignResponse, uploadImage(), UploadResult, MediaInsert(), isVideoMime(), html, key, message (+26 more)
 
 ### Community 35 - "Community 35"
-Cohesion: 0.09
-Nodes (30): aim(), Ask, ASK_MS, askOf(), LiveBuildAsks(), Tweak, AskState, BASE_REQUESTS (+22 more)
+Cohesion: 0.11
+Nodes (33): dmSans, inter, metadata, outfit, plexMono, logoDataUri(), OpengraphImage(), size (+25 more)
 
 ### Community 36 - "Community 36"
+Cohesion: 0.11
+Nodes (24): ServicesSection(), bulletHighlights(), splitSections(), BlurIn(), TextTag, Drift(), ProductFloatIcon(), ProductIcon() (+16 more)
+
+### Community 37 - "Community 37"
 Cohesion: 0.08
 Nodes (37): EnrolPage(), authorize(), decryptSecret(), deriveFromKey(), encryptSecret(), key(), checkTotp(), createTotpEnrolment() (+29 more)
 
-### Community 37 - "Community 37"
+### Community 38 - "Community 38"
 Cohesion: 0.11
 Nodes (31): readProduct(), assertRegisteredHost(), isRegisteredHost(), addDomain(), AddDomainInput, removeDomain(), normalizeHostname(), normalizeHostnameInput() (+23 more)
 
-### Community 38 - "Community 38"
+### Community 39 - "Community 39"
 Cohesion: 0.05
 Nodes (40): 10. Reconciliation targets, 11. Open items for the accountant, 1. Account numbering, 2. Assets, 3. Liabilities, 4. Equity, 5. Revenue, 6. Direct costs (+32 more)
 
-### Community 39 - "Community 39"
+### Community 40 - "Community 40"
 Cohesion: 0.06
 Nodes (32): APPS, AutomationVisual(), BARS, BORDER_STYLE, CardState, CHART, clamp(), CollaborationVisual() (+24 more)
 
-### Community 40 - "Community 40"
-Cohesion: 0.08
-Nodes (20): accounts, transactions, PaymentProvider, paymentProviders, ReconciliationItem, reconciliationItems, ReconciliationRun, reconciliationRuns (+12 more)
-
 ### Community 41 - "Community 41"
-Cohesion: 0.1
-Nodes (30): expireOne(), ExpireSessionsResult, expireStaleSessions(), OPEN, FormPost, isPastExpiry(), expireIfDue(), loadPayableSession() (+22 more)
+Cohesion: 0.07
+Nodes (27): Account, accountClass, normalBalance, Product, productKind, products, entryDirection, journalEntries (+19 more)
 
 ### Community 42 - "Community 42"
-Cohesion: 0.12
-Nodes (27): Chat, LiveBuildBadge(), LiveBuildChat(), TASKS, fileName(), leaf(), Block(), BuildContext (+19 more)
+Cohesion: 0.07
+Nodes (19): AiProvider, defaultAiProvider, GeminiAiProvider, GroqAiProvider, OpenAiProvider, OpenRouterAiProvider, ResilientAiProvider, AiProviderChatParams (+11 more)
 
 ### Community 43 - "Community 43"
-Cohesion: 0.11
-Nodes (27): updateProjectAction(), POST, schema, POST(), env, notifyClientOfDeploy(), SURFACE_LABELS, PortalProjectPage() (+19 more)
+Cohesion: 0.09
+Nodes (29): DashboardActivity(), DashboardInvoices(), DASHBOARD_TABS, DashboardInvoice, DashboardMethod, DashboardMonth, DashboardPayment, DashboardPaymentFilter (+21 more)
 
 ### Community 44 - "Community 44"
 Cohesion: 0.1
 Nodes (23): WALLET_MARKS, CARE, DIRECT_LINE, OWN_PRODUCTS, PORTAL, SHIPPED, WorkAvatar(), WorkCareCard() (+15 more)
 
 ### Community 45 - "Community 45"
-Cohesion: 0.09
-Nodes (29): uploadCmsImage(), UploadResult, cmsObjectKey(), DetectedImage, extensionForMime(), isImageMime(), Signature, SIGNATURES (+21 more)
-
-### Community 46 - "Community 46"
 Cohesion: 0.16
 Nodes (22): optionalText, requiredText, SEO_FIELDS, seoSchema, slugSchema, SORT_ORDER_FIELD, sortOrderSchema, tagsSchema (+14 more)
 
-### Community 47 - "Community 47"
-Cohesion: 0.13
-Nodes (21): bulletHighlights(), splitSections(), BlurIn(), TextTag, Drift(), ProductFloatIcon(), ProductIcon(), siteHost() (+13 more)
-
-### Community 48 - "Community 48"
-Cohesion: 0.1
-Nodes (29): BookingFailure, BookingOutcome, BookingRecord, getAllLeads(), getAvailableSlots(), LeadEntry, LeadRecord, leadsStore (+21 more)
-
-### Community 49 - "Community 49"
+### Community 46 - "Community 46"
 Cohesion: 0.06
 Nodes (31): 1. Principles, 2.1 A journal cannot commit unbalanced, 2.2 Ledger rows are immutable, 2.3 Closed periods reject postings, 2.4 An admin cannot exist without 2FA, 2. The four guarantees, 3. Ledger structure, 4. Tables that carry the most weight (+23 more)
 
-### Community 50 - "Community 50"
+### Community 47 - "Community 47"
+Cohesion: 0.09
+Nodes (21): ABOUT_MARKS, CAREERS_MARKS, ContactPage(), LEGAL_MARKS, CareArt(), CareKind, ContactDetails(), FooterStars() (+13 more)
+
+### Community 48 - "Community 48"
+Cohesion: 0.14
+Nodes (23): CHAT, Chat, LiveBuildBadge(), LiveBuildChat(), TASKS, Block(), Photo(), Pop() (+15 more)
+
+### Community 49 - "Community 49"
 Cohesion: 0.07
 Nodes (19): ITEMS, ServicesSphere(), SPHERE_HEADING, SPHERE_SERVICES, SphereService, TileText(), ToneSegment, ToneSentence (+11 more)
 
-### Community 51 - "Community 51"
+### Community 50 - "Community 50"
 Cohesion: 0.08
 Nodes (32): 10. Quality floor, 11. Before adding anything visual, 1. Direction: the ledger, 1. Direction: warm paper, quiet emerald, 1. Direction: white, black and emerald, 2. Palette, 3. Typography, 4. The signature: greenbar tables (+24 more)
 
-### Community 52 - "Community 52"
+### Community 51 - "Community 51"
 Cohesion: 0.11
 Nodes (14): CANDLES, SLIDES, Cutout(), k(), Photo(), Title(), AgencySite(), FintechSite() (+6 more)
 
+### Community 52 - "Community 52"
+Cohesion: 0.11
+Nodes (26): BookingFailure, BookingOutcome, BookingRecord, getAllLeads(), getAvailableSlots(), LeadEntry, LeadRecord, leadsStore (+18 more)
+
 ### Community 53 - "Community 53"
-Cohesion: 0.13
-Nodes (21): documentFile(), DocumentFormat, joinReference(), safeFilename(), encodeRandom(), encodeTime(), newRequestId(), apiError() (+13 more)
+Cohesion: 0.19
+Nodes (26): requireAdmin(), DomainList(), DomainRow, addCredentialAction(), confirmIdentity(), confirmIfProduction(), confirmName(), deleteApplicationAction() (+18 more)
 
 ### Community 54 - "Community 54"
-Cohesion: 0.09
-Nodes (22): FiscalPeriod, fiscalPeriods, periodStatus, entryDirection, journalEntries, JournalEntry, journalSource, ledgerEntries (+14 more)
+Cohesion: 0.11
+Nodes (24): acceptInvitation(), AcceptInviteState, MESSAGES, signIn(), SignInState, metadata, PortalLoginPage(), AuthFrame() (+16 more)
 
 ### Community 55 - "Community 55"
-Cohesion: 0.1
-Nodes (27): Cursor(), CursorContainer(), CursorContainerProps, CursorContextType, CursorFollow(), CursorFollowAlign, CursorFollowProps, CursorFollowSide (+19 more)
+Cohesion: 0.12
+Nodes (26): agencyOrigin(), hasAgencyHost(), hasPortalHost(), portalOrigin(), SURFACE_LABELS, PortalProjectPage(), IN_APP_PREVIEWS, previewHost() (+18 more)
 
 ### Community 56 - "Community 56"
-Cohesion: 0.08
-Nodes (25): __resetStore(), AiProvider, defaultAiProvider, SmartFallbackProvider, AiProviderChatParams, AiProviderResponse, BookMeetingParams, ChatMessage (+17 more)
-
-### Community 57 - "Community 57"
-Cohesion: 0.2
-Nodes (25): requireAdmin(), DomainRow, addCredentialAction(), confirmIdentity(), confirmIfProduction(), confirmName(), deleteApplicationAction(), readDomains() (+17 more)
-
-### Community 58 - "Community 58"
 Cohesion: 0.07
 Nodes (28): AdminUser, adminUsers, AuditLog, auditLogs, Client, clients, clientSessions, ClientUser (+20 more)
 
-### Community 59 - "Community 59"
-Cohesion: 0.08
-Nodes (21): AuditRecord, paymentSessions, audited, makeAttempt(), makeSession(), NOW, receipts, adapter (+13 more)
+### Community 57 - "Community 57"
+Cohesion: 0.1
+Nodes (26): Cursor(), CursorContainer(), CursorContainerProps, CursorContextType, CursorFollow(), CursorFollowAlign, CursorFollowProps, CursorFollowSide (+18 more)
 
-### Community 60 - "Community 60"
+### Community 58 - "Community 58"
+Cohesion: 0.13
+Nodes (19): POST, schema, POST(), env, portalBaseUrl(), notifyClientOfDeploy(), projectUrl(), Deploy (+11 more)
+
+### Community 59 - "Community 59"
 Cohesion: 0.17
 Nodes (22): DetailRow, escapeHtml(), layout(), LayoutOptions, paragraph(), rowsTable(), EmailTemplate, contactEnquiryEmail() (+14 more)
+
+### Community 60 - "Community 60"
+Cohesion: 0.09
+Nodes (16): invoice(), audited, makeAttempt(), makeSession(), NOW, receipts, adapter, mockAdapter (+8 more)
 
 ### Community 61 - "Community 61"
 Cohesion: 0.07
@@ -534,144 +530,144 @@ Cohesion: 0.1
 Nodes (22): ApplicationPanel(), RegisterApplicationForm(), ApplicationsPage(), applicationColumns, ApplicationDetail, credentialColumns, CredentialSummary, domainCounts() (+14 more)
 
 ### Community 64 - "Community 64"
-Cohesion: 0.12
-Nodes (25): ImageMime, BOUNDS, clamped, frame, image, images, min, offset (+17 more)
-
-### Community 65 - "Community 65"
 Cohesion: 0.13
 Nodes (17): extractHeadings(), Heading, headingId(), INTEGRATION_PATH, integrationDoc(), stripRepoLinks(), DevelopersPage(), metadata (+9 more)
 
+### Community 65 - "Community 65"
+Cohesion: 0.15
+Nodes (19): SettingsForm(), saveSettings(), SettingsResult, SETTING_DEFINITIONS, SETTING_GROUPS, SETTING_KEYS, SettingDefinition, SettingKind (+11 more)
+
 ### Community 66 - "Community 66"
-Cohesion: 0.08
-Nodes (15): bankApps(), FonepayProviderAdapter, FonepayProviderAdapter, unavailable(), adapter, calls, CONFIG, pem (+7 more)
+Cohesion: 0.13
+Nodes (24): BOUNDS, clamped, frame, image, images, min, offset, scale (+16 more)
 
 ### Community 67 - "Community 67"
-Cohesion: 0.16
-Nodes (18): SettingsForm(), saveSettings(), SettingsResult, SETTING_DEFINITIONS, SETTING_GROUPS, SETTING_KEYS, SettingDefinition, SettingKind (+10 more)
-
-### Community 68 - "Community 68"
 Cohesion: 0.12
 Nodes (21): OrderSummary(), OrderSummaryProps, PlanDetails(), CheckoutView, explainEmpty(), offerable(), summarise(), Summary (+13 more)
 
+### Community 68 - "Community 68"
+Cohesion: 0.17
+Nodes (18): AboutPage(), CareersPage(), ClientPortalDemoPage(), metadata, HowWeWorkPage(), metadata, MarkArrow(), metadata (+10 more)
+
 ### Community 69 - "Community 69"
+Cohesion: 0.11
+Nodes (18): authenticateApplication(), AuthenticatedApplication, bearerToken(), matchSecret(), unauthenticated(), PaymentError, FiledRefund, REFUNDABLE (+10 more)
+
+### Community 70 - "Community 70"
 Cohesion: 0.13
 Nodes (23): assertRevenueAccounts(), defaultRevenueAccount(), assertLines(), assertServiceWindow(), CreatedInvoice, createInvoice(), CreateInvoiceInput, CUSTOMER_COLUMNS (+15 more)
 
-### Community 70 - "Community 70"
+### Community 71 - "Community 71"
 Cohesion: 0.12
 Nodes (20): Glyph(), IconBell(), IconCamera(), IconDownload(), IconFingerprint(), IconHome(), IconOffline(), IconPin() (+12 more)
 
-### Community 71 - "Community 71"
+### Community 72 - "Community 72"
 Cohesion: 0.11
 Nodes (14): FooterHorizon(), ElasticEngine, ElasticOptions, ElasticPhoto(), EMERALD_HORIZON_DEFAULTS, EmeraldHorizon(), Globe(), FormGround (+6 more)
 
-### Community 72 - "Community 72"
-Cohesion: 0.15
-Nodes (17): AdminRoster(), InviteAdminForm(), PendingAdminActions(), listAdmins(), RosterEntry, RotateTotpForm(), TotpSetup(), confirmEnrolment() (+9 more)
-
 ### Community 73 - "Community 73"
-Cohesion: 0.11
-Nodes (18): countOpenEnquiries(), EnquiryFilter, EnquiryRow, listEnquiries(), real, WHERE, EnquiriesPage(), EnquiryCard() (+10 more)
-
-### Community 74 - "Community 74"
 Cohesion: 0.1
 Nodes (23): detectDocument(), DetectedFile, OFFICE, PNG_METADATA, safeFileName(), startsWith(), stripJpeg(), stripMetadata() (+15 more)
 
+### Community 74 - "Community 74"
+Cohesion: 0.09
+Nodes (17): closeDb(), db, DbLike, DbTx, isNeon, AuditRecord, teardown(), result (+9 more)
+
 ### Community 75 - "Community 75"
+Cohesion: 0.14
+Nodes (20): registerIfAbsent(), asJson(), eventIdFor(), ProviderEventInput, ProviderEventType, recordProviderEvent(), hasProvider(), providerAdapter() (+12 more)
+
+### Community 76 - "Community 76"
 Cohesion: 0.11
 Nodes (25): 1. Local setup, 2. Variables, 3. File storage, 4. Environments, 5. Deployment, 6. Cron, 7. Cost, 8. Secrets (+17 more)
 
-### Community 76 - "Community 76"
+### Community 77 - "Community 77"
 Cohesion: 0.1
 Nodes (22): ANIMATE_FROM, aspectOf(), CAPTION_MODES, clamp(), DIRECTIONS, Drag, Ghost, Grid (+14 more)
 
-### Community 77 - "Community 77"
-Cohesion: 0.17
-Nodes (19): DEFAULT_MAILBOXES, EMAIL_CATEGORIES, EmailCategory, NAME_SUFFIX, emailConfigured, resendClient(), EmailIdentity, fromHeaderFor() (+11 more)
-
 ### Community 78 - "Community 78"
-Cohesion: 0.11
-Nodes (21): CUSTOMER, DUE, ISSUED, SAMPLE_INVOICE, SAMPLE_INVOICE_PART_PAID, SAMPLE_INVOICE_VOID, SAMPLE_RECEIPT, SAMPLE_RECEIPT_PARTIAL (+13 more)
+Cohesion: 0.16
+Nodes (22): extractDate(), extractEmail(), extractName(), extractPhone(), extractTime(), MONTHS, NOT_A_NAME, parseBooking() (+14 more)
 
 ### Community 79 - "Community 79"
 Cohesion: 0.15
-Nodes (19): registerIfAbsent(), asJson(), eventIdFor(), ProviderEventInput, ProviderEventType, recordProviderEvent(), hasProvider(), providerAdapter() (+11 more)
+Nodes (17): AdminRoster(), InviteAdminForm(), PendingAdminActions(), listAdmins(), RosterEntry, RotateTotpForm(), TotpSetup(), confirmEnrolment() (+9 more)
 
 ### Community 80 - "Community 80"
 Cohesion: 0.12
-Nodes (23): readJson(), RequestOptions, SoftmatoOptions, SoftmatoWarning, CheckoutSession, CreateCheckoutInput, CreateInvoiceInput, CreateRefundInput (+15 more)
+Nodes (20): uploadCmsImage(), UploadResult, cmsObjectKey(), validateImage(), validationMessage(), CMS_IMAGE_KEY, cmsImageKey(), slugify() (+12 more)
 
 ### Community 81 - "Community 81"
+Cohesion: 0.11
+Nodes (21): CUSTOMER, DUE, ISSUED, SAMPLE_INVOICE, SAMPLE_INVOICE_PART_PAID, SAMPLE_INVOICE_VOID, SAMPLE_RECEIPT, SAMPLE_RECEIPT_PARTIAL (+13 more)
+
+### Community 82 - "Community 82"
+Cohesion: 0.12
+Nodes (23): readJson(), RequestOptions, SoftmatoOptions, SoftmatoWarning, CheckoutSession, CreateCheckoutInput, CreateInvoiceInput, CreateRefundInput (+15 more)
+
+### Community 83 - "Community 83"
 Cohesion: 0.08
 Nodes (24): 1. The five settings that are the same for every job, 2. The four jobs, 3. Setting one up, start to finish, 4. Order of setup, 5. Save responses in job history, 6. The failure that matters, 7. Not set up yet, 8. Reference (+16 more)
 
-### Community 82 - "Community 82"
+### Community 84 - "Community 84"
 Cohesion: 0.08
 Nodes (24): Blocked on external parties, Blocked on the founder, code:bash (pnpm install && pnpm dev      # localhost:3000, admin.localh), code:markdown (### Session N — YYYY-MM-DD), Current status, Decisions made, Deviations from the docs, Memory (+16 more)
 
-### Community 83 - "Community 83"
+### Community 85 - "Community 85"
 Cohesion: 0.13
 Nodes (17): Asset, Box, BelieveFlow(), CORE, CORNERS, FRAME, frameVars(), BelieveLines() (+9 more)
 
-### Community 84 - "Community 84"
-Cohesion: 0.1
-Nodes (19): FILES, REGION_FILE, SourceFile, TREE, TreeNode, LANGUAGE, LiveBuildEditor(), Open (+11 more)
-
-### Community 85 - "Community 85"
-Cohesion: 0.17
-Nodes (21): extractDate(), extractEmail(), extractName(), extractPhone(), extractTime(), MONTHS, NOT_A_NAME, parseBooking() (+13 more)
-
 ### Community 86 - "Community 86"
-Cohesion: 0.15
-Nodes (19): SignResponse, uploadImage(), UploadResult, MediaInsert(), isVideoMime(), html, key, message (+11 more)
-
-### Community 87 - "Community 87"
-Cohesion: 0.12
-Nodes (18): authenticateApplication(), AuthenticatedApplication, bearerToken(), matchSecret(), unauthenticated(), FiledRefund, REFUNDABLE, requestRefund() (+10 more)
-
-### Community 88 - "Community 88"
 Cohesion: 0.12
 Nodes (20): WEBHOOK_EVENTS, WebhookEvent, WebhookPayload, equalInConstantTime(), isEvent(), SHARED_VECTOR, sign(), signingBase() (+12 more)
 
-### Community 89 - "Community 89"
+### Community 87 - "Community 87"
 Cohesion: 0.08
 Nodes (23): ☑ 10. Publish `sdk-v0.1.1`, ☑ 11. Signal the rotation overlap, ☑ 1. Correct the base URL, ☑ 2. Build `GET /v1/transactions/{id}`, ☑ 3. Build `POST /v1/refunds`, ☑ 4. Move the re-authentication gate to where it does something, ☑ 5. One application, two credential sets, ☑ 6. Sandbox and Production, everywhere a person reads (+15 more)
 
-### Community 90 - "Community 90"
+### Community 88 - "Community 88"
 Cohesion: 0.08
 Nodes (23): 1. Prove the token can read the package, 1. The token reads the package ✅, 2. `.npmrc` in the consuming product ✅, 2. The `.npmrc` in the consuming product, 3. Install and integrate, 3. Installed ✅, 4. Give the deployment the token, 4. Give the deployment the token — needs a human (+15 more)
 
-### Community 91 - "Community 91"
-Cohesion: 0.14
-Nodes (15): ABOUT_MARKS, CAREERS_MARKS, LEGAL_MARKS, CareArt(), CareKind, PageArt(), PageMark, ScopeBand() (+7 more)
+### Community 89 - "Community 89"
+Cohesion: 0.17
+Nodes (16): enrolmentUrl(), qrSvg(), createPendingAdmin(), deletePendingAdmin(), findPendingAdmin(), PendingAdmin, pendingOnly(), reclaimPendingAdmin() (+8 more)
 
-### Community 92 - "Community 92"
+### Community 90 - "Community 90"
 Cohesion: 0.19
 Nodes (16): uploadDocument(), UploadState, AdminGuard, requireAdminApi(), GET(), clientDocument(), deleteDocumentObject(), PreparedDocument (+8 more)
 
+### Community 91 - "Community 91"
+Cohesion: 0.1
+Nodes (13): FonepayProviderAdapter, unavailable(), adapter, calls, CONFIG, pem, { privateKey, publicKey }, reply (+5 more)
+
+### Community 92 - "Community 92"
+Cohesion: 0.13
+Nodes (19): assertSignature(), baseString(), equalInConstantTime(), REQUEST_SIGNED_FIELDS, sign(), callbackPayload(), decoded, fetchMock (+11 more)
+
 ### Community 93 - "Community 93"
-Cohesion: 0.18
-Nodes (15): enrolmentUrl(), qrSvg(), createPendingAdmin(), deletePendingAdmin(), findPendingAdmin(), PendingAdmin, pendingOnly(), reclaimPendingAdmin() (+7 more)
+Cohesion: 0.09
+Nodes (19): TREE, TreeNode, CssIcon(), glyphFor(), IconProps, JsonIcon(), LiveBuildExplorer(), TsIcon() (+11 more)
 
 ### Community 94 - "Community 94"
+Cohesion: 0.12
+Nodes (9): BorderBeam(), GRADIENTS, hash(), PersonAvatar(), PageContainer(), Skeleton(), SkeletonRows(), Toast (+1 more)
+
+### Community 95 - "Community 95"
+Cohesion: 0.11
+Nodes (13): FiscalPeriod, fiscalPeriods, periodStatus, bsCalendar, BsMonthBoundary, FiscalPeriodSeed, audited, makePayable() (+5 more)
+
+### Community 96 - "Community 96"
 Cohesion: 0.09
 Nodes (21): 10. Reading order if more depth is needed, 1. The company shape (this drives every decision), 2. Why a product talks to the parent platform at all, 3. The integration contract, 4. Why the callback exists, and why a redirect is not it, 5. What happens to the money on our side, 6. The guarantees the database enforces, 7. Finance operations around the billing flow (+13 more)
 
-### Community 95 - "Community 95"
+### Community 97 - "Community 97"
 Cohesion: 0.19
 Nodes (11): Eclipse(), Orb(), FORM_COLORS, KATHMANDU, PointGlobe(), Showcase(), useIdleSpin(), SURFACES (+3 more)
 
-### Community 96 - "Community 96"
-Cohesion: 0.14
-Nodes (16): DashboardPayment, ActivityEntry, dashboardAttentionPayments(), dashboardMetrics(), dashboardOverdueInvoices(), dashboardPaymentMethods(), dashboardPayments(), dashboardRevenue() (+8 more)
-
-### Community 97 - "Community 97"
-Cohesion: 0.23
-Nodes (16): POST(), detectImage(), parseCmsImageKey(), publicBucket(), publicUrl(), r2(), deleteCmsObject(), headCmsObject() (+8 more)
-
 ### Community 98 - "Community 98"
-Cohesion: 0.12
-Nodes (15): chromeBinary(), renderWithChrome(), run(), fontsArrived(), renderWithBundledChromium(), PdfResult, Run, COUNTED (+7 more)
+Cohesion: 0.13
+Nodes (12): accounts, transactions, PaymentProvider, paymentProviders, ReconciliationItem, reconciliationItems, ReconciliationRun, reconciliationRuns (+4 more)
 
 ### Community 99 - "Community 99"
 Cohesion: 0.1
@@ -690,84 +686,84 @@ Cohesion: 0.19
 Nodes (16): allowBooking(), allowTurn(), bookings, callerAddress(), hashAddress(), record(), turns, atNptMidday() (+8 more)
 
 ### Community 103 - "Community 103"
-Cohesion: 0.11
-Nodes (5): GeminiAiProvider, GroqAiProvider, OpenAiProvider, OpenRouterAiProvider, ResilientAiProvider
-
-### Community 104 - "Community 104"
 Cohesion: 0.1
 Nodes (15): ESEWA_KEYS, ESEWA_PAIRS, esewaSet, FONEPAY_SETS, hex32, issues, missing, parsed (+7 more)
 
-### Community 105 - "Community 105"
+### Community 104 - "Community 104"
 Cohesion: 0.16
 Nodes (17): AT, signed(), slightly, stale, TS, Attempt, nextAttemptAt(), retryWebhooks() (+9 more)
 
-### Community 106 - "Community 106"
+### Community 105 - "Community 105"
 Cohesion: 0.1
 Nodes (19): 1. The company, 2. The problem, 3. What we're building, 4. Users, 5.1 Public site, 5.2 Payment platform, 5.3 Accounting, 5.4 Subscriptions (+11 more)
 
-### Community 107 - "Community 107"
+### Community 106 - "Community 106"
 Cohesion: 0.1
 Nodes (19): ☑ 0. Preview deployments must stop writing to the production ledger, ☑ 1. The one rate-limit rule, ☑ 2. `application_domains` — the allowlist, ☑ 3. The second hop — hand the customer back, ☑ 4. Applications, in the admin panel, ☑ 5. `/developers` — the public documentation, ☑ 6. `/legal/partner-terms`, ☑ 7. `future_implementation.md` (+11 more)
 
+### Community 107 - "Community 107"
+Cohesion: 0.21
+Nodes (15): DEFAULT_MAILBOXES, EMAIL_CATEGORIES, EmailCategory, NAME_SUFFIX, EmailIdentity, fromHeaderFor(), normaliseDomain(), replyToFor() (+7 more)
+
 ### Community 108 - "Community 108"
-Cohesion: 0.22
-Nodes (13): projectArt(), projectScene(), ProjectCard(), ProjectHero(), StatusPill(), STYLE, toneFor(), dayDate() (+5 more)
+Cohesion: 0.18
+Nodes (15): DetectedImage, extensionForMime(), ImageMime, isImageMime(), Signature, SIGNATURES, ValidationFailure, ValidationResult (+7 more)
 
 ### Community 109 - "Community 109"
 Cohesion: 0.12
 Nodes (18): BaseHighlightProps, Bounds, ControlledChildrenModeHighlightProps, ControlledParentModeHighlightProps, DEFAULT_BOUNDS_OFFSET, ExtendedChildProps, getNonOverridingDataAttributes(), Highlight() (+10 more)
 
 ### Community 110 - "Community 110"
-Cohesion: 0.42
-Nodes (12): drawApp(), drawDesign(), bar(), fillRound(), ground(), label(), roundRect(), strokeRound() (+4 more)
-
-### Community 111 - "Community 111"
 Cohesion: 0.17
 Nodes (13): joinText(), Recognition, RecognitionCtor, useVoiceCapture(), useVoiceSupported(), VoiceLang, VoiceStatus, LANGS (+5 more)
 
+### Community 111 - "Community 111"
+Cohesion: 0.42
+Nodes (12): drawApp(), drawDesign(), bar(), fillRound(), ground(), label(), roundRect(), strokeRound() (+4 more)
+
 ### Community 112 - "Community 112"
-Cohesion: 0.22
-Nodes (12): ContactResult, schema, submitContact(), ContactNotification, notifyContact(), hashIp(), isRateLimited(), SpamInput (+4 more)
-
-### Community 113 - "Community 113"
-Cohesion: 0.14
-Nodes (15): ACCEPT_ATTRIBUTE, UPLOAD_HINT, AttachedImage(), ImageUploader(), ImageUploaderPresentation, ImageUploaderProps, ImageUploaderVariant, ImageUploaderView() (+7 more)
-
-### Community 114 - "Community 114"
 Cohesion: 0.11
 Nodes (17): 1. Shape of the system, 2. The central payment principle, 3. Payment flow, end to end, 4. Package boundaries, 5. Data flow into the ledger, 6. Background work, 7. Trust boundaries, 8. Why this shape (+9 more)
 
-### Community 115 - "Community 115"
+### Community 113 - "Community 113"
+Cohesion: 0.15
+Nodes (12): CallbackPage(), metadata, CheckoutNotice(), ConfirmOutcome, confirmSessionPayment(), BUSY, FonepayQr(), FonepayQrProps (+4 more)
+
+### Community 114 - "Community 114"
 Cohesion: 0.13
 Nodes (5): INTEGRATION_ICONS, INNER, IntegrationOrbit(), OUTER, OrbitingCircles()
 
-### Community 116 - "Community 116"
+### Community 115 - "Community 115"
 Cohesion: 0.15
 Nodes (9): OffscreenPause(), SmoothScroll(), MeetingSlot, MeetingSlotsCard(), ChatMessageUI, ChatWidget(), DEFAULT_WELCOME_MESSAGE, QUICK_ACTIONS (+1 more)
 
-### Community 117 - "Community 117"
+### Community 116 - "Community 116"
 Cohesion: 0.36
 Nodes (8): describedBy(), FieldShell(), ImageField(), MarkdownField(), TagsField(), TextField(), TextareaField(), FieldProps
 
-### Community 119 - "Community 119"
+### Community 117 - "Community 117"
 Cohesion: 0.21
 Nodes (4): pathFor(), SoftmatoClient, toApiError(), isApiErrorCode()
 
-### Community 120 - "Community 120"
+### Community 118 - "Community 118"
 Cohesion: 0.12
 Nodes (16): `apps/web`, code:block1 (softmato/), code:block2 (apps/web/), code:block3 (db/), code:block4 (payment-core/), code:block5 (accounting/), code:block6 (sdk/), code:block7 (ui/) (+8 more)
 
-### Community 121 - "Community 121"
+### Community 119 - "Community 119"
 Cohesion: 0.12
 Nodes (16): 0. What this cost, and how to not pay it twice, 1. The pre-flight read, 2. Merge and build, 3. Apply the migrations, 4. Verify, in this order, 5. Afterwards, and not urgently, Before anything, code:sql (client_id LIKE 'app_' || mode || '\_%') (+8 more)
 
-### Community 122 - "Community 122"
-Cohesion: 0.16
-Nodes (9): CallbackPage(), metadata, CheckoutNotice(), CheckoutNoticeProps, Tone, ReturnLink, returnLinkFor(), session() (+1 more)
-
-### Community 123 - "Community 123"
+### Community 120 - "Community 120"
 Cohesion: 0.14
 Nodes (11): clamp(), GradientWaves(), GradientWavesProps, groundAt(), QUALITY, rayAt(), RGB, Swell (+3 more)
+
+### Community 121 - "Community 121"
+Cohesion: 0.13
+Nodes (13): __resetStore(), SmartFallbackProvider, AI_TOOL_DEFINITIONS, args, data, fallback, mockContext, pricingDoc (+5 more)
+
+### Community 122 - "Community 122"
+Cohesion: 0.23
+Nodes (11): confirmCashAction(), decide(), rejectCashAction(), replaceSecret(), isPaymentError(), recordRefundAction(), rupeesToPaisa(), RotateResult (+3 more)
 
 ### Community 124 - "Community 124"
 Cohesion: 0.14
@@ -778,176 +774,176 @@ Cohesion: 0.15
 Nodes (10): cache, CodeBlock(), CodeBlockProps, DEFAULT_THEMES, Line, preloadCode(), Themes, Tokens (+2 more)
 
 ### Community 126 - "Community 126"
-Cohesion: 0.24
-Nodes (11): confirmCashAction(), decide(), rejectCashAction(), replaceSecret(), isPaymentError(), recordRefundAction(), rupeesToPaisa(), RotateResult (+3 more)
+Cohesion: 0.22
+Nodes (8): chromeBinary(), renderWithChrome(), run(), fontsArrived(), renderWithBundledChromium(), renderPdf(), PdfResult, UndrawableText
 
 ### Community 127 - "Community 127"
-Cohesion: 0.22
-Nodes (12): mutatingEndpoint(), paisa(), serializeInvoice(), serializeOfflinePayment(), serializeRefund(), serializeSession(), serializeTransaction(), serializeTransactionView() (+4 more)
-
-### Community 128 - "Community 128"
 Cohesion: 0.15
 Nodes (11): audited, entry, makePayable(), NOW, PERIOD_ENDS, PERIOD_STARTS, receipts, sent (+3 more)
 
-### Community 129 - "Community 129"
+### Community 128 - "Community 128"
 Cohesion: 0.23
 Nodes (12): nextPollAt(), pollDelayMs(), pollExhausted(), giveUp(), LIVE, PollPendingResult, pollPendingTransactions(), reschedule() (+4 more)
 
-### Community 130 - "Community 130"
+### Community 129 - "Community 129"
 Cohesion: 0.13
 Nodes (14): 1. What is actually built today, 2. The renewal shape, settled 2026-09-02, 3. Open: who drives renewals, §4 — how a SaaS gets credentials: **settled as deferred**, 4. Open: how a SaaS gets credentials, 5. Open: where the standards live, and what makes them binding, §5 — where the standards live: **two pages, and the line between them**, 6. What to pick up next session (+6 more)
 
-### Community 131 - "Community 131"
+### Community 130 - "Community 130"
 Cohesion: 0.13
 Nodes (14): 10. Liability, 11. Term and termination, 12. General, 1. What we provide, 2. Students, 3. Fee and payment, 4. What the Institute provides, 5. Reporting and certificates (+6 more)
 
+### Community 131 - "Community 131"
+Cohesion: 0.27
+Nodes (13): availableProviders(), availableFor(), registerFromEnv(), ensureProvidersRegistered(), esewaConfig(), khaltiConfig(), MOCKABLE, MODES (+5 more)
+
 ### Community 132 - "Community 132"
-Cohesion: 0.2
-Nodes (9): POST, POST, jobEndpoint(), JobHandler, equalInConstantTime(), isAuthorisedJobRequest(), NOT_FOUND, POST (+1 more)
+Cohesion: 0.19
+Nodes (9): CraftConstellation(), CRAFT_DISCS, CraftDisc, Statement(), CRAFT_STATEMENT, Principle, PRINCIPLES, WorkShowcase() (+1 more)
 
 ### Community 133 - "Community 133"
 Cohesion: 0.21
 Nodes (10): TRUSTED_ART, TrustedArt, TrustedName, TrustedSlot, TrustedTile(), COLUMNS, FEATURE_ORDER, SLOTS (+2 more)
 
 ### Community 134 - "Community 134"
-Cohesion: 0.19
-Nodes (9): CraftConstellation(), CRAFT_DISCS, CraftDisc, Statement(), CRAFT_STATEMENT, Principle, PRINCIPLES, WorkShowcase() (+1 more)
-
-### Community 135 - "Community 135"
 Cohesion: 0.2
 Nodes (9): AdminNav(), NavItem, SECTIONS, AdminLayout(), setAdminMode(), AdminModeSwitch(), MODES, AdminSandboxNotice() (+1 more)
 
+### Community 135 - "Community 135"
+Cohesion: 0.2
+Nodes (7): credentialsSchema, CODES, LOGIN_FAILURE_MESSAGE, LoginFailure, LoginFailureCode, { handlers, auth, signIn, signOut }, LoginPage()
+
 ### Community 136 - "Community 136"
+Cohesion: 0.3
+Nodes (9): ContactResult, schema, submitContact(), notifyContact(), hashIp(), isRateLimited(), SpamInput, spamReason() (+1 more)
+
+### Community 137 - "Community 137"
 Cohesion: 0.23
 Nodes (8): MARKS, PlanArt(), Point, PlanCard(), PlanFeatures(), PlanGrid(), Tier, TIERS
 
-### Community 137 - "Community 137"
-Cohesion: 0.15
-Nodes (5): refunds, audited, NOW, payment(), refusal()
-
 ### Community 138 - "Community 138"
-Cohesion: 0.14
-Nodes (14): §0 — Fix the adapters before wiring anything to them, §1 — Composition root, §2 — The real checkout page, §3 — Settlement: the return path, §4 — Jobs, §5 — Admin screens on real data, §6 — Outbound webhooks + SDK, §7 — Go-live (blocked on the founder) (+6 more)
+Cohesion: 0.37
+Nodes (11): POST(), detectImage(), parseCmsImageKey(), publicBucket(), publicUrl(), r2(), deleteCmsObject(), headCmsObject() (+3 more)
 
 ### Community 139 - "Community 139"
 Cohesion: 0.14
-Nodes (13): 1. The shared Softmato domain, 2.1 Where replies go, 2. Categories — which mailbox a message comes from, 3. Where the sender is configured, 4. Template structure, 5.1 Contact enquiry, 5.2 Payment receipt, 5. Triggers (+5 more)
+Nodes (14): §0 — Fix the adapters before wiring anything to them, §1 — Composition root, §2 — The real checkout page, §3 — Settlement: the return path, §4 — Jobs, §5 — Admin screens on real data, §6 — Outbound webhooks + SDK, §7 — Go-live (blocked on the founder) (+6 more)
 
 ### Community 140 - "Community 140"
 Cohesion: 0.14
-Nodes (13): 10. Certificate, 11. Reference, 12. General, 1. What this is, and what it is not, 2. Dates, hours, and place, 3. What you will learn, 4. Money, 5. Equipment (+5 more)
+Nodes (13): 1. The shared Softmato domain, 2.1 Where replies go, 2. Categories — which mailbox a message comes from, 3. Where the sender is configured, 4. Template structure, 5.1 Contact enquiry, 5.2 Payment receipt, 5. Triggers (+5 more)
 
 ### Community 141 - "Community 141"
-Cohesion: 0.26
-Nodes (12): ConfirmOutcome, availableProviders(), availableFor(), ensureProvidersRegistered(), esewaConfig(), khaltiConfig(), MOCKABLE, MODES (+4 more)
+Cohesion: 0.14
+Nodes (13): 10. Certificate, 11. Reference, 12. General, 1. What this is, and what it is not, 2. Dates, hours, and place, 3. What you will learn, 4. Money, 5. Equipment (+5 more)
 
 ### Community 142 - "Community 142"
+Cohesion: 0.23
+Nodes (8): AGING_BUCKETS, AgingBucket, AgingRow, AgingReport(), Cell, rupees(), csv, now
+
+### Community 143 - "Community 143"
 Cohesion: 0.15
 Nodes (5): DEFAULT_IMAGES, DEFAULTS, DomeGalleryProps, ImageItem, ItemDef
 
-### Community 143 - "Community 143"
-Cohesion: 0.18
-Nodes (7): audited, makePayable(), NOW, PERIOD_ENDS, PERIOD_STARTS, receipts, verified()
-
 ### Community 144 - "Community 144"
-Cohesion: 0.18
-Nodes (7): closeDb(), db, DbLike, DbTx, isNeon, teardown(), result
-
-### Community 145 - "Community 145"
 Cohesion: 0.17
 Nodes (11): call(), endpoint(), loaded, msg, [name, urlPath = '/', scrollArg = '0', width = '1440', height = '900'], pending, PORT, send() (+3 more)
 
-### Community 146 - "Community 146"
+### Community 145 - "Community 145"
 Cohesion: 0.15
 Nodes (13): 9.1 — Every recorded eSewa sandbox key in this repo was wrong, 9.2 — Khalti is testable too, and always was, 9.3 — The provider rows had to be switched on, 9.4 — The composition root's idempotence guard was wrong, 9.5 — Cancelling a payment produced a 500, twice over, 9.6 — What is proven (updated 2026-09-02, after real sandbox payments), 9.8 — What acceptance 5 found: an unsigned POST crashed the consumer, 9.9 — Open question for go-live: eSewa `NOT_FOUND` is terminal (+5 more)
 
-### Community 147 - "Community 147"
+### Community 146 - "Community 146"
 Cohesion: 0.15
 Nodes (12): Are Nepali payment gateways supported?, Can I speak to a person instead of the assistant?, Does Softmato build mobile apps?, How do I book a meeting or consultation?, How do project quotes and estimates work?, How long does a project take?, Softmato Frequently Asked Questions, What happens after launch? (+4 more)
 
-### Community 148 - "Community 148"
+### Community 147 - "Community 147"
 Cohesion: 0.15
 Nodes (12): Ongoing after each phase, Phase 1 — Foundation, Phase 2 — Public site + CMS, Phase 3 — Payment core, Phase 3 — Payment core + manual QR, Phase 4 — Khalti, Phase 5 — eSewa, Phase 6 — Invoicing + subscriptions (+4 more)
 
-### Community 149 - "Community 149"
+### Community 148 - "Community 148"
 Cohesion: 0.15
 Nodes (12): 10. Raising a problem, 11. Leaving, 1. Hours and where you work, 2. Leave, 3. Probation and confirmation, 4. Pay, 5. Expenses, 6. Learning (+4 more)
 
-### Community 150 - "Community 150"
+### Community 149 - "Community 149"
 Cohesion: 0.15
 Nodes (12): 10. When you leave, 11. If you break this policy, 1. Accounts and access, 2. Credentials, keys, and secrets, 3. Production and customer data, 4. AI tools, 5. Devices, 6. Software (+4 more)
 
-### Community 151 - "Community 151"
+### Community 150 - "Community 150"
 Cohesion: 0.23
-Nodes (8): signOut(), cookies, PortalHeader(), ITEMS, PortalNav(), endPortalSession(), PortalViewer, SignedInLayout()
+Nodes (8): POST, POST, jobEndpoint(), JobHandler, equalInConstantTime(), isAuthorisedJobRequest(), NOT_FOUND, POST
 
-### Community 152 - "Community 152"
+### Community 151 - "Community 151"
 Cohesion: 0.27
 Nodes (8): indexOf(), NAV_LINKS, Box, NavTabs(), LINKS, SiteHeader(), useHeaderEntrance(), useScrolled()
+
+### Community 152 - "Community 152"
+Cohesion: 0.23
+Nodes (8): signOut(), cookies, PortalHeader(), ITEMS, PortalNav(), endPortalSession(), PortalViewer, SignedInLayout()
 
 ### Community 153 - "Community 153"
 Cohesion: 0.26
 Nodes (11): assertKeyShape(), canonical(), HandlerResult, hashRequest(), IdempotentOutcome, IdempotentRequest, isIdempotencyKeyViolation(), read() (+3 more)
 
 ### Community 154 - "Community 154"
-Cohesion: 0.21
-Nodes (12): 2.1 Raise an invoice, 2.2 Send the customer to pay, 2.3 Learn that they paid, 2. The happy path, in four calls, code:ts (import { createHmac, timingSafeEqual } from 'node:crypto';), code:ts (const txn = await softmato.getTransaction('TXN-2083/84-00000), code:bash (# The transaction number contains a slash, and it is not esc), code:ts (import { SoftmatoClient, verifyWebhook } from '@softmato/sdk) (+4 more)
+Cohesion: 0.2
+Nodes (12): 2.1 Raise an invoice, 2.2 Send the customer to pay, 2.4 Show the customer their records, 2. The happy path, in four calls, code:ts (const detail = await softmato.getInvoice('INV-2083/84-000010), code:bash (curl https://softmato.com/api/v1/invoices/INV-2083/84-000010), code:ts (import { SoftmatoClient, verifyWebhook } from '@softmato/sdk), code:ts (const invoice = await softmato.createInvoice({) (+4 more)
 
 ### Community 155 - "Community 155"
 Cohesion: 0.17
 Nodes (11): 10. General, 1. Position and start, 2. Probation, 3. Hours and rest, 4. Pay, 5. Social security, 6. Leave, 7. Confidentiality, intellectual property, and conduct (+3 more)
 
 ### Community 156 - "Community 156"
-Cohesion: 0.32
-Nodes (11): esewaConfig(), fonepayConfig(), khaltiConfig(), MOCKABLE, MODES, paymentMode(), registerFromEnv(), registerIfAbsent() (+3 more)
+Cohesion: 0.18
+Nodes (5): CheckoutNoticeProps, Tone, ReturnLink, session(), unique
 
 ### Community 157 - "Community 157"
-Cohesion: 0.2
-Nodes (5): credentialsSchema, CODES, LOGIN_FAILURE_MESSAGE, LoginFailure, { handlers, auth, signIn, signOut }
+Cohesion: 0.22
+Nodes (9): Run, COUNTED, counts(), FAKE_INVOICE_YEARS, FAKE_YEARS, GUARDS, printCounts(), runOnce() (+1 more)
 
 ### Community 158 - "Community 158"
-Cohesion: 0.29
-Nodes (9): hasEverRun(), HeldPayment, heldPayments(), openRunItems(), RunItem, AdminReconciliationPage(), metadata, MismatchRecord (+1 more)
-
-### Community 159 - "Community 159"
 Cohesion: 0.18
 Nodes (11): §10 — Invoice and receipt documents (2026-09-02), Decisions worth not relitigating, Documents are stored, not re-rendered (2026-09-02), Party snapshots are written (2026-09-02), `presentation` — the SaaS describes its own plan, Renewals and SaaS onboarding (2026-09-02), Still open, The engine, settled (2026-09-02) (+3 more)
 
-### Community 160 - "Community 160"
+### Community 159 - "Community 159"
 Cohesion: 0.18
 Nodes (10): Brand rules (from the guidelines), Cautions, code:json ({), code:block2 (MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvg3896JXlW6z7lAQ), Files, Flows, Fonepay — Checkout by Fonepay (Nabil Bank), Our key (+2 more)
 
-### Community 161 - "Community 161"
+### Community 160 - "Community 160"
 Cohesion: 0.18
 Nodes (10): 1. Palette, 2. Type, 3. Money and dates, 4. Component metrics (shadcn defaults, restyled), 5. The banded table, 6. Motion, 7. Screens in the file, 8. Behaviour worth copying exactly (+2 more)
 
-### Community 162 - "Community 162"
+### Community 161 - "Community 161"
 Cohesion: 0.18
 Nodes (10): code:block1 (marketplace: claude-video   (github: bradautomates/claude-vi), code:block2 (/watch "C:/Users/Aanand/Downloads/some-video.mp4" what happe), code:bash (PYTHONIOENCODING=utf-8 python \), code:bash (node scripts/shot.mjs hero /            0     1440 900   # v), How to use it, Related: seeing the site itself, Setup state, Three things a fresh session needs to know (+2 more)
 
-### Community 163 - "Community 163"
+### Community 162 - "Community 162"
 Cohesion: 0.18
 Nodes (10): 1. What this covers, 2. Work Product is ours, 3. What stays yours, 4. Confidentiality, 5. Third-party material and AI tools, 6. Personal information, 7. When you leave, 8. Not a restraint on your career (+2 more)
 
-### Community 164 - "Community 164"
-Cohesion: 0.22
-Nodes (7): confirmSessionPayment(), BUSY, FonepayQr(), FonepayQrProps, NOTES, checkPayment(), latestAttempt()
+### Community 163 - "Community 163"
+Cohesion: 0.31
+Nodes (10): esewaConfig(), fonepayConfig(), khaltiConfig(), MOCKABLE, MODES, paymentMode(), registerIfAbsent(), registerMocks() (+2 more)
 
-### Community 165 - "Community 165"
+### Community 164 - "Community 164"
 Cohesion: 0.2
 Nodes (5): CARD_SHADOW, ScrollStackItem(), ScrollStackItemProps, ScrollStackProps, StackSettings
 
+### Community 166 - "Community 166"
+Cohesion: 0.27
+Nodes (7): ContactNotification, emailConfigured, resendClient(), EmailAttachment, Message, SendResult, ContactEnquiry
+
 ### Community 167 - "Community 167"
+Cohesion: 0.38
+Nodes (8): countOpenEnquiries(), EnquiryFilter, EnquiryRow, listEnquiries(), real, WHERE, EnquiriesPage(), FILTERS
+
+### Community 168 - "Community 168"
 Cohesion: 0.22
 Nodes (4): confirmed(), form(), NAMES, reauthOk
 
-### Community 168 - "Community 168"
+### Community 169 - "Community 169"
 Cohesion: 0.2
 Nodes (5): notified, raw, run, SECRET, sha
-
-### Community 169 - "Community 169"
-Cohesion: 0.22
-Nodes (8): Account, accountClass, normalBalance, Product, productKind, vProductPl, vTrialBalance, vUnbalancedJournals
 
 ### Community 170 - "Community 170"
 Cohesion: 0.33
@@ -955,115 +951,115 @@ Nodes (5): FonepayClient, FonepayCredentials, parse(), parsePrivateKey(), Reply
 
 ### Community 171 - "Community 171"
 Cohesion: 0.2
-Nodes (10): 6.1 The secret is server-side, always, 6.2 Register your domains before you use them, 6.3 Verify the webhook signature before reading any field, 6.4 Provision on a verified payment, and nothing else, 6.5 Rate limits, 6.6 Rotation, 6.7 What you take on by not using the SDK, 6. Connecting securely (+2 more)
+Nodes (9): 1. Before the last day, 2. On the last day — access, 3. Devices and data, 4. Money and statutory, 5. Paperwork, 6. The team and the outside world, Offboarding Checklist, Person leaving (+1 more)
 
 ### Community 172 - "Community 172"
 Cohesion: 0.2
-Nodes (9): 1. Before the last day, 2. On the last day — access, 3. Devices and data, 4. Money and statutory, 5. Paperwork, 6. The team and the outside world, Offboarding Checklist, Person leaving (+1 more)
-
-### Community 173 - "Community 173"
-Cohesion: 0.2
 Nodes (9): code:block1 (@softmato:registry=https://npm.pkg.github.com), code:yaml (- run: pnpm install), code:bash (pnpm add @softmato/sdk), code:ts (import { SoftmatoClient, verifyWebhook } from '@softmato/sdk), Installing it in another Softmato repository, Releasing a new version, @softmato/sdk, Using it (+1 more)
 
-### Community 174 - "Community 174"
+### Community 173 - "Community 173"
 Cohesion: 0.31
 Nodes (7): EMERALD, INK, MUTED, sampleBriefPdf(), SECTIONS, wrap(), GET()
 
-### Community 175 - "Community 175"
+### Community 174 - "Community 174"
 Cohesion: 0.28
 Nodes (7): FEED, PortalScreen(), STAGES, frameSrc(), PreviewLaptop(), STREAKS, SiteShowcase()
 
-### Community 176 - "Community 176"
-Cohesion: 0.28
-Nodes (6): metadata, PlansPage(), CARE, PlanCare(), FAQ, PlanFaq()
-
-### Community 177 - "Community 177"
+### Community 175 - "Community 175"
 Cohesion: 0.36
 Nodes (5): isVideoSrc(), MediaFrame(), MediaViewer(), clock(), VideoPlayer()
 
-### Community 178 - "Community 178"
+### Community 176 - "Community 176"
 Cohesion: 0.22
 Nodes (8): 1. UI & Admin Screens, 2. Database Models, API Endpoints, Admin Permissions & Audit Logs, 3. Payment Provider Adapters & Env Variable Controls, 4. Production Configuration Templates & Environment Setup, 5. Local & Staging Non-Live End-to-End Testing, Payment Integration & SaaS Billing Roadmap (`todo.md`), Phase 1: Pre-Billing & Sandbox Implementation (No Live Credentials Needed), Phase 2: Live Connection & Go-Live (Post Billing Credentials)
 
-### Community 179 - "Community 179"
+### Community 177 - "Community 177"
 Cohesion: 0.22
 Nodes (8): Booking a Discovery Call with Softmato, Changing or cancelling a booking, Dates in confirmations, How to book, If a slot is not available, If you would rather not book a call, What a discovery call is, When calls are available
 
-### Community 180 - "Community 180"
+### Community 178 - "Community 178"
 Cohesion: 0.22
 Nodes (8): 1. What each side owns, 3. Sending your plan details, 4. Things that will bite you, 7. Going live, 7. Going to production, Integrating with Softmato Payments, We do not email your customer before a payment, Who this is for
 
-### Community 181 - "Community 181"
+### Community 179 - "Community 179"
 Cohesion: 0.22
 Nodes (8): Before launch, Product Legal Checklist, The floors a product may not go below, The umbrella rule, What a product may never do, What a product must decide for itself, What every product must publish, Where the parent documents are
 
-### Community 182 - "Community 182"
+### Community 180 - "Community 180"
 Cohesion: 0.22
 Nodes (8): 1. UI & Admin Screens, 2. Database Models, API Endpoints, Admin Permissions & Audit Logs, 3. Payment Provider Adapters & Env Variable Controls, 4. Production Configuration Templates & Environment Setup, 5. Local & Staging Non-Live End-to-End Testing, Payment Integration & SaaS Billing Roadmap (`todo.md`), Phase 1: Pre-Billing & Sandbox Implementation (No Live Credentials Needed), Phase 2: Live Connection & Go-Live (Post Billing Credentials)
 
-### Community 183 - "Community 183"
+### Community 181 - "Community 181"
 Cohesion: 0.22
 Nodes (8): 1. What is not acceptable, 2. What to do if it happens to you, 3. What we do about it, 4. Consequences, 5. Who to tell, 6. No retaliation, 7. Prevention, Anti-Harassment Policy
 
-### Community 184 - "Community 184"
+### Community 182 - "Community 182"
+Cohesion: 0.32
+Nodes (5): QUALITIES, Quality, QualityPile(), TONE_CLASS, PillPile()
+
+### Community 183 - "Community 183"
 Cohesion: 0.36
 Nodes (5): DataPixelArc(), createDataPixelArcRenderer(), DATA_PIXEL_ARC_DEFAULTS, DataPixelArcMode, DataPixelArcOptions
 
 ### Community 185 - "Community 185"
-Cohesion: 0.32
-Nodes (5): QUALITIES, Quality, QualityPile(), TONE_CLASS, PillPile()
-
-### Community 186 - "Community 186"
-Cohesion: 0.29
-Nodes (5): TRUSTED_IMAGE_HOSTNAMES, loadRootEnv(), nextConfig, RemotePatterns, TRUSTED_IMAGE_HOSTS
-
-### Community 188 - "Community 188"
 Cohesion: 0.25
 Nodes (7): 1. Static Web Tier, 2. Advanced Web & SaaS Tier, 3. Custom Enterprise & System Tier, How Project Quotes Work, Project Classification Tiers, Softmato Pricing & Project Estimates, Support & Retainer Tiers
 
-### Community 189 - "Community 189"
+### Community 186 - "Community 186"
 Cohesion: 0.25
 Nodes (8): 5. Recurring billing — the recommended pattern, Bill early, collect on click, code:json ({), code:ts (// Right — deterministic. The same month can only ever produ), Fetching the document for your emails, Make `external_ref` contain the period — this one is not optional, The 7 / 7 shape, While the invoice is open
 
-### Community 190 - "Community 190"
+### Community 187 - "Community 187"
 Cohesion: 0.25
 Nodes (8): code:block1 (@softmato:registry=https://npm.pkg.github.com), code:yaml (- run: pnpm install), code:bash (pnpm add @softmato/sdk), If you would rather not install anything, Installing the SDK, It is server-side only, What Sandbox means, What the SDK cannot do for you
 
-### Community 191 - "Community 191"
+### Community 188 - "Community 188"
 Cohesion: 0.25
 Nodes (7): 1. Provider Abstraction & Model Routing Strategy, 2. Function Tools & Dynamic Action Capabilities, 3. Knowledge Base Retrieval (Repository RAG), Overview, Retrieval Pipeline:, Softmato AI & LLM Integration Architecture Plan, Supported LLM Providers & Fallback Priority:
 
-### Community 192 - "Community 192"
+### Community 189 - "Community 189"
 Cohesion: 0.25
 Nodes (7): code:bash (ffmpeg -i "$VIDEO" -vf "fps=4,scale=860:-1" -q:v 4 out/f_%03), Read these two warnings first, The closing form, which is ours, The five rules the film actually teaches, The frames, and what each one is for, Visual reference — the second film (layout grammar), What we deliberately did not take
 
-### Community 193 - "Community 193"
+### Community 190 - "Community 190"
 Cohesion: 0.25
 Nodes (7): ProviderEnv, blanked, fonepay, liveOnly, mock, overridden, SANDBOX
 
-### Community 194 - "Community 194"
+### Community 191 - "Community 191"
+Cohesion: 0.33
+Nodes (4): TRUSTED_IMAGE_HOSTNAMES, nextConfig, RemotePatterns, TRUSTED_IMAGE_HOSTS
+
+### Community 192 - "Community 192"
 Cohesion: 0.29
 Nodes (4): APP_ROOT, offenders, ROOTS, source
 
-### Community 195 - "Community 195"
+### Community 193 - "Community 193"
 Cohesion: 0.48
 Nodes (5): DocumentKeyInput, documentPdfKey(), hex(), segment(), invoice()
 
-### Community 196 - "Community 196"
+### Community 194 - "Community 194"
 Cohesion: 0.29
 Nodes (5): Always read graph nodes before editing, graphify - READ THIS FIRST then docs folder PHASES.md, Keeping the graph fresh, What you MUST do at the start of every session, What you MUST NOT do
 
-### Community 197 - "Community 197"
+### Community 195 - "Community 195"
 Cohesion: 0.29
 Nodes (6): 1. Per-application rate limiting, 2. Third-party SaaS onboarding, 3. Platform-driven renewals, 4. A credential-provisioning API, 5. Automatic domain verification, Future implementation
 
-### Community 198 - "Community 198"
+### Community 196 - "Community 196"
 Cohesion: 0.29
 Nodes (6): About Softmato, Core Technology Stack, Core Values & Principles, Equal Founders & Leadership Structure, Headquarters & Location, Softmato Technology Pvt Ltd — Company Overview
 
-### Community 199 - "Community 199"
+### Community 197 - "Community 197"
 Cohesion: 0.29
 Nodes (6): 1. Confidentiality & Non-Disclosure (NDA), 2. Security & Data Protection, 3. Code Ownership & IP Transfer, 4. Refund & Cancellation Policy, 5. Support & Maintenance SLA, Softmato Business Policies & Governance
+
+### Community 198 - "Community 198"
+Cohesion: 0.29
+Nodes (7): 2.3 Learn that they paid, 6.6 Rotation, code:ts (const raw = await request.text(); // the RAW body — see belo), code:ts (import { createHmac, timingSafeEqual } from 'node:crypto';), code:ts (const txn = await softmato.getTransaction('TXN-2083/84-00000), code:bash (# The transaction number contains a slash, and it is not esc), code:ts (const softmato = new SoftmatoClient({)
+
+### Community 199 - "Community 199"
+Cohesion: 0.29
+Nodes (7): 6.1 The secret is server-side, always, 6.2 Register your domains before you use them, 6.3 Verify the webhook signature before reading any field, 6.4 Provision on a verified payment, and nothing else, 6.5 Rate limits, 6.7 What you take on by not using the SDK, 6. Connecting securely
 
 ### Community 200 - "Community 200"
 Cohesion: 0.29
@@ -1109,67 +1105,59 @@ Nodes (5): Brand assets, code:block1 (pnpm brand:build), Generated files, Palett
 Cohesion: 0.33
 Nodes (5): Before the first person signs, Nepali law these are written against, People documents, The three intern tracks, Which document for which person
 
-### Community 212 - "Community 212"
-Cohesion: 0.5
-Nodes (3): FooterStars(), LAYERS, seeded()
-
-### Community 215 - "Community 215"
+### Community 213 - "Community 213"
 Cohesion: 0.5
 Nodes (4): auditActions(), AuditRow, listAuditEntries(), AuditLogPage()
 
-### Community 216 - "Community 216"
+### Community 214 - "Community 214"
 Cohesion: 0.4
 Nodes (4): code:bash (npm run dev), Deploy on Vercel, Getting Started, Learn More
 
-### Community 217 - "Community 217"
+### Community 215 - "Community 215"
 Cohesion: 0.4
 Nodes (4): Before you end a session, Before you start a session, Softmato Platform — Documentation, The one-paragraph version
 
-### Community 218 - "Community 218"
+### Community 216 - "Community 216"
 Cohesion: 0.5
 Nodes (3): envPath, [, key, rawValue], match
 
-### Community 219 - "Community 219"
-Cohesion: 0.67
-Nodes (3): logoDataUri(), OpengraphImage(), size
+### Community 217 - "Community 217"
+Cohesion: 0.5
+Nodes (3): CASES, combined, total
 
-### Community 222 - "Community 222"
+### Community 219 - "Community 219"
 Cohesion: 0.5
 Nodes (3): body, html, key
 
-### Community 223 - "Community 223"
+### Community 220 - "Community 220"
 Cohesion: 0.5
 Nodes (3): JWT, Session, User
 
-### Community 224 - "Community 224"
+### Community 221 - "Community 221"
 Cohesion: 0.5
 Nodes (3): envPath, [, key, rawValue], match
 
-### Community 225 - "Community 225"
+### Community 222 - "Community 222"
 Cohesion: 0.5
 Nodes (4): 9.7 — The runbook (this is what was run), code:block4 (pnpm --filter @softmato/web dev), code:sql (SELECT webhook_secret FROM applications), code:sql (SELECT * FROM v_unbalanced_journals;   -- must be empty)
 
-### Community 226 - "Community 226"
+### Community 223 - "Community 223"
 Cohesion: 0.5
 Nodes (3): Changelog, code:markdown (## [Phase N] — YYYY-MM-DD), Entry template
-
-### Community 227 - "Community 227"
-Cohesion: 0.5
-Nodes (4): 2.4 Show the customer their records, code:ts (const detail = await softmato.getInvoice('INV-2083/84-000010), code:bash (curl https://softmato.com/api/v1/invoices/INV-2083/84-000010), code:bash (curl -X POST https://softmato.com/api/v1/checkout \)
 
 ## Knowledge Gaps
 - **2025 isolated node(s):** `eslintConfig`, `RemotePatterns`, `TRUSTED_IMAGE_HOSTS`, `nextConfig`, `config` (+2020 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cn()` connect `Community 7` to `Community 1`, `Community 3`, `Community 4`, `Community 133`, `Community 6`, `Community 135`, `Community 5`, `Community 10`, `Community 12`, `Community 13`, `Community 16`, `Community 18`, `Community 22`, `Community 23`, `Community 151`, `Community 152`, `Community 28`, `Community 29`, `Community 31`, `Community 35`, `Community 166`, `Community 42`, `Community 44`, `Community 47`, `Community 50`, `Community 55`, `Community 184`, `Community 185`, `Community 62`, `Community 64`, `Community 65`, `Community 67`, `Community 70`, `Community 71`, `Community 73`, `Community 84`, `Community 213`, `Community 220`, `Community 108`, `Community 109`, `Community 111`, `Community 113`, `Community 115`?**
+- **Why does `cn()` connect `Community 3` to `Community 1`, `Community 2`, `Community 133`, `Community 134`, `Community 5`, `Community 10`, `Community 11`, `Community 12`, `Community 14`, `Community 15`, `Community 17`, `Community 19`, `Community 20`, `Community 22`, `Community 151`, `Community 152`, `Community 29`, `Community 30`, `Community 34`, `Community 36`, `Community 165`, `Community 167`, `Community 44`, `Community 47`, `Community 48`, `Community 49`, `Community 182`, `Community 183`, `Community 57`, `Community 62`, `Community 64`, `Community 65`, `Community 66`, `Community 68`, `Community 71`, `Community 72`, `Community 93`, `Community 94`, `Community 109`, `Community 110`, `Community 114`?**
   _High betweenness centrality (0.151) - this node is a cross-community bridge._
-- **Why does `isPaymentError()` connect `Community 126` to `Community 100`, `Community 164`, `Community 68`, `Community 41`, `Community 137`, `Community 14`, `Community 79`, `Community 19`, `Community 53`, `Community 57`, `Community 29`?**
+- **Why does `isPaymentError()` connect `Community 122` to `Community 33`, `Community 67`, `Community 100`, `Community 75`, `Community 13`, `Community 16`, `Community 113`, `Community 53`, `Community 28`, `Community 29`?**
   _High betweenness centrality (0.089) - this node is a cross-community bridge._
-- **Why does `recordAudit()` connect `Community 2` to `Community 132`, `Community 5`, `Community 11`, `Community 141`, `Community 15`, `Community 25`, `Community 157`, `Community 29`, `Community 36`, `Community 43`, `Community 45`, `Community 57`, `Community 67`, `Community 68`, `Community 72`, `Community 92`, `Community 93`, `Community 97`, `Community 100`, `Community 126`, `Community 127`?**
+- **Why does `recordAudit()` connect `Community 4` to `Community 1`, `Community 2`, `Community 131`, `Community 135`, `Community 138`, `Community 150`, `Community 23`, `Community 28`, `Community 29`, `Community 37`, `Community 53`, `Community 54`, `Community 58`, `Community 65`, `Community 67`, `Community 79`, `Community 80`, `Community 89`, `Community 90`, `Community 100`, `Community 113`, `Community 122`?**
   _High betweenness centrality (0.041) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `cn()` (e.g. with `Cursor()` and `CursorFollow()`) actually correct?**
   _`cn()` has 4 INFERRED edges - model-reasoned connections that need verification._

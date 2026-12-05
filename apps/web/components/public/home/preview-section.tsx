@@ -38,8 +38,8 @@ const POINT_LOOK: Record<
  *
  * The founder kept the header and the four points and asked, on 2026-12-06,
  * for the laptop film in place of the café site, which lagged and read as
- * generic, and for the live tracking to be the headline claim (`PREVIEW_BADGE`).
- * The four points float in round the laptop as it opens (founder, same day),
+ * generic, with live tracking as the badge line (`PREVIEW_BADGE`). The four
+ * points float in round the laptop as small chips as it opens (founder, same day),
  * and sit under it on narrow screens where the laptop fills the width.
  */
 export function PreviewSection() {
@@ -58,23 +58,20 @@ export function PreviewSection() {
     );
   });
 
-  // Round the laptop the points float as notched cards, the icon sitting in
-  // the notch (the founder's mask, 2026-12-06).
+  // Round the laptop the points float as small pill chips: icon and title
+  // only (founder, 2026-12-06: "make it small", oval, no cut border).
   const notes = PREVIEW_POINTS.map((point) => {
     const look = POINT_LOOK[point.key];
     return (
       <li key={point.key} className="laptop-note">
-        <div className="laptop-note__card mask-inner-round">
-          <b>{point.title}</b>
-          <span>{point.body}</span>
-        </div>
         <IconChip
           icon={look.icon}
           tone={look.tone}
-          size="lg"
+          size="sm"
           solid
           className="laptop-note__icon"
         />
+        {point.title}
       </li>
     );
   });

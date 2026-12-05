@@ -1,7 +1,5 @@
 'use client';
 
-import { ArrowUpRight } from 'lucide-react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
@@ -12,53 +10,6 @@ import {
   SPHERE_LEDE,
   SPHERE_SERVICES,
 } from '@/lib/home/services-sphere';
-
-/**
- * The front tile's name and line, on a frosted card under the globe. On a
- * globe this dense, text set beside the tile (the component's own layout)
- * ran over the neighbouring photos, so it moved to a card of its own.
- */
-function ServiceCaption({
-  title,
-  description,
-  index,
-  moving,
-}: {
-  title: string;
-  description: string;
-  index: number;
-  moving: boolean;
-}) {
-  return (
-    <div className="absolute inset-x-0 bottom-5 flex justify-center px-4 sm:bottom-8">
-      <Link
-        href="/services"
-        className={cn(
-          'pointer-events-auto flex w-full max-w-[30rem] items-center gap-4 rounded-2xl border border-border/70 bg-background/85 p-3 pl-5 shadow-[0_24px_48px_-28px_color-mix(in_oklab,var(--foreground)_45%,transparent)] backdrop-blur-md transition-[opacity,translate] duration-500 ease-out',
-          moving
-            ? 'pointer-events-none translate-y-3 opacity-0 duration-150'
-            : 'translate-y-0 opacity-100',
-        )}
-      >
-        <span className="numeric shrink-0 text-[12px] text-muted-foreground">
-          {String(index + 1).padStart(2, '0')}/
-          {String(SPHERE_SERVICES.length).padStart(2, '0')}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="headline block truncate text-[clamp(1.15rem,2vw,1.45rem)] leading-tight">
-            {title}
-          </span>
-          <span className="block truncate text-[14px] text-muted-foreground">
-            {description}
-          </span>
-        </span>
-        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
-          <ArrowUpRight className="size-5" aria-hidden="true" />
-        </span>
-      </Link>
-    </div>
-  );
-}
 
 const ITEMS = SPHERE_SERVICES.map((service) => ({
   image: service.image,
@@ -126,10 +77,10 @@ export function ServicesSphere() {
         {reached && (
           <InfiniteMenu
             items={ITEMS}
-            count={240}
-            tileSize={0.78}
+            count={84}
+            tileSize={0.7}
             roundness={0.28}
-            zoom={0.62}
+            zoom={1.4}
             autoplay={4.5}
             grayscale={false}
             dim={0.12}
@@ -138,14 +89,6 @@ export function ServicesSphere() {
             // The globe fades out at every edge instead of being cut off.
             canvasClassName="[mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent),linear-gradient(to_bottom,transparent,#000_14%,#000_86%,transparent)] [-webkit-mask-composite:source-in]"
             onItemClick={(item) => router.push(item.link ?? '/services')}
-            renderInfo={(item, index, moving) => (
-              <ServiceCaption
-                title={item.title ?? ''}
-                description={item.description ?? ''}
-                index={index}
-                moving={moving}
-              />
-            )}
           />
         )}
       </div>

@@ -1,5 +1,5 @@
 /**
- * Turning a tool result into something Alex would actually say.
+ * Speaking slot dates and times the way a person in Kathmandu says them.
  *
  * Two rules, both learned from what this replaced:
  *
@@ -17,7 +17,6 @@
  */
 
 import { formatBsWithAd } from '@/lib/format/date';
-import type { ToolExecutionResult } from './types';
 
 /**
  * A stored `YYYY-MM-DD` as a `Date` fixed at midday Nepal time.
@@ -64,61 +63,4 @@ export function speakTime(time: string): string {
   const display = hour % 12 === 0 ? 12 : hour % 12;
 
   return `${display}:${minute} ${meridiem}`;
-}
-
-function speakSlots(slots: Array<{ date: string; time: string }>): string {
-  if (slots.length === 0) {
-    return `looks like we're fully booked for the next couple of weeks — drop me your email and I'll have a founder reach out with more options.`;
-  }
-
-  // A wall of thirty slots is not help. Show the next handful.
-  const shown = slots.slice(0, 6);
-  const lines = shown.map((s) => `• ${speakSlot(s.date, s.time)}`).join('\n');
-  const more =
-    slots.length > shown.length
-      ? `\n\n(there's more open after that if none of these fit)`
-      : '';
-
-  return `here's what's open — all times Kathmandu:\n\n${lines}${more}\n\ntell me which one works plus your name and email, and I'll lock it in.`;
-}
-
-/** One tool result, phrased for the visitor. */
-export function formatToolResult(result: ToolExecutionResult): string {
-  if (!result.success) {
-    return result.error ?? `that didn't go through — mind trying again?`;
-  }
-
-  const data = (result.data ?? {}) as Record<string, unknown>;
-
-  if (
-    result.toolName === 'get_available_meeting_slots' &&
-    Array.isArray(data.availableSlots)
-  ) {
-    return speakSlots(
-      data.availableSlots as Array<{ date: string; time: string }>,
-    );
-  }
-
-  if (result.toolName === 'book_meeting' && data.bookingId) {
-    const when = speakSlot(String(data.date), String(data.time));
-    const confirmation = data.clientNotified
-      ? `confirmation's on its way to ${String(data.email)}.`
-      : `heads up — I couldn't get the confirmation email out, so hang on to that reference.`;
-
-    return `done! you're booked for **${when}**.\n\nreference \`${String(data.bookingId)}\` — ${confirmation} talk soon!`;
-  }
-
-  if (result.toolName === 'create_lead' && data.leadId) {
-    return `got it — logged your project under \`${String(data.leadId)}\`. one of us will come back to you within a day with thoughts and a rough shape for it.`;
-  }
-
-  if (result.toolName === 'contact_human_team' && data.requestId) {
-    return `passed straight to the team — reference \`${String(data.requestId)}\`. someone will email you at ${String(data.email)} directly.`;
-  }
-
-  return data.message ? String(data.message) : `all set.`;
-}
-
-export function formatToolResults(results: ToolExecutionResult[]): string {
-  return results.map(formatToolResult).join('\n\n');
 }

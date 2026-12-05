@@ -21,7 +21,7 @@ const MAX_TURNS_PER_WINDOW = 12;
 
 /** Bookings are the expensive action; they get a tighter, longer window. */
 const BOOKING_WINDOW_MS = 60 * 60 * 1000;
-const MAX_BOOKINGS_PER_WINDOW = 3;
+const MAX_BOOKINGS_PER_WINDOW = 5;
 
 const turns = new Map<string, number[]>();
 const bookings = new Map<string, number[]>();

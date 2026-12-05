@@ -347,10 +347,10 @@
   }
 
   /*
-   * The laptop is a photograph (public/home/laptop.webp, made in Google Flow
-   * on 2026-12-06 and cut out of its backdrop), with the sites laid over its
-   * screen. The screen's box is measured off the photo: change the photo and
-   * these four numbers change with it.
+   * The laptop is the last of the lid-opening frames (public/home/
+   * laptop-open/, cut from a Google Flow film on 2026-12-06), with the sites
+   * laid over its screen. The screen's box is measured off frame 39: change
+   * the frames and these four numbers change with it.
    */
   .laptop-rig {
     position: relative;
@@ -364,80 +364,27 @@
     }
   }
 
-  /*
-   * The photo split at its hinge (74.07% down): the lid, with the photo's top
-   * part on its front and brushed aluminium on its back, swings about its
-   * bottom edge; the base is the photo's keyboard part, flat. Both draw the
-   * one image, sized to the rig, so the halves meet exactly.
-   */
   .laptop-rig {
-    aspect-ratio: 1600 / 1076;
-    transform-style: preserve-3d;
+    aspect-ratio: 960 / 614;
   }
 
-  .laptop-view {
-    perspective: 2400px;
-    perspective-origin: 50% 35%;
-  }
-
-  .laptop-lid,
-  .laptop-base {
-    position: absolute;
-    left: 0;
-    right: 0;
-  }
-
-  .laptop-lid {
-    top: 0;
-    height: 74.07%;
-    transform-origin: 50% 100%;
-    transform-style: preserve-3d;
-    will-change: transform;
-  }
-
-  .laptop-lid__front,
-  .laptop-lid__back {
+  .laptop-frame {
     position: absolute;
     inset: 0;
-    backface-visibility: hidden;
-  }
-
-  .laptop-lid__front {
-    background: url('/home/laptop.webp') 0 0 / 100% auto no-repeat;
-  }
-
-  /* Only the lid's own outline, not the photo's empty margins. */
-  .laptop-lid__back {
-    left: 14.3%;
-    right: 14.9%;
-    top: 0.4%;
-    border-radius: 2.4% 2.4% 0 0 / 3.2% 3.2% 0 0;
-    transform: rotateX(180deg);
-    background:
-      radial-gradient(
-        ellipse 9% 7% at 50% 50%,
-        rgba(255, 255, 255, 0.7),
-        transparent 70%
-      ),
-      linear-gradient(170deg, #e4e8e7, #b9c0be 55%, #d3d8d6);
-    box-shadow: inset 0 0 0 1px rgba(4, 18, 13, 0.12);
-  }
-
-  .laptop-base {
-    top: 74.07%;
-    bottom: 0;
-    background: url('/home/laptop.webp') 0 100% / 100% auto no-repeat;
+    width: 100%;
+    height: 100%;
   }
 
   .laptop-screen {
     position: absolute;
-    left: 15.55%;
-    top: 7.56%;
-    width: 69.1%;
-    height: 85.73%;
+    left: 17.63%;
+    top: 8.08%;
+    width: 66.53%;
+    height: 62.12%;
     overflow: hidden;
     border-radius: 0.3%;
     background: #0a0f0d;
+    opacity: 0;
   }
 
   /* --- The sites on the screen (site-showcase.tsx) --- */
@@ -1326,7 +1273,7 @@
       padding-top: 30svh;
     }
 
-    .laptop-screen > * {
+    .laptop-screen {
       opacity: 1 !important;
     }
 

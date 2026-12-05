@@ -14,6 +14,11 @@ const STREAKS = Array.from({ length: 26 }, (_, i) => ({
   length: 5 + ((i * 7) % 6),
 }));
 
+/** The lid opening, 40 frames cut from a Google Flow film (2026-12-06). */
+const FRAMES = 40;
+const frameSrc = (i: number) =>
+  `/home/laptop-open/${String(i).padStart(2, '0')}.webp`;
+
 /**
  * The client-portal chapter as the founder's reference film (2026-12-06):
  * green smoke drifting over the page, the header up top and a closed laptop
@@ -21,12 +26,14 @@ const STREAKS = Array.from({ length: 26 }, (_, i) => ({
  * the laptop rises to the middle, its screen wakes and light streaks fly out
  * past it; on the
  * screen the kinds of site we build play one after another (`SiteShowcase`).
- * The laptop is a real photograph (founder, 2026-12-06: "the real laptop"),
- * cut at the hinge so the lid can still swing open over the keyboard.
+ * The laptop is real footage (founder, 2026-12-06: "the real laptop", then
+ * "generate the frames"): a Flow film of the lid opening, cut into 40
+ * see-through frames that the scroll steps through on one <img>. The frames
+ * load only as the chapter comes near.
  *
  * Built to stay smooth on a slow laptop, unlike the WebGL waves and the
  * scaled-up café site it replaced: no canvas, no filters, nothing animated
- * but `transform` and `opacity`. The light is three soft gradients drifting
+ * but `transform`, `opacity` and the frame's `src`. The light is three soft gradients drifting
  * on CSS loops, the streaks are thin divs, and the scroll scrubs a single
  * GSAP timeline. Off screen every CSS loop is paused (`OffscreenPause`).
  * Reduced motion shows the laptop open and still.
@@ -40,6 +47,33 @@ export function PreviewLaptop({
   floats?: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLImageElement>(null);
+
+  // Fetch and decode every frame once the chapter is near, so stepping
+  // through them on scroll never waits on the network.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const kept: HTMLImageElement[] = [];
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        io.disconnect();
+        for (let i = 0; i < FRAMES; i++) {
+          const im = new Image();
+          im.src = frameSrc(i);
+          im.decode?.().catch(() => {});
+          kept.push(im);
+        }
+      },
+      { rootMargin: '150% 0px' },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      kept.length = 0;
+    };
+  }, []);
 
   useEffect(() => {
     const el = ref.current;
@@ -49,11 +83,13 @@ export function PreviewLaptop({
 
     const ctx = gsap.context(() => {
       if (reduce) {
-        gsap.set('[data-lp-lid]', { rotateX: 0 });
+        if (frameRef.current) frameRef.current.src = frameSrc(FRAMES - 1);
         gsap.set('[data-lp-word]', { opacity: 1 });
         gsap.set('[data-lp-floats] > li', { opacity: 1 });
         return;
       }
+      const lid = { f: 0 };
+      let shown = 0;
       gsap
         .timeline({
           defaults: { ease: 'none' },
@@ -73,18 +109,27 @@ export function PreviewLaptop({
         )
         // Closed to open, as the reference film: the lid swings up off the
         // keyboard while the laptop rises.
-        .fromTo(
-          '[data-lp-lid]',
-          { rotateX: -94 },
-          { rotateX: 0, duration: 0.42, ease: 'power1.inOut' },
+        .to(
+          lid,
+          {
+            f: FRAMES - 1,
+            duration: 0.42,
+            onUpdate: () => {
+              const i = Math.round(lid.f);
+              if (i !== shown && frameRef.current) {
+                shown = i;
+                frameRef.current.src = frameSrc(i);
+              }
+            },
+          },
           0.04,
         )
         // The screen wakes once the lid is up: dark glass, then the site.
         .fromTo(
-          '[data-lp-screen] > *',
+          '[data-lp-screen]',
           { opacity: 0, scale: 1.04 },
-          { opacity: 1, scale: 1, duration: 0.16, ease: 'power2.out' },
-          0.34,
+          { opacity: 1, scale: 1, duration: 0.12, ease: 'power2.out' },
+          0.44,
         )
         .fromTo(
           '[data-lp-word]',
@@ -169,16 +214,19 @@ export function PreviewLaptop({
 
         <div className="laptop-view">
           <div className="laptop-rig" data-lp-rig="">
-            {/* The photo, cut at the hinge: the lid swings shut over the base. */}
-            <div className="laptop-lid" data-lp-lid="">
-              <div className="laptop-lid__front">
-                <div className="laptop-screen" data-lp-screen="">
-                  <SiteShowcase />
-                </div>
-              </div>
-              <div className="laptop-lid__back" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              ref={frameRef}
+              src={frameSrc(0)}
+              alt=""
+              width={960}
+              height={614}
+              decoding="sync"
+              className="laptop-frame"
+            />
+            <div className="laptop-screen" data-lp-screen="">
+              <SiteShowcase />
             </div>
-            <div className="laptop-base" />
           </div>
         </div>
       </div>

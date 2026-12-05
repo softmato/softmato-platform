@@ -1709,7 +1709,12 @@ html[data-nav='over-dark'] header {
    * keeps its padding and corners on every line if it ever wraps.
    */
   .mark-fill {
-    padding: 0 0.14em 0.04em;
+    /* An inline box takes the font's full ascender as its height, which left
+       a tall band of green over the word. A tight inline-block keeps the
+       block close to the letters (founder, 2026-12-05). */
+    display: inline-block;
+    line-height: 0.92;
+    padding: 0.02em 0.14em 0.1em;
     border-radius: 0.14em;
     background: var(--primary);
     color: var(--primary-foreground);

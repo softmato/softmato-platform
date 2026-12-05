@@ -7,12 +7,13 @@ import { gsap, registerMotionPlugins } from '@/lib/motion/register';
 
 import { screenTransform } from './laptop-screen-quads';
 import { SiteShowcase } from './site-showcase';
+import { SmokeCanvas } from './smoke-canvas';
 
 /** Angles of the light streaks, spread round the laptop, with a stagger each. */
-const STREAKS = Array.from({ length: 26 }, (_, i) => ({
-  angle: (i * 360) / 26 + ((i * 37) % 11),
-  delay: -((i * 0.53) % 1.8),
-  length: 5 + ((i * 7) % 6),
+const STREAKS = Array.from({ length: 40 }, (_, i) => ({
+  angle: (i * 360) / 40 + ((i * 37) % 11),
+  delay: -((i * 0.53) % 1.2),
+  length: 8 + ((i * 7) % 12),
 }));
 
 /** The lid opening, 40 frames cut from a Google Flow film (2026-12-06). */
@@ -179,14 +180,7 @@ export function PreviewLaptop({
   return (
     <div ref={ref} className="laptop-scroll">
       <div className="laptop-stage">
-        <div className="laptop-aurora" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-        </div>
+        <SmokeCanvas className="laptop-aurora" />
 
         <div className="laptop-streaks" data-lp-streaks="" aria-hidden="true">
           {STREAKS.map((s, i) => (

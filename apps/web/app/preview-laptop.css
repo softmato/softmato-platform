@@ -16,98 +16,24 @@
     overflow: hidden;
   }
 
-  /* Green light drifting over the page's ground, faded out at both edges. */
+  /*
+   * Mint smoke folding over white (SmokeCanvas, a small WebGL canvas
+   * stretched to fill), faded out at both edges. The gradient shows if
+   * WebGL is missing.
+   */
   .laptop-aurora {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(60% 50% at 50% 55%, #b9f5dc, #f7fdfa 75%);
     mask-image: linear-gradient(
       to bottom,
       transparent,
-      #000 14%,
-      #000 86%,
+      #000 12%,
+      #000 88%,
       transparent
     );
-  }
-
-  /*
-   * Smoke, after the reference film: long soft ribbons of bright mint over
-   * white, each drifting and turning on its own loop.
-   */
-  .laptop-aurora i {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 95vmax;
-    height: 34vmax;
-    margin: -17vmax 0 0 -47.5vmax;
-    border-radius: 50%;
-    background: radial-gradient(
-      closest-side,
-      #7ef0c4 0%,
-      color-mix(in oklab, #86efc0 70%, transparent) 45%,
-      transparent 100%
-    );
-    opacity: 0.95;
-    animation: laptop-drift 26s ease-in-out infinite alternate;
-    will-change: transform;
-  }
-
-  .laptop-aurora i:nth-child(1) {
-    translate: -38vmax -22vmax;
-    rotate: 28deg;
-  }
-
-  .laptop-aurora i:nth-child(2) {
-    translate: 36vmax -14vmax;
-    rotate: -34deg;
-    animation-duration: 31s;
-    animation-direction: alternate-reverse;
-  }
-
-  .laptop-aurora i:nth-child(3) {
-    translate: -30vmax 26vmax;
-    rotate: -18deg;
-    animation-duration: 22s;
-  }
-
-  .laptop-aurora i:nth-child(4) {
-    translate: 34vmax 24vmax;
-    rotate: 22deg;
-    animation-duration: 28s;
-    animation-direction: alternate-reverse;
-  }
-
-  .laptop-aurora i:nth-child(5) {
-    width: 60vmax;
-    height: 22vmax;
-    margin: -11vmax 0 0 -30vmax;
-    translate: 0 -4vmax;
-    rotate: 8deg;
-    opacity: 0.55;
-    animation-duration: 18s;
-  }
-
-  .laptop-aurora i:nth-child(6) {
-    width: 70vmax;
-    height: 16vmax;
-    margin: -8vmax 0 0 -35vmax;
-    translate: 6vmax 34vmax;
-    rotate: -6deg;
-    opacity: 0.6;
-    animation-duration: 24s;
-    animation-direction: alternate-reverse;
-  }
-
-  @keyframes laptop-drift {
-    from {
-      transform: translate(0, 0) rotate(0deg) scale(1);
-    }
-    50% {
-      transform: translate(9vmax, 5vmax) rotate(24deg) scale(1.12, 0.9);
-    }
-    to {
-      transform: translate(-6vmax, 8vmax) rotate(-14deg) scale(0.92, 1.1);
-    }
   }
 
   /* Light streaks flying out from behind the laptop. */
@@ -123,25 +49,31 @@
     left: 50%;
     top: 54%;
     width: var(--l);
-    height: 3px;
-    border-radius: 3px;
-    background: linear-gradient(to right, transparent, #22c55e 35%, #10b981);
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      #10b981 45%,
+      #6ee7b7 92%,
+      #ecfdf5
+    );
     transform-origin: 0 50%;
     opacity: 0;
-    animation: laptop-streak 1.8s linear infinite;
+    animation: laptop-streak 1.1s cubic-bezier(0.5, 0, 0.9, 0.6) infinite;
     animation-delay: var(--d);
   }
 
   @keyframes laptop-streak {
     from {
-      transform: rotate(var(--a)) translateX(14vmin) scaleX(0.2);
+      transform: rotate(var(--a)) translateX(10vmin) scaleX(0.1);
       opacity: 0;
     }
-    20% {
+    25% {
       opacity: 1;
     }
     to {
-      transform: rotate(var(--a)) translateX(85vmin) scaleX(1);
+      transform: rotate(var(--a)) translateX(100vmin) scaleX(1.4);
       opacity: 0;
     }
   }
@@ -254,8 +186,8 @@
     color: transparent;
     background: linear-gradient(
       to bottom,
-      color-mix(in oklab, #10b981 55%, white),
-      color-mix(in oklab, #34d399 26%, white) 75%
+      color-mix(in oklab, #059669 45%, transparent),
+      color-mix(in oklab, #10b981 12%, transparent) 80%
     );
     background-clip: text;
     -webkit-background-clip: text;
@@ -970,7 +902,6 @@
       opacity: 1 !important;
     }
 
-    .laptop-aurora i,
     .laptop-floats > li,
     .showcase * {
       animation: none !important;

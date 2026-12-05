@@ -28,11 +28,11 @@ export const PROJECT_STEPS: ProjectStep[] = [
   {
     title: 'Launch on your own domain',
     body: 'When you are happy, we put it live on your domain. We can register the domain in your name or in ours, whichever suits you.',
-    image: '/home/photos/server-room.webp',
+    image: '/home/photos/analytics-laptop.webp',
   },
   {
     title: 'The code is your choice',
     body: 'After launch the code can move to your own GitHub account, or stay with us while we look after it. It is up to you.',
-    image: '/home/photos/code-monitor.webp',
+    image: '/home/photos/dev-typing.webp',
   },
 ];

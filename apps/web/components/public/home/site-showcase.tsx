@@ -3,10 +3,11 @@ import { Fragment } from 'react';
 import { ProviderMark } from '@/components/brand/provider-mark';
 
 /**
- * What the laptop in the client-portal chapter shows: six kinds of site we
- * build, one after another — a business, a café, an online store, a shop
- * with checkout, a SaaS product and a piece of software (the founder's list,
- * 2026-12-06). Each is a small site drawn in HTML on our own photos; the
+ * What the laptop in the client-portal chapter shows: the kinds of site we
+ * build, one after another — an agency, a café, an AI SaaS, an online store,
+ * a trading dashboard, a shop with checkout, a fintech and a piece of
+ * software (the founder's list and four styles they sent as reference,
+ * 2026-12-06; drawn by us in those styles, not copies of anyone's site). Each is a small site drawn in HTML on our own photos; the
  * switch is one CSS loop per slide (opacity and transform only), so it costs
  * nothing between frames and stops off screen (`OffscreenPause`).
  *
@@ -16,13 +17,23 @@ import { ProviderMark } from '@/components/brand/provider-mark';
  * Every name, price and figure is the drawing's own data, not a client.
  */
 const SLIDES = [
-  { key: 'business', url: 'summit-co.softmato.com', Site: BusinessSite },
+  { key: 'agency', url: 'brightside.softmato.com', Site: AgencySite },
   { key: 'cafe', url: 'brew-lane.softmato.com', Site: CafeSite },
+  { key: 'growth', url: 'bazaar-ai.softmato.com', Site: GrowthSite },
   { key: 'store', url: 'kapada.softmato.com', Site: StoreSite },
+  { key: 'trade', url: 'tradeboard.softmato.com', Site: TradingSite },
   { key: 'shop', url: 'gadget-ghar.softmato.com', Site: ShopSite },
-  { key: 'saas', url: 'ledgerly.softmato.com', Site: SaasSite },
+  { key: 'fintech', url: 'paisa.softmato.com', Site: FintechSite },
   { key: 'software', url: 'stockpilot.softmato.com', Site: SoftwareSite },
 ] as const;
+
+/** Candles for the trading board: a made-up walk, fixed so SSR matches. */
+const CANDLES = Array.from({ length: 34 }, (_, i) => {
+  const base = 12 + i * 1.7 + Math.sin(i * 0.9) * 10 + Math.sin(i * 2.3) * 5;
+  const up = Math.sin(i * 1.7) > -0.2;
+  const body = 8 + ((i * 7) % 12);
+  return { y: Math.round(base), h: body, up };
+});
 
 export function SiteShowcase() {
   return (
@@ -79,39 +90,6 @@ function Title({ text }: { text: string }) {
         </Fragment>
       ))}
     </h4>
-  );
-}
-
-function BusinessSite() {
-  return (
-    <div className="site site--business">
-      <nav className="site__nav">
-        <b>Summit &amp; Co.</b>
-        <span>Services</span>
-        <span>About</span>
-        <span>Contact</span>
-        <em>Book a call</em>
-      </nav>
-      <div className="site__hero">
-        <div>
-          <p className="site__kicker">Accounting · Kathmandu</p>
-          <Title text="Books, tax and payroll, handled." />
-          <p className="site__lede">
-            Clear monthly reports for growing businesses.
-          </p>
-          <em className="site__cta">Get a free review</em>
-        </div>
-        <Photo src="/home/photos/team.webp" className="site__photo" />
-      </div>
-      <div className="site__row">
-        {['Bookkeeping', 'VAT & tax', 'Payroll'].map((t) => (
-          <span key={t} className="site__card">
-            <i />
-            {t}
-          </span>
-        ))}
-      </div>
-    </div>
   );
 }
 
@@ -217,43 +195,6 @@ function ShopSite() {
   );
 }
 
-function SaasSite() {
-  return (
-    <div className="site site--saas">
-      <nav className="site__nav">
-        <b>Ledgerly</b>
-        <span>Product</span>
-        <span>Pricing</span>
-        <span>Docs</span>
-        <em>Start free</em>
-      </nav>
-      <div className="site__hero site__hero--center">
-        <p className="site__kicker">Billing for Nepali businesses</p>
-        <Title text="Invoices that send and chase themselves." />
-        <em className="site__cta">Try it free</em>
-      </div>
-      <div className="site__panel">
-        <div className="site__bars">
-          {[42, 58, 50, 70, 64, 82, 76, 94].map((h, i) => (
-            <i
-              key={i}
-              style={{ '--h': h / 100, '--b': i } as React.CSSProperties}
-            />
-          ))}
-        </div>
-        <div className="site__stats">
-          <span>
-            Paid this month<b>NPR 8.4L</b>
-          </span>
-          <span>
-            Overdue<b>3</b>
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function SoftwareSite() {
   return (
     <div className="site site--software">
@@ -294,6 +235,173 @@ function SoftwareSite() {
               <i>{s === 'low' ? 'Reorder' : 'In stock'}</i>
             </span>
           ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AgencySite() {
+  return (
+    <div className="site site--agency">
+      <p className="site__topbar">
+        <span>Talk to us · 01-5550167</span>
+        <span>Sun – Fri 10:00 – 18:00</span>
+      </p>
+      <nav className="site__nav">
+        <b>Brightside</b>
+        <span>About</span>
+        <span>Services</span>
+        <span>Work</span>
+        <em>Start a campaign</em>
+      </nav>
+      <div className="site__hero">
+        <div>
+          <p className="site__kicker">Marketing agency</p>
+          <Title text="Get Kathmandu talking about your brand." />
+          <em className="site__cta">See our work</em>
+        </div>
+        <div className="site__stage">
+          <Photo src="/home/photos/team.webp" className="site__photo" />
+          <span className="site__chip site__chip--a">
+            Campaigns live<b>32</b>
+          </span>
+          <span className="site__chip site__chip--b">
+            Reach this month<b>+48%</b>
+          </span>
+        </div>
+      </div>
+      <div className="site__row">
+        <span className="site__card">
+          <i />
+          Social media
+        </span>
+        <span className="site__card">
+          <i />
+          Brand design
+        </span>
+        <span className="site__card site__card--dark">
+          <i />
+          Business growth
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function GrowthSite() {
+  return (
+    <div className="site site--growth">
+      <nav className="site__nav">
+        <b>✦ Bazaar AI</b>
+        <span>Features</span>
+        <span>Pricing</span>
+        <span>Resources</span>
+        <em>Get in touch</em>
+      </nav>
+      <div className="site__hero site__hero--center">
+        <Title text="Grow your online store with AI that never sleeps." />
+        <p className="site__lede">
+          Track sales, fix weak pages and bring in buyers, from one dashboard.
+        </p>
+        <em className="site__cta">Start free trial</em>
+      </div>
+      <div className="site__ridge">
+        <Photo src="/home/photos/himalaya-kathmandu.webp" className="site__bg" />
+        <span className="site__chip site__chip--a">
+          Total sales<b>NPR 12.4L</b>
+        </span>
+        <span className="site__chip site__chip--b">
+          AI insight<b>+15% checkout</b>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function TradingSite() {
+  return (
+    <div className="site site--trade">
+      <aside className="site__side">
+        <b>Tradeboard</b>
+        {['Markets', 'Trading', 'Wallet', 'Portfolio', 'Swap'].map((t, i) => (
+          <span key={t} data-on={i === 1 ? '' : undefined}>
+            {t}
+          </span>
+        ))}
+      </aside>
+      <div className="site__app">
+        <div className="site__ticker">
+          <span>
+            <b>NEPSE</b> 2,748.35
+          </span>
+          <span>
+            24h<b className="is-down">−0.44%</b>
+          </span>
+          <span>
+            High / Low<b>2,771 / 2,735</b>
+          </span>
+          <span>
+            Volume<b>3.35 Ar</b>
+          </span>
+        </div>
+        <div className="site__chart">
+          {CANDLES.map((c, i) => (
+            <i
+              key={i}
+              data-up={c.up ? '' : undefined}
+              style={
+                {
+                  '--y': `${c.y}%`,
+                  '--h': `${c.h}%`,
+                  '--c': i,
+                } as React.CSSProperties
+              }
+            />
+          ))}
+        </div>
+        <div className="site__orders">
+          <span>
+            NABIL <em>Buy</em> 120 @ 512
+          </span>
+          <span>
+            NTC <em data-sell="">Sell</em> 40 @ 890
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FintechSite() {
+  return (
+    <div className="site site--fintech">
+      <nav className="site__nav">
+        <b>◎ Paisa</b>
+        <span>Business</span>
+        <span>Pricing</span>
+        <span>Features</span>
+        <em>Sign up</em>
+      </nav>
+      <div className="site__hero">
+        <div>
+          <Title text="Take control of your business money." />
+          <p className="site__lede">
+            Take payments, track spending and see every rupee in one place.
+          </p>
+          <span className="site__ctas">
+            <em className="site__cta">Get started</em>
+            <em className="site__cta site__cta--ghost">See details</em>
+          </span>
+        </div>
+        <div className="site__stage">
+          <Photo src="/home/photos/qr-payment.webp" className="site__photo" />
+          <span className="site__chip site__chip--a">
+            Balance<b>NPR 1,55,600</b>
+          </span>
+          <span className="site__chip site__chip--b">
+            Paid by QR today<b>86</b>
+          </span>
         </div>
       </div>
     </div>

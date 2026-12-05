@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+
 import { ProviderMark } from '@/components/brand/provider-mark';
 
 /**
@@ -55,16 +57,28 @@ export function SiteShowcase() {
   );
 }
 
+/** A photo in a clipping frame, so it can drift in (scale) without spilling. */
 function Photo({ src, className }: { src: string; className?: string }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={src}
-      alt=""
-      loading="lazy"
-      decoding="async"
-      className={className}
-    />
+    <span className={className}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" loading="lazy" decoding="async" />
+    </span>
+  );
+}
+
+/** A headline whose words rise out of a mask, one after another. */
+function Title({ text }: { text: string }) {
+  return (
+    <h4>
+      {text.split(' ').map((w, i) => (
+        <Fragment key={i}>
+          <span className="site__w">
+            <span style={{ '--w': i } as React.CSSProperties}>{w}</span>
+          </span>{' '}
+        </Fragment>
+      ))}
+    </h4>
   );
 }
 
@@ -81,7 +95,7 @@ function BusinessSite() {
       <div className="site__hero">
         <div>
           <p className="site__kicker">Accounting · Kathmandu</p>
-          <h4>Books, tax and payroll, handled.</h4>
+          <Title text="Books, tax and payroll, handled." />
           <p className="site__lede">
             Clear monthly reports for growing businesses.
           </p>
@@ -112,7 +126,7 @@ function CafeSite() {
         <em>Order ahead</em>
       </nav>
       <div className="site__hero site__hero--over">
-        <h4>Fresh roasts, every morning.</h4>
+        <Title text="Fresh roasts, every morning." />
         <p className="site__lede">Thamel · open 7am to 8pm</p>
         <em className="site__cta">See the menu</em>
       </div>
@@ -146,7 +160,7 @@ function StoreSite() {
         <Photo src="/home/photos/social-shoot.webp" className="site__photo" />
         <div>
           <p className="site__kicker">Winter edit</p>
-          <h4>Handwoven, made in Nepal.</h4>
+          <Title text="Handwoven, made in Nepal." />
           <em className="site__cta">Shop now</em>
         </div>
       </div>
@@ -182,7 +196,7 @@ function ShopSite() {
         <Photo src="/home/photos/phone-shop-app.webp" className="site__photo" />
         <div className="site__buy">
           <p className="site__kicker">In stock · free delivery in the valley</p>
-          <h4>Smartphone 128 GB</h4>
+          <Title text="Smartphone 128 GB" />
           <p className="site__price">NPR 24,999</p>
           <p className="site__lede">Pay with</p>
           <span className="site__wallets">
@@ -215,7 +229,7 @@ function SaasSite() {
       </nav>
       <div className="site__hero site__hero--center">
         <p className="site__kicker">Billing for Nepali businesses</p>
-        <h4>Invoices that send and chase themselves.</h4>
+        <Title text="Invoices that send and chase themselves." />
         <em className="site__cta">Try it free</em>
       </div>
       <div className="site__panel">

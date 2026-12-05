@@ -428,10 +428,19 @@
   }
 
   .site__photo {
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    border-radius: 1.4cqw;
+  }
+
+  .site__photo img,
+  .site__bg img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 1.4cqw;
   }
 
   .site__hero {
@@ -494,9 +503,7 @@
   .site__bg {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    overflow: hidden;
   }
 
   .site--cafe::before {
@@ -810,6 +817,117 @@
   .site__table [data-state='low'] i {
     color: #b45309;
     background: #fef3c7;
+  }
+
+  /*
+   * Each slide plays in like a real launch site: the parts fade up one after
+   * another, the headline's words rise out of a mask and the photo settles
+   * from a slow zoom. Every loop shares the slide's 21 s cycle and start
+   * (--t), so they replay each time the slide comes round; transform and
+   * opacity only.
+   */
+  .showcase__slide {
+    --t: calc(var(--i) * 3.5s - 0.6s);
+  }
+
+  .site > *,
+  .site__hero > *,
+  .site__banner > *,
+  .site__buy > *,
+  .site__row > *,
+  .site__grid > *,
+  .site__kpis > *,
+  .site__table > *,
+  .site__side > * {
+    animation: site-up 21s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
+    animation-delay: calc(var(--t) + 0.15s + var(--k, 0) * 0.09s);
+  }
+
+  .site > :nth-child(2),
+  .site__hero > :nth-child(2),
+  .site__banner > :nth-child(2),
+  .site__buy > :nth-child(2),
+  .site__row > :nth-child(2),
+  .site__grid > :nth-child(2),
+  .site__kpis > :nth-child(2),
+  .site__table > :nth-child(2),
+  .site__side > :nth-child(2) {
+    --k: 2;
+  }
+
+  .site > :nth-child(3),
+  .site__hero > :nth-child(3),
+  .site__buy > :nth-child(3),
+  .site__row > :nth-child(3),
+  .site__grid > :nth-child(3),
+  .site__kpis > :nth-child(3),
+  .site__table > :nth-child(3),
+  .site__side > :nth-child(3) {
+    --k: 4;
+  }
+
+  .site > :nth-child(n + 4),
+  .site__buy > :nth-child(n + 4),
+  .site__grid > :nth-child(n + 4),
+  .site__table > :nth-child(n + 4),
+  .site__side > :nth-child(n + 4) {
+    --k: 6;
+  }
+
+  .site > .site__bg {
+    animation: none;
+  }
+
+  @keyframes site-up {
+    0% {
+      opacity: 0;
+      transform: translateY(2cqw);
+    }
+    4.5%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .site__w {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .site__w > span {
+    display: inline-block;
+    animation: site-word 21s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
+    animation-delay: calc(var(--t) + 0.35s + var(--w) * 0.07s);
+  }
+
+  @keyframes site-word {
+    0% {
+      transform: translateY(105%);
+    }
+    4%,
+    100% {
+      transform: none;
+    }
+  }
+
+  .site__photo img,
+  .site__bg img {
+    animation: site-zoom 21s cubic-bezier(0.2, 0.7, 0.2, 1) infinite both;
+    animation-delay: var(--t);
+  }
+
+  @keyframes site-zoom {
+    0% {
+      transform: scale(1.18);
+    }
+    17%,
+    100% {
+      transform: scale(1);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

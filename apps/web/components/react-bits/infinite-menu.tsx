@@ -430,6 +430,7 @@ const InfiniteMenu = ({
         el.pause();
         el.removeAttribute('src');
         el.load();
+        el.remove();
       });
       clips = [];
     };
@@ -632,6 +633,12 @@ const InfiniteMenu = ({
           el.preload = 'auto';
           el.crossOrigin = 'anonymous';
           el.src = item.video;
+          // Chrome pauses a muted video that is not in the page, or not on
+          // screen, to save power. Keep it in the globe, tiny and invisible.
+          el.setAttribute('aria-hidden', 'true');
+          el.style.cssText =
+            'position:absolute;left:50%;top:50%;width:2px;height:2px;opacity:0.01;pointer-events:none';
+          root.appendChild(el);
           clips.push({ el, index });
           if (visible) void el.play().catch(() => {});
         }

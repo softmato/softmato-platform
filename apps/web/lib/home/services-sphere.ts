@@ -14,6 +14,12 @@ export const SPHERE_HEADING =
 export const SPHERE_LEDE =
   'Drag the globe, or wait and it turns by itself. Each tile is one thing we do.';
 
+/*
+ * Titles and lines are kept short on purpose (founder, 2026-12-05): the globe
+ * sets them large beside the front tile, like React Bits' own demo, so a
+ * long sentence crowds it. The services page has the full story.
+ */
+
 export interface SphereService {
   title: string;
   description: string;
@@ -28,77 +34,65 @@ const clip = (name: string) => `/home/clips/${name}.mp4`;
 
 export const SPHERE_SERVICES: SphereService[] = [
   {
-    title: 'Website development',
-    description:
-      'Company websites, online shops and web apps. Fast, safe and easy to update.',
+    title: 'Websites',
+    description: 'Fast sites, easy to update.',
     image: photo('dev-typing'),
     clip: clip('typing'),
   },
   {
-    title: 'App development',
-    description:
-      'Android and iPhone apps from one codebase, with the server and admin panel behind them.',
+    title: 'Mobile apps',
+    description: 'Android and iPhone, one build.',
     image: photo('app-testing'),
   },
   {
-    title: 'Website design',
-    description:
-      'Clean pages that look right on phone and laptop. You see the design before we build it.',
+    title: 'Web design',
+    description: 'See the design first.',
     image: photo('wireframes'),
     clip: clip('wireframes'),
   },
   {
     title: 'App design',
-    description:
-      'Screens that are easy to use. We check the flow with you before any code is written.',
+    description: 'Screens people get at once.',
     image: photo('tablet-design'),
   },
   {
     title: 'SEO',
-    description:
-      'We set up your site so Google can read it, so people find you when they search.',
+    description: 'Be found on Google.',
     image: photo('seo-laptop'),
   },
   {
-    title: 'Digital marketing',
-    description:
-      'Social media, ads and email that bring customers, with a simple report every month.',
+    title: 'Marketing',
+    description: 'Social, ads and email.',
     image: photo('social-shoot'),
   },
   {
     title: 'Online shops',
-    description:
-      'Sell online with eSewa, Khalti and cash on delivery. Orders and stock in one place.',
+    description: 'Sell with eSewa and Khalti.',
     image: photo('parcel'),
   },
   {
     title: 'Custom software',
-    description:
-      'Billing, stock, booking or school systems, made for the way your business works.',
+    description: 'Billing, stock, bookings.',
     image: photo('billing-tablet'),
   },
   {
-    title: 'Dashboards and reports',
-    description:
-      'See sales, stock and customers on one screen, updated every day.',
+    title: 'Dashboards',
+    description: 'Your numbers on one screen.',
     image: photo('analytics-laptop'),
   },
   {
-    title: 'AI chat assistants',
-    description:
-      'A helper on your site or WhatsApp that answers common questions, day and night.',
+    title: 'AI chat',
+    description: 'Answers customers day and night.',
     image: photo('chat-assistant'),
   },
   {
     title: 'Databases',
-    description:
-      'Your data stored safely, backed up every day, and quick to search.',
+    description: 'Safe, backed up, quick.',
     image: photo('storage-array'),
   },
   {
-    title: 'Servers and hosting',
-    description:
-      'We host it, renew the domain, take backups and fix problems after launch.',
+    title: 'Hosting',
+    description: 'We keep it running.',
     image: photo('server-cables'),
     clip: clip('servers'),
   },

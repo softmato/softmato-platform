@@ -1,5 +1,7 @@
 'use client';
 
+import { ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
@@ -12,60 +14,55 @@ import {
 } from '@/lib/home/services-sphere';
 
 /**
- * The clip that plays over the front tile, for the services that have one.
- * It sits exactly on the tile (same size, same rounded corners), so the
- * photo seems to come alive once the globe stops, and it fades out as soon
- * as the globe moves again. The canvas can only draw still images, which is
- * why the clip is a video laid on top rather than a GIF in the atlas.
+ * The front tile's name and line, on a frosted card under the globe. On a
+ * globe this dense, text set beside the tile (the component's own layout)
+ * ran over the neighbouring photos, so it moved to a card of its own.
  */
-function TileClip({
-  src,
-  poster,
-  playing,
+function ServiceCaption({
+  title,
+  description,
+  index,
+  moving,
 }: {
-  src: string | undefined;
-  poster: string | undefined;
-  playing: boolean;
+  title: string;
+  description: string;
+  index: number;
+  moving: boolean;
 }) {
-  const video = useRef<HTMLVideoElement>(null);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const node = video.current;
-    if (!node) return;
-    if (
-      playing &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      node.currentTime = 0;
-      void node.play().catch(() => {});
-    } else node.pause();
-  }, [playing, src]);
-
-  if (!src) return null;
   return (
-    <video
-      key={src}
-      ref={video}
-      src={src}
-      poster={poster}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      aria-hidden
-      onPlaying={() => setReady(true)}
-      onEmptied={() => setReady(false)}
-      className={cn(
-        'absolute left-1/2 top-[calc(50%_-_var(--infinite-menu-lift,0px))] size-[calc(var(--infinite-menu-tile,160px)_*_2)] -translate-x-1/2 -translate-y-1/2 rounded-[calc(var(--infinite-menu-tile,160px)_*_0.28)] object-cover transition-opacity duration-500',
-        playing && ready ? 'opacity-100 delay-150' : 'opacity-0 duration-150',
-      )}
-    />
+    <div className="absolute inset-x-0 bottom-5 flex justify-center px-4 sm:bottom-8">
+      <Link
+        href="/services"
+        className={cn(
+          'pointer-events-auto flex w-full max-w-[30rem] items-center gap-4 rounded-2xl border border-border/70 bg-background/85 p-3 pl-5 shadow-[0_24px_48px_-28px_color-mix(in_oklab,var(--foreground)_45%,transparent)] backdrop-blur-md transition-[opacity,translate] duration-500 ease-out',
+          moving
+            ? 'pointer-events-none translate-y-3 opacity-0 duration-150'
+            : 'translate-y-0 opacity-100',
+        )}
+      >
+        <span className="numeric shrink-0 text-[12px] text-muted-foreground">
+          {String(index + 1).padStart(2, '0')}/
+          {String(SPHERE_SERVICES.length).padStart(2, '0')}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="headline block truncate text-[clamp(1.15rem,2vw,1.45rem)] leading-tight">
+            {title}
+          </span>
+          <span className="block truncate text-[14px] text-muted-foreground">
+            {description}
+          </span>
+        </span>
+        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+          <ArrowUpRight className="size-5" aria-hidden="true" />
+        </span>
+      </Link>
+    </div>
   );
 }
 
 const ITEMS = SPHERE_SERVICES.map((service) => ({
   image: service.image,
+  ...(service.clip ? { video: service.clip } : {}),
   title: service.title,
   description: service.description,
   link: '/services',
@@ -74,7 +71,7 @@ const ITEMS = SPHERE_SERVICES.map((service) => ({
 /**
  * "What we do": every kind of work on one turning globe of tiles (React Bits'
  * InfiniteMenu). One service sits in front at a time with its sentence beside
- * it; the globe steps to the next one every few seconds, or the reader drags
+ * it; every copy of a service shows the same photo, and the ones with a clip play it on every copy. The globe steps to the next one every few seconds, or the reader drags
  * it. The arrow under the front tile opens the services page.
  *
  * It replaced the three-service chapter and the service cards lower down on
@@ -105,11 +102,8 @@ export function ServicesSphere() {
   }, [reached]);
 
   return (
-    <section
-      id="what-we-do"
-      className="stage px-4 pb-20 pt-20 sm:px-6 sm:pb-28 sm:pt-28"
-    >
-      <div className="mx-auto w-full max-w-6xl">
+    <section id="what-we-do" className="stage pb-20 pt-20 sm:pb-28 sm:pt-28">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-[40rem] text-center">
           <p className="eyebrow">What we do</p>
           <h2 className="headline mx-auto mt-6 max-w-[18ch] text-balance text-[clamp(2rem,5.2vw,3.75rem)] leading-[1.06]">
@@ -119,49 +113,48 @@ export function ServicesSphere() {
             {SPHERE_LEDE}
           </p>
         </div>
-
-        <div
-          ref={ref}
-          className={cn(
-            'relative mt-10 h-[min(78svh,640px)] min-h-[440px] w-full transition-[opacity,transform] duration-1000 ease-out',
-            reached ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0',
-          )}
-        >
-          {reached && (
-            <InfiniteMenu
-              items={ITEMS}
-              count={120}
-              tileSize={0.66}
-              roundness={0.28}
-              zoom={1.15}
-              autoplay={4.5}
-              grayscale={false}
-              dim={0.18}
-              theme="light"
-              accentColor="#047857"
-              onItemClick={(item) => router.push(item.link ?? '/services')}
-              overlay={(_, index, moving) => (
-                <TileClip
-                  src={SPHERE_SERVICES[index]?.clip}
-                  poster={SPHERE_SERVICES[index]?.clip?.replace(
-                    /\.mp4$/,
-                    '.webp',
-                  )}
-                  playing={!moving}
-                />
-              )}
-            />
-          )}
-        </div>
-
-        <ul className="sr-only">
-          {SPHERE_SERVICES.map((service) => (
-            <li key={service.title}>
-              {service.title}: {service.description}
-            </li>
-          ))}
-        </ul>
       </div>
+
+      {/* Edge to edge: the globe fills the screen's width, not the text column. */}
+      <div
+        ref={ref}
+        className={cn(
+          'relative mt-8 h-[min(82svh,760px)] min-h-[460px] w-full transition-[opacity,transform] duration-1000 ease-out [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)]',
+          reached ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0',
+        )}
+      >
+        {reached && (
+          <InfiniteMenu
+            items={ITEMS}
+            count={240}
+            tileSize={0.78}
+            roundness={0.28}
+            zoom={0.62}
+            autoplay={4.5}
+            grayscale={false}
+            dim={0.12}
+            theme="light"
+            accentColor="#047857"
+            onItemClick={(item) => router.push(item.link ?? '/services')}
+            renderInfo={(item, index, moving) => (
+              <ServiceCaption
+                title={item.title ?? ''}
+                description={item.description ?? ''}
+                index={index}
+                moving={moving}
+              />
+            )}
+          />
+        )}
+      </div>
+
+      <ul className="sr-only">
+        {SPHERE_SERVICES.map((service) => (
+          <li key={service.title}>
+            {service.title}: {service.description}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

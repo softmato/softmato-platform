@@ -4,6 +4,12 @@ import React, { useEffect, useRef, useState } from 'react';
 
 export interface InfiniteMenuItem {
   image: string;
+  /**
+   * Softmato: a muted looping clip drawn into this item's tile on every
+   * copy of it on the globe, about 24 times a second. `image` shows until
+   * the clip can play, and stays if it never can.
+   */
+  video?: string;
   title?: string;
   description?: string;
   link?: string;
@@ -140,10 +146,10 @@ const MOTION =
   'transition-[opacity,translate,scale] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[moving=true]:opacity-0 group-data-[moving=true]:duration-[180ms]';
 const TITLE =
   MOTION +
-  ' absolute top-1/2 right-[calc(50%_+_var(--infinite-menu-tile,160px)_+_28px)] m-0 max-w-[calc(50%_-_var(--infinite-menu-tile,160px)_-_48px)] -translate-y-1/2 text-right text-[clamp(1.2rem,calc((50cqw_-_var(--infinite-menu-tile,160px))_*_0.2),3.4rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-balance [text-shadow:var(--infinite-menu-shadow)] group-data-[moving=true]:translate-x-4 group-data-[layout=stacked]:top-auto group-data-[layout=stacked]:right-[88px] group-data-[layout=stacked]:bottom-[52px] group-data-[layout=stacked]:left-5 group-data-[layout=stacked]:max-w-none group-data-[layout=stacked]:translate-y-0 group-data-[layout=stacked]:text-left group-data-[layout=stacked]:text-[clamp(1.3rem,6cqw,1.8rem)] group-data-[layout=stacked]:group-data-[moving=true]:translate-x-0 group-data-[layout=stacked]:group-data-[moving=true]:translate-y-3';
+  ' absolute top-1/2 right-[calc(50%_+_var(--infinite-menu-tile,160px)_+_28px)] m-0 max-w-[calc(50%_-_var(--infinite-menu-tile,160px)_-_48px)] -translate-y-1/2 text-right text-[clamp(1.2rem,calc((50cqw_-_var(--infinite-menu-tile,160px))_*_0.2),3.4rem)] leading-[1.02] font-[family-name:var(--font-heading)] font-medium tracking-[-0.035em] text-balance [text-shadow:var(--infinite-menu-shadow)] group-data-[moving=true]:translate-x-4 group-data-[layout=stacked]:top-auto group-data-[layout=stacked]:right-[88px] group-data-[layout=stacked]:bottom-[52px] group-data-[layout=stacked]:left-5 group-data-[layout=stacked]:max-w-none group-data-[layout=stacked]:translate-y-0 group-data-[layout=stacked]:text-left group-data-[layout=stacked]:text-[clamp(1.3rem,6cqw,1.8rem)] group-data-[layout=stacked]:group-data-[moving=true]:translate-x-0 group-data-[layout=stacked]:group-data-[moving=true]:translate-y-3';
 const DESCRIPTION =
   MOTION +
-  ' absolute top-1/2 left-[calc(50%_+_var(--infinite-menu-tile,160px)_+_28px)] m-0 max-w-[min(22ch,calc(50%_-_var(--infinite-menu-tile,160px)_-_48px))] -translate-y-1/2 text-[clamp(0.85rem,1.5cqw,1.05rem)] leading-[1.55] opacity-[0.72] [text-shadow:var(--infinite-menu-shadow)] group-data-[moving=true]:-translate-x-4 group-data-[layout=stacked]:top-auto group-data-[layout=stacked]:right-[88px] group-data-[layout=stacked]:bottom-[22px] group-data-[layout=stacked]:left-5 group-data-[layout=stacked]:max-w-[36ch] group-data-[layout=stacked]:translate-y-0 group-data-[layout=stacked]:truncate group-data-[layout=stacked]:group-data-[moving=true]:translate-x-0 group-data-[layout=stacked]:group-data-[moving=true]:translate-y-3';
+  ' absolute top-1/2 left-[calc(50%_+_var(--infinite-menu-tile,160px)_+_28px)] m-0 max-w-[min(22ch,calc(50%_-_var(--infinite-menu-tile,160px)_-_48px))] -translate-y-1/2 text-[clamp(0.95rem,1.45cqw,1.2rem)] leading-[1.5] text-[color-mix(in_oklab,var(--infinite-menu-text)_62%,transparent)] [text-shadow:var(--infinite-menu-shadow)] group-data-[moving=true]:-translate-x-4 group-data-[layout=stacked]:top-auto group-data-[layout=stacked]:right-[88px] group-data-[layout=stacked]:bottom-[22px] group-data-[layout=stacked]:left-5 group-data-[layout=stacked]:max-w-[36ch] group-data-[layout=stacked]:translate-y-0 group-data-[layout=stacked]:truncate group-data-[layout=stacked]:group-data-[moving=true]:translate-x-0 group-data-[layout=stacked]:group-data-[moving=true]:translate-y-3';
 const ACTION =
   'absolute bottom-[7%] left-1/2 grid h-[52px] w-[52px] -translate-x-1/2 cursor-pointer place-items-center rounded-full border-0 bg-[var(--infinite-menu-accent)] p-0 text-[var(--infinite-menu-on-accent)] pointer-events-auto transition-[opacity,translate,scale] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.06] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--infinite-menu-accent)] group-data-[moving=true]:pointer-events-none group-data-[moving=true]:translate-y-4 group-data-[moving=true]:scale-[0.6] group-data-[moving=true]:opacity-0 group-data-[moving=true]:duration-[180ms] group-data-[layout=stacked]:right-5 group-data-[layout=stacked]:bottom-[22px] group-data-[layout=stacked]:left-auto group-data-[layout=stacked]:translate-x-0 group-data-[layout=stacked]:group-data-[moving=true]:translate-y-3';
 
@@ -410,6 +416,56 @@ const InfiniteMenu = ({
       request: 0,
       dirty: false,
     };
+    /** Softmato: clips streamed into their atlas cells. */
+    type Clip = { el: HTMLVideoElement; index: number };
+    let clips: Clip[] = [];
+    let clipDrawn = 0;
+    const clipCell = document.createElement('canvas');
+    const clipCtx = clipCell.getContext('2d');
+    const stopClips = () => {
+      clips.forEach(({ el }) => {
+        el.pause();
+        el.removeAttribute('src');
+        el.load();
+      });
+      clips = [];
+    };
+    const drawClips = (now: number) => {
+      if (!clips.length || !clipCtx || now - clipDrawn < 40) return;
+      clipDrawn = now;
+      const size = atlas.cell;
+      if (clipCell.width !== size) {
+        clipCell.width = size;
+        clipCell.height = size;
+      }
+      let drew = false;
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, atlasTexture);
+      for (const { el, index } of clips) {
+        if (el.readyState < 2 || !el.videoWidth) continue;
+        const scale = Math.max(size / el.videoWidth, size / el.videoHeight);
+        const w = el.videoWidth * scale;
+        const h = el.videoHeight * scale;
+        clipCtx.drawImage(el, (size - w) / 2, (size - h) / 2, w, h);
+        gl.texSubImage2D(
+          gl.TEXTURE_2D,
+          0,
+          (index % atlas.cells) * size,
+          Math.floor(index / atlas.cells) * size,
+          gl.RGBA,
+          gl.UNSIGNED_BYTE,
+          clipCell,
+        );
+        drew = true;
+      }
+      if (drew) gl.generateMipmap(gl.TEXTURE_2D);
+    };
+    const playClips = (on: boolean) => {
+      clips.forEach(({ el }) => {
+        if (on && !reduce) void el.play().catch(() => {});
+        else el.pause();
+      });
+    };
     const drag = {
       active: false,
       id: -1,
@@ -522,6 +578,7 @@ const InfiniteMenu = ({
       uploadAtlas();
       state.count = 0;
       layout();
+      stopClips();
       let pending = list.length;
       if (!pending) state.started = true;
       list.forEach((item, index) => {
@@ -564,6 +621,17 @@ const InfiniteMenu = ({
           done();
         };
         image.src = item?.image ?? '';
+        if (item?.video && !reduce) {
+          const el = document.createElement('video');
+          el.muted = true;
+          el.loop = true;
+          el.playsInline = true;
+          el.preload = 'auto';
+          el.crossOrigin = 'anonymous';
+          el.src = item.video;
+          clips.push({ el, index });
+          if (visible) void el.play().catch(() => {});
+        }
       });
     };
 
@@ -702,6 +770,7 @@ const InfiniteMenu = ({
       last = now;
       layout();
       if (atlas.dirty) uploadAtlas();
+      drawClips(now);
       if (state.started)
         state.reveal = Math.min(1, state.reveal + dt / (reduce ? 0.01 : 0.7));
       const minSide = Math.min(state.width, state.height);
@@ -822,12 +891,15 @@ const InfiniteMenu = ({
       if (busy) raf = requestAnimationFrame(frame);
       else {
         last = 0;
-        if (s.autoplay > 0 && !state.hovered && !state.focused && !reduce) {
+        const auto =
+          s.autoplay > 0 && !state.hovered && !state.focused && !reduce
+            ? Math.max(16, (s.autoplay - state.idle) * 1000)
+            : Infinity;
+        // Clips keep the globe drawing at their own pace while it rests.
+        const wait = Math.min(auto, clips.length ? 42 : Infinity);
+        if (wait < Infinity) {
           clearTimeout(timer);
-          timer = window.setTimeout(
-            wake,
-            Math.max(16, (s.autoplay - state.idle) * 1000),
-          );
+          timer = window.setTimeout(wake, wait);
         }
       }
     };
@@ -1009,6 +1081,7 @@ const InfiniteMenu = ({
     resizeObserver.observe(root);
     const visibility = new IntersectionObserver((entries) => {
       visible = entries.some((entry) => entry.isIntersecting);
+      playClips(visible);
       if (visible) {
         last = 0;
         wake();
@@ -1020,6 +1093,7 @@ const InfiniteMenu = ({
 
     return () => {
       alive = false;
+      stopClips();
       cancelAnimationFrame(raf);
       clearTimeout(timer);
       engineRef.current = null;

@@ -39,8 +39,25 @@ const POINT_LOOK: Record<
  * The founder kept the header and the four points and asked, on 2026-12-06,
  * for the laptop film in place of the café site, which lagged and read as
  * generic, and for the live tracking to be the headline claim (`PREVIEW_BADGE`).
+ * The four points float in round the laptop as it opens (founder, same day),
+ * and sit under it on narrow screens where the laptop fills the width.
  */
 export function PreviewSection() {
+  const points = PREVIEW_POINTS.map((point) => {
+    const look = POINT_LOOK[point.key];
+    return (
+      <li key={point.key} className="float-card p-4 sm:p-5">
+        <IconChip icon={look.icon} tone={look.tone} size="md" solid />
+        <p className="mt-3 text-[14px] font-semibold text-foreground sm:mt-4 sm:text-[15px]">
+          {point.title}
+        </p>
+        <p className="mt-1 hidden text-sm leading-relaxed text-muted-foreground sm:block">
+          {point.body}
+        </p>
+      </li>
+    );
+  });
+
   return (
     <section id="client-portal" className="stage pb-24 sm:pb-32">
       <PreviewLaptop
@@ -60,24 +77,13 @@ export function PreviewSection() {
             </p>
           </div>
         }
+        floats={points}
       />
 
-      <div className="relative z-10 mx-auto -mt-[12svh] flex w-full max-w-6xl flex-col items-center px-6">
-        <ul className="grid w-full max-w-5xl grid-cols-2 gap-3 text-left sm:gap-4 lg:grid-cols-4">
-          {PREVIEW_POINTS.map((point) => {
-            const look = POINT_LOOK[point.key];
-            return (
-              <li key={point.key} className="float-card p-4 sm:p-5">
-                <IconChip icon={look.icon} tone={look.tone} size="md" solid />
-                <p className="mt-3 text-[14px] font-semibold text-foreground sm:mt-4 sm:text-[15px]">
-                  {point.title}
-                </p>
-                <p className="mt-1 hidden text-sm leading-relaxed text-muted-foreground sm:block">
-                  {point.body}
-                </p>
-              </li>
-            );
-          })}
+      <div className="relative z-10 mx-auto -mt-[12svh] flex lg:mt-0 w-full max-w-6xl flex-col items-center px-6">
+        {/* Below lg the laptop fills the width, so the points sit under it. */}
+        <ul className="grid w-full max-w-5xl grid-cols-2 gap-3 text-left sm:gap-4 lg:hidden">
+          {points}
         </ul>
 
         <div className="mt-10 flex flex-wrap justify-center gap-3">

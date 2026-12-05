@@ -123,6 +123,72 @@
     padding-inline: 1.5rem;
   }
 
+  /*
+   * The portal's four points, floating round the open laptop: two on the
+   * left, two on the right, at uneven heights and tilts. GSAP brings them in
+   * on the scroll; a slow bob on the separate `translate` property keeps them
+   * afloat without fighting GSAP's `transform`.
+   * Hidden below lg, where the laptop fills the width.
+   */
+  .laptop-floats {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .laptop-floats {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: block;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      pointer-events: none;
+    }
+
+    .laptop-floats > li {
+      position: absolute;
+      width: min(15rem, 19vw);
+      opacity: 0;
+      pointer-events: auto;
+      animation: laptop-bob 6s ease-in-out infinite alternate;
+    }
+
+
+    .laptop-floats > li:nth-child(1) {
+      left: 3vw;
+      top: 30svh;
+      rotate: -3deg;
+    }
+
+    .laptop-floats > li:nth-child(2) {
+      right: 3vw;
+      top: 22svh;
+      rotate: 2.5deg;
+      animation-delay: -2s;
+    }
+
+    .laptop-floats > li:nth-child(3) {
+      left: 5vw;
+      top: 64svh;
+      rotate: 2deg;
+      animation-delay: -4s;
+    }
+
+    .laptop-floats > li:nth-child(4) {
+      right: 4.5vw;
+      top: 58svh;
+      rotate: -2deg;
+      animation-delay: -1s;
+    }
+  }
+
+  @keyframes laptop-bob {
+    to {
+      translate: 0 -0.6rem;
+    }
+  }
+
   /* The big soft word behind the laptop, after the reference's brand word. */
   .laptop-word {
     position: absolute;
@@ -949,6 +1015,7 @@
     }
 
     .laptop-aurora i,
+    .laptop-floats > li,
     .showcase * {
       animation: none !important;
     }

@@ -28,7 +28,14 @@ const STREAKS = Array.from({ length: 26 }, (_, i) => ({
  * GSAP timeline. Off screen every CSS loop is paused (`OffscreenPause`).
  * Reduced motion shows the laptop open and still.
  */
-export function PreviewLaptop({ head }: { head: ReactNode }) {
+export function PreviewLaptop({
+  head,
+  floats,
+}: {
+  head: ReactNode;
+  /** `<li>` cards that drift in round the laptop once it is open (lg up). */
+  floats?: ReactNode;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -41,6 +48,7 @@ export function PreviewLaptop({ head }: { head: ReactNode }) {
       if (reduce) {
         gsap.set('[data-lp-lid]', { rotateX: 0 });
         gsap.set('[data-lp-word]', { opacity: 1 });
+        gsap.set('[data-lp-floats] > li', { opacity: 1 });
         return;
       }
       gsap
@@ -79,7 +87,28 @@ export function PreviewLaptop({ head }: { head: ReactNode }) {
           0.15,
         )
         .to('[data-lp-streaks]', { opacity: 0.25, duration: 0.3 }, 0.6)
-        .to('[data-lp-rig]', { scale: 1.04, duration: 0.55 }, 0.45);
+        .to('[data-lp-rig]', { scale: 1.04, duration: 0.55 }, 0.45)
+        // The points come in from their own side, one after another, in a
+        // scattered order so it reads as floating rather than a row.
+        .fromTo(
+          '[data-lp-floats] > li',
+          {
+            opacity: 0,
+            xPercent: (i: number) => (i % 2 ? 60 : -60),
+            yPercent: 30,
+            scale: 0.9,
+          },
+          {
+            opacity: 1,
+            xPercent: 0,
+            yPercent: 0,
+            scale: 1,
+            duration: 0.16,
+            ease: 'power2.out',
+            stagger: { each: 0.06, from: 'random' },
+          },
+          0.38,
+        );
     }, el);
 
     return () => ctx.revert();
@@ -116,6 +145,12 @@ export function PreviewLaptop({ head }: { head: ReactNode }) {
         <p className="laptop-word" data-lp-word="" aria-hidden="true">
           Live
         </p>
+
+        {floats ? (
+          <ul className="laptop-floats" data-lp-floats="">
+            {floats}
+          </ul>
+        ) : null}
 
         <div className="laptop-view">
           <div className="laptop-rig" data-lp-rig="">

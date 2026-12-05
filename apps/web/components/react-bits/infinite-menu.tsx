@@ -434,26 +434,32 @@ const InfiniteMenu = ({
         el.remove();
       });
       clips = [];
+      playing = -1;
     };
-    // Softmato: uploading every clip into the atlas on every tick (13 cells
-    // of 512px, 15 times a second, plus a mipmap rebuild) made the whole page
-    // lag. Now the front tile's clip updates every tick and the rest take
-    // turns, a few per tick: the side tiles are small and faded, so a lower
-    // frame rate there doesn't show.
-    let clipTurn = 0;
+    // Softmato: only the front tile's clip plays. Measured on a real GPU,
+    // two or more clips decoding at once halved the page's frame rate
+    // (13 at once: 30 fps); one plays at 60. The other tiles keep their
+    // poster or the last frame they showed, which at their size and fade
+    // reads the same.
+    let playing = -1;
     const CLIP_TICK = 100;
-    const CLIPS_PER_TICK = 2;
+    const frontClip = () =>
+      state.count && clips.length
+        ? (state.assign[state.front] ?? 0) % clips.length
+        : -1;
+    const syncClips = () => {
+      const target = visible && !reduce ? frontClip() : -1;
+      if (target === playing) return;
+      playing = target;
+      clips.forEach(({ el, index }) => {
+        if (index === target) void el.play().catch(() => {});
+        else el.pause();
+      });
+    };
     const drawClips = (now: number) => {
       if (!clips.length || !clipCtx || now - clipDrawn < CLIP_TICK) return;
       clipDrawn = now;
-      const frontItem = state.count
-        ? (state.assign[state.front] ?? 0) % Math.max(1, clips.length)
-        : -1;
-      const due = new Set<number>();
-      for (let k = 0; k < Math.min(CLIPS_PER_TICK, clips.length); k += 1) {
-        due.add(clipTurn % clips.length);
-        clipTurn += 1;
-      }
+      syncClips();
       const size = atlas.cell;
       if (clipCell.width !== size) {
         clipCell.width = size;
@@ -462,8 +468,8 @@ const InfiniteMenu = ({
       let drew = false;
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, atlasTexture);
-      clips.forEach(({ el, index }, n) => {
-        if (index !== frontItem && !due.has(n)) return;
+      clips.forEach(({ el, index }) => {
+        if (index !== playing) return;
         if (el.readyState < 2 || !el.videoWidth) return;
         const scale = Math.max(size / el.videoWidth, size / el.videoHeight);
         const w = el.videoWidth * scale;
@@ -487,10 +493,10 @@ const InfiniteMenu = ({
       }
     };
     const playClips = (on: boolean) => {
-      clips.forEach(({ el }) => {
-        if (on && !reduce) void el.play().catch(() => {});
-        else el.pause();
-      });
+      if (!on) {
+        playing = -1;
+        clips.forEach(({ el }) => el.pause());
+      } else syncClips();
     };
     const drag = {
       active: false,
@@ -658,7 +664,8 @@ const InfiniteMenu = ({
           el.muted = true;
           el.loop = true;
           el.playsInline = true;
-          el.preload = 'auto';
+          // Only the front clip plays; the rest just need to be ready.
+          el.preload = 'metadata';
           el.crossOrigin = 'anonymous';
           el.src = item.video;
           // Chrome pauses a muted video that is not in the page, or not on
@@ -670,7 +677,6 @@ const InfiniteMenu = ({
             'position:absolute;left:50%;top:50%;width:96px;height:54px;transform:translate(-50%,-50%);opacity:0.02;pointer-events:none';
           root.insertBefore(el, canvas);
           clips.push({ el, index });
-          if (visible) void el.play().catch(() => {});
         }
       });
     };

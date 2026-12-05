@@ -26,12 +26,12 @@ export function StageProgress({
         <span
           key={i}
           className={cn(
-            'h-2 flex-1 rounded-full',
+            'h-1.5 flex-1 rounded-full',
             i < done
-              ? 'bg-gradient-to-r from-emerald-400 to-teal-500'
+              ? 'bg-foreground'
               : i === done
-                ? 'bg-emerald-300/60 motion-safe:animate-pulse'
-                : 'bg-muted',
+                ? 'bg-foreground/35'
+                : 'bg-foreground/10',
           )}
         />
       ))}

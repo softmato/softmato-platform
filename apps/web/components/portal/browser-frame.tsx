@@ -60,7 +60,7 @@ function BarButton({
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="grid size-8 shrink-0 place-items-center rounded-full text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4"
+      className="grid size-8 shrink-0 place-items-center rounded-full text-neutral-500 transition-colors hover:bg-neutral-200/70 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4"
     >
       {children}
     </button>
@@ -108,34 +108,34 @@ export function BrowserFrame({
   return (
     <div
       ref={shell}
-      className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-float [&:fullscreen]:flex [&:fullscreen]:flex-col [&:fullscreen]:rounded-none"
+      className="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 shadow-float [&:fullscreen]:flex [&:fullscreen]:flex-col [&:fullscreen]:rounded-none"
     >
-      <div className="flex items-center gap-2 border-b border-slate-200 bg-gradient-to-b from-white to-slate-50 px-3 py-2">
+      <div className="flex items-center gap-2 border-b border-neutral-200 bg-neutral-50 px-3 py-2">
         <span aria-hidden="true" className="hidden gap-1.5 pr-1 sm:flex">
-          <span className="size-3 rounded-full bg-[#ff5f57]" />
-          <span className="size-3 rounded-full bg-[#febc2e]" />
-          <span className="size-3 rounded-full bg-[#28c840]" />
+          <span className="size-3 rounded-full bg-neutral-300" />
+          <span className="size-3 rounded-full bg-neutral-300" />
+          <span className="size-3 rounded-full bg-neutral-300" />
         </span>
 
         <BarButton label="Reload" onClick={reload}>
           <RotateCw />
         </BarButton>
 
-        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-white px-3 py-1.5 text-sm shadow-inner ring-1 ring-inset ring-slate-200">
+        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-white px-3 py-1.5 text-sm ring-1 ring-inset ring-neutral-200">
           <Lock
-            className="size-3.5 shrink-0 text-emerald-600"
+            className="size-3.5 shrink-0 text-neutral-500"
             aria-hidden="true"
           />
           <span className="truncate font-mono text-[13px]">
-            <span className="hidden text-slate-400 sm:inline">https://</span>
-            <span className="font-semibold text-slate-900">{host}</span>
+            <span className="hidden text-neutral-400 sm:inline">https://</span>
+            <span className="font-semibold text-neutral-900">{host}</span>
           </span>
         </div>
 
         <div
           role="group"
           aria-label="Screen size"
-          className="hidden items-center rounded-full bg-slate-200/70 p-0.5 md:flex"
+          className="hidden items-center rounded-full bg-neutral-200/70 p-0.5 md:flex"
         >
           {DEVICES.map((d) => (
             <button
@@ -147,8 +147,8 @@ export function BrowserFrame({
               className={cn(
                 'inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
                 device.id === d.id
-                  ? 'bg-white text-emerald-700 shadow-sm'
-                  : 'text-slate-500 hover:text-slate-900',
+                  ? 'bg-white text-neutral-900 shadow-sm'
+                  : 'text-neutral-500 hover:text-neutral-900',
               )}
             >
               <d.icon className="size-3.5" aria-hidden="true" />
@@ -169,14 +169,14 @@ export function BrowserFrame({
           rel="noopener"
           aria-label="Open in a new tab"
           title="Open in a new tab"
-          className="grid size-8 shrink-0 place-items-center rounded-full text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="grid size-8 shrink-0 place-items-center rounded-full text-neutral-500 transition-colors hover:bg-neutral-200/70 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           <ExternalLink className="size-4" aria-hidden="true" />
         </a>
       </div>
 
       <div
-        className="relative flex flex-1 justify-center bg-[radial-gradient(circle_at_20%_0%,rgba(16,185,129,0.10),transparent_45%),radial-gradient(circle_at_90%_100%,rgba(139,92,246,0.10),transparent_45%)] p-0 transition-[padding] data-[framed=true]:p-4 sm:data-[framed=true]:p-6"
+        className="relative flex flex-1 justify-center bg-neutral-100 p-0 transition-[padding] data-[framed=true]:p-4 sm:data-[framed=true]:p-6"
         data-framed={device.id !== 'desktop'}
       >
         <iframe
@@ -190,13 +190,13 @@ export function BrowserFrame({
           className={cn(
             'block bg-white transition-[width] duration-300 ease-out [:fullscreen_&]:!h-full',
             device.id !== 'desktop' &&
-              'rounded-[20px] shadow-xl ring-8 ring-slate-900',
+              'rounded-[20px] shadow-xl ring-8 ring-neutral-900',
           )}
         />
 
         {loaded ? null : (
           <div className="absolute inset-0 grid place-items-center bg-white/70 backdrop-blur-sm">
-            <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-600 shadow-card ring-1 ring-slate-200">
+            <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-neutral-600 shadow-card ring-1 ring-neutral-200">
               <Spinner />
               Opening {host}…
             </p>

@@ -43,7 +43,7 @@ export function InvoiceList({ invoices }: { invoices: ClientInvoice[] }) {
         return (
           <li
             key={invoice.id}
-            className="relative overflow-hidden rounded-2xl border border-border bg-card px-5 py-4 shadow-card before:absolute before:inset-y-0 before:left-0 before:w-1 data-[tone=due]:before:bg-amber-400 data-[tone=late]:before:bg-rose-500 data-[tone=paid]:before:bg-emerald-500"
+            className="relative overflow-hidden rounded-2xl border border-border bg-card px-5 py-4 shadow-card before:absolute before:inset-y-0 before:left-0 before:w-1 data-[tone=due]:before:bg-foreground/40 data-[tone=late]:before:bg-foreground data-[tone=paid]:before:bg-border"
             data-tone={
               overdue
                 ? 'late'
@@ -60,10 +60,10 @@ export function InvoiceList({ invoices }: { invoices: ClientInvoice[] }) {
                   aria-hidden="true"
                   className={
                     overdue
-                      ? 'grid size-10 shrink-0 place-items-center rounded-xl bg-rose-500/12 text-rose-600'
+                      ? 'grid size-10 shrink-0 place-items-center rounded-xl bg-foreground text-background'
                       : open
-                        ? 'grid size-10 shrink-0 place-items-center rounded-xl bg-amber-500/14 text-amber-600'
-                        : 'grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500/12 text-emerald-600'
+                        ? 'grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-foreground'
+                        : 'grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground'
                   }
                 >
                   <Receipt className="size-5" />

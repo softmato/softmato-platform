@@ -14,6 +14,8 @@ export const metadata: Metadata = {
 
 export default function PortalRootLayout({ children }: LayoutProps<'/portal'>) {
   return (
-    <div className="flex min-h-dvh flex-col bg-background">{children}</div>
+    <div className="portal-mono flex min-h-dvh flex-col bg-background text-foreground">
+      {children}
+    </div>
   );
 }

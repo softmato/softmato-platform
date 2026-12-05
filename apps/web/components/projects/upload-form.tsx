@@ -49,9 +49,9 @@ export function UploadForm({
       <input type="hidden" name="projectId" value={projectId} />
       <label
         htmlFor={id}
-        className="flex cursor-pointer flex-col items-center gap-1.5 rounded-xl border-2 border-dashed border-emerald-300/70 bg-emerald-50/60 px-4 py-5 text-center transition-colors hover:border-emerald-400 hover:bg-emerald-50 has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50"
+        className="flex cursor-pointer flex-col items-center gap-1.5 rounded-xl border-2 border-dashed border-border bg-muted/50 px-4 py-5 text-center transition-colors hover:border-foreground/40 hover:bg-muted has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50"
       >
-        <span className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-white shadow-sm">
+        <span className="grid size-10 place-items-center rounded-full bg-foreground text-background">
           <Upload className="size-5" aria-hidden="true" />
         </span>
         <span className="mt-1 text-sm font-medium">
@@ -79,7 +79,7 @@ export function UploadForm({
       ) : state.uploaded ? (
         <p
           role="status"
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-emerald-700"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground"
         >
           <CheckCircle2 className="size-4" aria-hidden="true" />
           Uploaded — it is in the list above.

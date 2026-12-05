@@ -37,37 +37,37 @@ function fileLook(contentType: string): {
   if (contentType === 'application/pdf')
     return {
       icon: FileText,
-      tile: 'bg-rose-500/12 text-rose-600',
+      tile: 'bg-muted text-foreground',
       label: 'PDF',
     };
   if (contentType.startsWith('image/'))
     return {
       icon: FileImage,
-      tile: 'bg-sky-500/12 text-sky-600',
+      tile: 'bg-muted text-foreground',
       label: 'Image',
     };
   if (contentType.includes('spreadsheet'))
     return {
       icon: FileSpreadsheet,
-      tile: 'bg-emerald-500/12 text-emerald-600',
+      tile: 'bg-muted text-foreground',
       label: 'Excel',
     };
   if (contentType.includes('presentation'))
     return {
       icon: FileText,
-      tile: 'bg-orange-500/12 text-orange-600',
+      tile: 'bg-muted text-foreground',
       label: 'Slides',
     };
   if (contentType.includes('word'))
     return {
       icon: FileText,
-      tile: 'bg-blue-500/12 text-blue-600',
+      tile: 'bg-muted text-foreground',
       label: 'Word',
     };
   if (contentType === 'application/zip')
     return {
       icon: FileArchive,
-      tile: 'bg-amber-500/14 text-amber-600',
+      tile: 'bg-muted text-foreground',
       label: 'ZIP',
     };
   return { icon: File, tile: 'bg-muted text-muted-foreground', label: 'File' };
@@ -128,7 +128,7 @@ export function DocumentList({
             <div className="min-w-0 flex-1">
               <a
                 href={hrefFor(doc.id)}
-                className="block truncate text-sm font-medium hover:text-emerald-700 hover:underline"
+                className="block truncate text-sm font-medium hover:underline"
               >
                 {doc.fileName}
               </a>
@@ -142,7 +142,7 @@ export function DocumentList({
             <a
               href={hrefFor(doc.id)}
               aria-label={`Download ${doc.fileName}`}
-              className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-emerald-500/10 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               <Download className="size-4" aria-hidden="true" />
             </a>

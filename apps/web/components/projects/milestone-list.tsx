@@ -20,20 +20,16 @@ function DateLeaf({
     <span
       aria-hidden="true"
       className={cn(
-        'grid w-12 shrink-0 overflow-hidden rounded-xl border text-center shadow-sm',
-        tone === 'done' && 'border-emerald-200 bg-emerald-50',
-        tone === 'late' && 'border-rose-200 bg-rose-50',
-        tone === 'next' && 'border-amber-200 bg-amber-50',
-        tone === 'none' && 'border-border bg-muted',
+        'grid w-12 shrink-0 overflow-hidden rounded-lg border text-center',
+        tone === 'none' ? 'border-border bg-muted' : 'border-border bg-card',
       )}
     >
       <span
         className={cn(
-          'py-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-white',
-          tone === 'done' && 'bg-emerald-500',
-          tone === 'late' && 'bg-rose-500',
-          tone === 'next' && 'bg-amber-500',
-          tone === 'none' && 'bg-muted-foreground/50',
+          'py-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-background',
+          tone === 'late' || tone === 'next'
+            ? 'bg-foreground'
+            : 'bg-muted-foreground/60',
         )}
       >
         {month ? month.slice(0, 3) : '—'}
@@ -51,7 +47,7 @@ function DateLeaf({
 
 /**
  * Dated checkpoints as calendar leaves. An overdue one says so in words as
- * well as colour. `action` renders beside each row — the admin's controls.
+ * well as weight. `action` renders beside each row — the admin's controls.
  */
 export function MilestoneList({
   milestones,
@@ -84,14 +80,14 @@ export function MilestoneList({
                 className={cn(
                   'text-sm font-medium',
                   done &&
-                    'text-muted-foreground line-through decoration-emerald-400/60',
+                    'text-muted-foreground line-through decoration-muted-foreground/50',
                 )}
               >
                 {m.title}
               </p>
               <p className="mt-0.5 text-xs text-muted-foreground">
                 {done ? (
-                  <span className="inline-flex items-center gap-1 text-emerald-700">
+                  <span className="inline-flex items-center gap-1">
                     <Check className="size-3.5" aria-hidden="true" />
                     Reached <BsDate date={m.completedAt!} />
                   </span>
@@ -101,7 +97,9 @@ export function MilestoneList({
                     <span
                       className={cn(
                         'font-medium',
-                        late ? 'text-rose-600' : 'text-amber-700',
+                        late
+                          ? 'font-semibold text-foreground'
+                          : 'text-foreground',
                       )}
                     >
                       {' '}

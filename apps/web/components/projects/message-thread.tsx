@@ -19,8 +19,8 @@ export function MessageThread({
 }) {
   if (messages.length === 0) {
     return (
-      <div className="flex flex-col items-center rounded-xl bg-sky-500/5 px-4 py-8 text-center">
-        <span className="grid size-12 place-items-center rounded-2xl bg-sky-500/12 text-sky-600">
+      <div className="flex flex-col items-center rounded-xl bg-muted px-4 py-8 text-center">
+        <span className="grid size-12 place-items-center rounded-2xl bg-card text-foreground ring-1 ring-inset ring-border">
           <MessagesSquare className="size-6" aria-hidden="true" />
         </span>
         <p className="mt-3 text-sm font-medium">No messages yet</p>
@@ -55,7 +55,7 @@ export function MessageThread({
                   {m.authorName}
                 </span>
                 {softmato ? (
-                  <span className="ml-1.5 rounded-full bg-emerald-500/10 px-1.5 py-px text-[10.5px] font-medium text-emerald-700">
+                  <span className="ml-1.5 rounded-full bg-muted px-1.5 py-px text-[10.5px] font-medium text-foreground ring-1 ring-inset ring-border">
                     Softmato
                   </span>
                 ) : null}{' '}
@@ -68,7 +68,7 @@ export function MessageThread({
                 className={cn(
                   'mt-1 inline-block whitespace-pre-line rounded-2xl px-3.5 py-2 text-left text-sm leading-relaxed [overflow-wrap:anywhere]',
                   mine
-                    ? 'rounded-tr-sm bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm shadow-emerald-600/20'
+                    ? 'rounded-tr-sm bg-foreground text-background'
                     : 'rounded-tl-sm bg-muted text-foreground',
                 )}
               >

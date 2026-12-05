@@ -23,11 +23,11 @@ export function PortalHeader({ viewer }: { viewer: PortalViewer }) {
             alt=""
             width={32}
             height={32}
-            className="size-8 rounded-lg"
+            className="size-8 rounded-lg grayscale"
             priority
           />
           <Wordmark className="text-[18px]" />
-          <span className="hidden rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 sm:inline">
+          <span className="hidden rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground sm:inline">
             Client portal
           </span>
         </Link>
@@ -45,7 +45,7 @@ export function PortalHeader({ viewer }: { viewer: PortalViewer }) {
           </div>
           <span
             aria-hidden="true"
-            className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 font-mono text-[11px] font-medium text-white shadow-sm ring-2 ring-background"
+            className="grid size-9 place-items-center rounded-full bg-foreground font-mono text-[11px] font-medium text-background ring-2 ring-background"
           >
             {initials(viewer.name)}
           </span>
@@ -53,7 +53,7 @@ export function PortalHeader({ viewer }: { viewer: PortalViewer }) {
             <button
               type="submit"
               title="Sign out"
-              className="grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-rose-500/10 hover:text-rose-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               <LogOut className="size-4" aria-hidden="true" />
               <span className="sr-only">Sign out</span>

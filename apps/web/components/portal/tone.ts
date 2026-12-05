@@ -1,6 +1,6 @@
 /**
- * The portal's accent colours. Emerald is the brand; the others come from the
- * illustrations, so an icon never introduces a colour the art does not have.
+ * Accent colours for icon tiles on the marketing site. The client portal uses
+ * none of them: it is black and white (see app/portal-mono.css).
  *
  * Full class strings, not built ones — Tailwind only ships classes it can see.
  */
@@ -41,10 +41,3 @@ export const TONE: Record<
     soft: 'bg-rose-50 border-rose-200/70',
   },
 };
-
-const ROTATION: Tone[] = ['emerald', 'violet', 'sky', 'amber', 'rose'];
-
-/** A stable colour per id, for things that only need to look different. */
-export function toneFor(id: number): Tone {
-  return ROTATION[id % ROTATION.length]!;
-}

@@ -18,7 +18,7 @@ function SendButton() {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex h-10 items-center gap-2 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 px-5 text-sm font-semibold text-white shadow-md shadow-emerald-600/25 transition-[transform,opacity] hover:-translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-60"
+      className="inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-60"
     >
       {pending ? <Spinner /> : <Send className="size-4" aria-hidden="true" />}
       {pending ? 'Sending…' : 'Send'}
@@ -54,7 +54,7 @@ export function MessageComposer({
     <form
       ref={form}
       action={formAction}
-      className="rounded-2xl border border-border bg-background p-2 shadow-sm transition-shadow focus-within:border-emerald-300 focus-within:shadow-md focus-within:shadow-emerald-500/10"
+      className="rounded-2xl border border-border bg-background p-2 shadow-sm transition-shadow focus-within:border-foreground/40"
     >
       <input type="hidden" name="projectId" value={projectId} />
       <label htmlFor={id} className="sr-only">

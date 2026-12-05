@@ -4,7 +4,6 @@ import { FolderOpen } from 'lucide-react';
 import { DocumentList } from '@/components/projects/document-list';
 import { EmptyArt } from '@/components/portal/empty-art';
 import { PageBanner } from '@/components/portal/page-banner';
-import { ART } from '@/lib/portal/art';
 import { clientDocuments } from '@/lib/portal/queries';
 import { requireViewer } from '@/lib/portal/session';
 
@@ -19,16 +18,13 @@ export default async function PortalDocumentsPage() {
     <div className="mx-auto max-w-3xl space-y-6">
       <PageBanner
         icon={FolderOpen}
-        tone="sky"
         eyebrow={viewer.clientName}
         title="Files"
         description="Everything shared on your projects, newest first. Download links are private to your account."
-        art={ART.database}
       />
 
       {documents.length === 0 ? (
         <EmptyArt
-          art={ART.server}
           title="No files yet"
           description="Designs, contracts and handover documents shared on any of your projects will be collected here. You can add files from a project’s page."
         />

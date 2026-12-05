@@ -39,8 +39,8 @@ export function PortalNav() {
             'inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-sm transition-colors',
             'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
             active(href)
-              ? 'bg-emerald-600 font-medium text-white shadow-sm shadow-emerald-600/25'
-              : 'text-muted-foreground hover:bg-emerald-500/10 hover:text-foreground',
+              ? 'bg-foreground font-medium text-background'
+              : 'text-muted-foreground hover:bg-muted hover:text-foreground',
           )}
         >
           <Icon className="size-4" aria-hidden="true" />

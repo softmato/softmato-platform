@@ -10,10 +10,10 @@ const SIZES = {
   lg: 'size-12 rounded-2xl [&_svg]:size-6',
 };
 
-/** An icon on a tinted tile — the portal's way of labelling a section. */
+/** An icon on a tile. Without a tone it is black and white, as in the portal. */
 export function IconChip({
   icon: Icon,
-  tone = 'emerald',
+  tone,
   size = 'md',
   solid = false,
   className,
@@ -30,9 +30,13 @@ export function IconChip({
       className={cn(
         'grid shrink-0 place-items-center',
         SIZES[size],
-        solid
-          ? cn(TONE[tone].solid, 'shadow-sm')
-          : cn(TONE[tone].chip, 'ring-1 ring-inset'),
+        tone
+          ? solid
+            ? cn(TONE[tone].solid, 'shadow-sm')
+            : cn(TONE[tone].chip, 'ring-1 ring-inset')
+          : solid
+            ? 'bg-foreground text-background'
+            : 'bg-muted text-foreground ring-1 ring-inset ring-border',
         className,
       )}
     >

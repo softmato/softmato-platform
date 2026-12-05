@@ -12,7 +12,6 @@ export function RecentMessages({ messages }: { messages: RecentMessage[] }) {
   return (
     <SectionCard
       icon={MessagesSquare}
-      tone="sky"
       title="Latest messages"
       bodyClassName="px-3 pb-3"
     >
@@ -26,7 +25,7 @@ export function RecentMessages({ messages }: { messages: RecentMessage[] }) {
             <li key={m.id}>
               <Link
                 href={`/projects/${m.projectId}#messages`}
-                className="flex gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-sky-500/5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="flex gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
                 <PersonAvatar
                   name={m.authorName}

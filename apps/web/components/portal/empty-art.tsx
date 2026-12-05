@@ -1,16 +1,12 @@
-import Image from 'next/image';
-
 import { cn } from '@/lib/cn';
 
-/** An empty section that says what will appear, with a picture of it. */
+/** An empty section that says what will appear. */
 export function EmptyArt({
-  art,
   title,
   description,
   className,
   children,
 }: {
-  art: string;
   title: string;
   description: string;
   className?: string;
@@ -23,14 +19,7 @@ export function EmptyArt({
         className,
       )}
     >
-      <Image
-        src={art}
-        alt=""
-        width={120}
-        height={120}
-        className="size-24 drop-shadow-sm sm:size-28"
-      />
-      <p className="headline mt-3 text-[17px]">{title}</p>
+      <p className="headline text-[17px]">{title}</p>
       <p className="mx-auto mt-1.5 max-w-[44ch] text-sm leading-relaxed text-muted-foreground">
         {description}
       </p>

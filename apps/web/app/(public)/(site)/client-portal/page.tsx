@@ -48,17 +48,20 @@ export default function ClientPortalDemoPage() {
 
       <PageHeader eyebrow="Client portal · demo" title={TITLE} lead={LEAD} />
 
-      <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-background shadow-float">
+      <div className="portal-mono mt-10 overflow-hidden rounded-2xl border border-border bg-background text-foreground shadow-float">
         <div className="flex flex-wrap items-center gap-3 border-b border-border bg-muted/40 px-4 py-3 text-sm">
           <span className="inline-flex items-center gap-1.5 font-mono text-[13px]">
-            <Lock className="size-3.5 text-emerald-600" aria-hidden="true" />
+            <Lock
+              className="size-3.5 text-muted-foreground"
+              aria-hidden="true"
+            />
             {PORTAL_HOST}/projects
           </span>
-          <span className="ml-auto rounded-full bg-amber-500/12 px-2.5 py-0.5 text-xs font-medium text-amber-700">
+          <span className="ml-auto rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
             Sample project · buttons are off
           </span>
         </div>
-        <div className="bg-[radial-gradient(70%_40%_at_0%_0%,rgba(16,185,129,0.08),transparent),radial-gradient(60%_40%_at_100%_30%,rgba(139,92,246,0.06),transparent)] p-3 sm:p-6">
+        <div className="bg-neutral-50 p-3 sm:p-6">
           <ProjectView
             bundle={demoBundle()}
             previewSrc={previewUrl(DEMO_PREVIEW_SLUG, env.NEXT_PUBLIC_APP_URL)}

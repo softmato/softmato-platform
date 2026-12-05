@@ -4,13 +4,7 @@ import { BRAND_MARK_192 } from '@/lib/brand/assets';
 import { cn } from '@/lib/cn';
 import { initials } from '@/lib/initials';
 
-const GRADIENTS = [
-  'from-violet-400 to-fuchsia-500',
-  'from-sky-400 to-blue-600',
-  'from-amber-400 to-orange-500',
-  'from-rose-400 to-pink-600',
-  'from-teal-400 to-emerald-600',
-];
+const SHADES = ['bg-neutral-900', 'bg-neutral-700', 'bg-neutral-500'];
 
 function hash(name: string): number {
   let h = 0;
@@ -21,7 +15,7 @@ function hash(name: string): number {
 /**
  * Someone in a thread. Softmato's side wears the company mark, so a client
  * sees at a glance which replies came from the team; each client person gets
- * a stable colour from their name.
+ * a stable shade from their name.
  */
 export function PersonAvatar({
   name,
@@ -40,7 +34,7 @@ export function PersonAvatar({
         width={32}
         height={32}
         className={cn(
-          'size-8 shrink-0 rounded-full bg-white ring-2 ring-emerald-500/20',
+          'size-8 shrink-0 rounded-full bg-white ring-1 ring-border grayscale',
           className,
         )}
       />
@@ -51,8 +45,8 @@ export function PersonAvatar({
     <span
       aria-hidden="true"
       className={cn(
-        'grid size-8 shrink-0 place-items-center rounded-full bg-gradient-to-br font-mono text-[11px] font-medium text-white',
-        GRADIENTS[hash(name) % GRADIENTS.length],
+        'grid size-8 shrink-0 place-items-center rounded-full font-mono text-[11px] font-medium text-white',
+        SHADES[hash(name) % SHADES.length],
         className,
       )}
     >

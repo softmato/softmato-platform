@@ -18,36 +18,32 @@ import {
 
 const LOOK: Record<
   DeliverableStatus,
-  { icon: LucideIcon; chip: string; pill: string; edge: string }
+  { icon: LucideIcon; chip: string; pill: string }
 > = {
   in_progress: {
     icon: CircleDashed,
-    chip: 'bg-sky-500/12 text-sky-600',
-    pill: 'bg-sky-500/10 text-sky-700',
-    edge: 'before:bg-sky-400',
+    chip: 'bg-muted text-muted-foreground',
+    pill: 'bg-muted text-muted-foreground',
   },
   in_review: {
     icon: Eye,
-    chip: 'bg-violet-500/12 text-violet-600',
-    pill: 'bg-violet-500/10 text-violet-700',
-    edge: 'before:bg-gradient-to-b before:from-violet-500 before:to-fuchsia-500',
+    chip: 'bg-foreground text-background',
+    pill: 'bg-foreground text-background',
   },
   approved: {
     icon: CircleCheckBig,
-    chip: 'bg-emerald-500/12 text-emerald-600',
-    pill: 'bg-emerald-500/10 text-emerald-700',
-    edge: 'before:bg-emerald-500',
+    chip: 'bg-muted text-foreground',
+    pill: 'bg-muted text-foreground',
   },
   changes_requested: {
     icon: RotateCcw,
-    chip: 'bg-amber-500/14 text-amber-600',
-    pill: 'bg-amber-500/12 text-amber-700',
-    edge: 'before:bg-amber-500',
+    chip: 'bg-muted text-foreground',
+    pill: 'ring-1 ring-inset ring-foreground text-foreground',
   },
 };
 
 /**
- * One deliverable, with an icon and colour for its state. `side` picks whose
+ * One deliverable, with an icon for its state. `side` picks whose
  * words the status is in — "Ready for your review" to a client is "With
  * client for review" to the admin. `children` holds the side's controls.
  */
@@ -68,12 +64,8 @@ export function DeliverableCard({
   return (
     <article
       className={cn(
-        'relative overflow-hidden rounded-xl border bg-card py-3.5 pl-5 pr-4',
-        'before:absolute before:inset-y-0 before:left-0 before:w-1',
-        look.edge,
-        waiting
-          ? 'border-violet-300/70 shadow-md shadow-violet-500/10'
-          : 'border-border',
+        'rounded-xl border bg-card px-4 py-3.5',
+        waiting ? 'border-foreground/40' : 'border-border',
       )}
     >
       <div className="flex items-start gap-3">
@@ -113,7 +105,7 @@ export function DeliverableCard({
                   href={d.linkUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 font-medium text-foreground transition-colors hover:bg-emerald-500/10 hover:text-emerald-700"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 font-medium text-foreground transition-colors hover:bg-foreground hover:text-background"
                 >
                   <ExternalLink className="size-3.5" aria-hidden="true" />
                   Open it

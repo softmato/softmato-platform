@@ -11,7 +11,6 @@ import { OverviewHero } from '@/components/portal/overview-hero';
 import { ProjectCard } from '@/components/portal/project-card';
 import { RecentMessages } from '@/components/portal/recent-messages';
 import { StatCard } from '@/components/portal/stat-card';
-import { ART } from '@/lib/portal/art';
 import { clientInvoices } from '@/lib/portal/invoices';
 import {
   clientProjectSummaries,
@@ -92,13 +91,11 @@ export default async function PortalOverviewPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard
           icon={FolderKanban}
-          tone="emerald"
           label="Projects in progress"
           value={live.length}
         />
         <StatCard
           icon={ClipboardCheck}
-          tone="violet"
           label="Waiting on you"
           value={toReview}
           note={
@@ -108,14 +105,13 @@ export default async function PortalOverviewPage() {
         />
         <StatCard
           icon={Wallet}
-          tone="amber"
           label="Balance due"
           value={<Money minor={owed} unit />}
           note={
             open.length > 0 ? (
               <Link
                 href="/invoices"
-                className="font-medium text-amber-700 hover:underline"
+                className="font-medium text-foreground underline-offset-2 hover:underline"
               >
                 {plural(open.length, 'open invoice')} →
               </Link>
@@ -135,7 +131,6 @@ export default async function PortalOverviewPage() {
           {summaries.length === 0 ? (
             <EmptyArt
               className="mt-4"
-              art={ART.team}
               title="Your first project will appear here"
               description="Once the team has set it up you will see its stages, dates and files, watch the site take shape, and be able to message everyone working on it."
             />

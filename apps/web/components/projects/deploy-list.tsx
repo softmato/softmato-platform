@@ -21,7 +21,7 @@ export function DeployList({ deploys }: { deploys: DeployView[] }) {
       {deploys.map((d) => (
         <li key={d.id} className="flex gap-2.5 text-sm">
           <Rocket
-            className="mt-0.5 size-4 shrink-0 text-emerald-600"
+            className="mt-0.5 size-4 shrink-0 text-foreground"
             aria-hidden="true"
           />
           <div className="min-w-0">

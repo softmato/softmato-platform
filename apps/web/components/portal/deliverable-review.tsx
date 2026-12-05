@@ -24,7 +24,7 @@ export function DeliverableReview({
   return (
     <form
       action={action}
-      className="mt-4 rounded-xl bg-violet-50/70 p-3 ring-1 ring-inset ring-violet-200/70"
+      className="mt-4 rounded-xl bg-muted p-3 ring-1 ring-inset ring-border"
     >
       <input type="hidden" name="deliverableId" value={deliverableId} />
 
@@ -32,7 +32,7 @@ export function DeliverableReview({
         <div className="space-y-2">
           <label
             htmlFor={noteId}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-800"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground"
           >
             <MessageSquareWarning className="size-4" aria-hidden="true" />
             What should change?
@@ -44,14 +44,11 @@ export function DeliverableReview({
             required
             maxLength={4000}
             autoFocus
-            className="bg-white"
+            className="bg-card"
           />
           <div className="flex flex-wrap gap-2">
             <input type="hidden" name="decision" value="changes" />
-            <SubmitButton
-              pendingLabel="Sending…"
-              className="bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md shadow-orange-500/25 hover:opacity-95"
-            >
+            <SubmitButton pendingLabel="Sending…">
               <RotateCcw className="size-4" aria-hidden="true" />
               Send back with this note
             </SubmitButton>
@@ -62,22 +59,19 @@ export function DeliverableReview({
         </div>
       ) : (
         <div className="flex flex-wrap items-center gap-2">
-          <p className="mr-auto text-sm font-medium text-violet-800">
+          <p className="mr-auto text-sm font-medium text-foreground">
             Happy with this?
           </p>
           <input type="hidden" name="decision" value="approve" />
           <Button
             variant="secondary"
             onClick={() => setAsking(true)}
-            className="bg-white text-amber-700 ring-1 ring-inset ring-amber-200 hover:bg-amber-50"
+            className="bg-card ring-1 ring-inset ring-border hover:bg-background"
           >
             <RotateCcw className="size-4" aria-hidden="true" />
             Request changes
           </Button>
-          <SubmitButton
-            pendingLabel="Approving…"
-            className="bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-600/25 hover:opacity-95"
-          >
+          <SubmitButton pendingLabel="Approving…">
             <CircleCheckBig className="size-4" aria-hidden="true" />
             Approve
           </SubmitButton>

@@ -26,7 +26,6 @@ import { MilestoneList } from '@/components/projects/milestone-list';
 import { StageTrack } from '@/components/projects/stage-track';
 import { UploadForm } from '@/components/projects/upload-form';
 import { formatAdDateTime } from '@/lib/format/date';
-import { ART } from '@/lib/portal/art';
 import type { ProjectBundle } from '@/lib/projects/bundle';
 import { DEMO_BRIEF_HREF } from '@/lib/portal/demo';
 import { documentStorageConfigured } from '@/lib/projects/document-storage';
@@ -72,7 +71,6 @@ export function ProjectView({
       {previewSrc ? (
         <SectionCard
           icon={Globe}
-          tone="emerald"
           title="Live preview"
           id="preview"
           meta={
@@ -103,7 +101,6 @@ export function ProjectView({
 
       <SectionCard
         icon={Route}
-        tone="emerald"
         title="Where it stands"
         bodyClassName="px-5 pb-6 pt-4"
       >
@@ -114,7 +111,6 @@ export function ProjectView({
         <div className="min-w-0 space-y-6">
           <SectionCard
             icon={PackageCheck}
-            tone="violet"
             title="Deliverables"
             id="deliverables"
             meta={
@@ -126,7 +122,6 @@ export function ProjectView({
             {deliverables.length === 0 ? (
               <EmptyArt
                 className="border-none bg-transparent py-4"
-                art={ART.controls}
                 title="Nothing to review yet"
                 description="Work ready for you to see will appear here, with a link to open it and a button to approve it."
               />
@@ -146,7 +141,6 @@ export function ProjectView({
 
           <SectionCard
             icon={MessagesSquare}
-            tone="sky"
             title="Messages"
             id="messages"
             bodyClassName="space-y-6 px-5 pb-5 pt-3"
@@ -163,13 +157,12 @@ export function ProjectView({
         </div>
 
         <aside className="space-y-6">
-          <SectionCard icon={CalendarDays} tone="amber" title="Key dates">
+          <SectionCard icon={CalendarDays} title="Key dates">
             <MilestoneList milestones={milestones} />
           </SectionCard>
 
           <SectionCard
             icon={FolderOpen}
-            tone="sky"
             title="Files"
             id="files"
             bodyClassName="space-y-4 px-3 pb-4 pt-2"

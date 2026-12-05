@@ -5,7 +5,6 @@ import { Money } from '@/components/ui/money';
 import { EmptyArt } from '@/components/portal/empty-art';
 import { InvoiceList } from '@/components/portal/invoice-list';
 import { PageBanner } from '@/components/portal/page-banner';
-import { ART } from '@/lib/portal/art';
 import { clientInvoices } from '@/lib/portal/invoices';
 import { requireViewer } from '@/lib/portal/session';
 
@@ -23,15 +22,13 @@ export default async function PortalInvoicesPage() {
     <div className="mx-auto max-w-3xl space-y-6">
       <PageBanner
         icon={Receipt}
-        tone="amber"
         eyebrow={viewer.clientName}
         title="Invoices"
         description="Every invoice with its PDF, and a receipt for everything you have paid."
-        art={ART.shield}
         aside={
           invoices.length > 0 ? (
-            <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm shadow-sm ring-1 ring-inset ring-amber-200">
-              <Wallet className="size-4 text-amber-600" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm shadow-sm ring-1 ring-inset ring-border">
+              <Wallet className="size-4" aria-hidden="true" />
               Balance due
               <Money
                 minor={owed}
@@ -45,7 +42,6 @@ export default async function PortalInvoicesPage() {
 
       {invoices.length === 0 ? (
         <EmptyArt
-          art={ART.handshake}
           title="No invoices yet"
           description="Invoices for your projects will appear here with a PDF copy, and receipts for everything you pay."
         />

@@ -29,38 +29,73 @@
     );
   }
 
+  /*
+   * Smoke, after the reference film: long soft ribbons of bright mint over
+   * white, each drifting and turning on its own loop.
+   */
   .laptop-aurora i {
     position: absolute;
-    width: 75vmax;
-    aspect-ratio: 1;
+    left: 50%;
+    top: 50%;
+    width: 95vmax;
+    height: 34vmax;
+    margin: -17vmax 0 0 -47.5vmax;
     border-radius: 50%;
     background: radial-gradient(
       closest-side,
-      color-mix(in oklab, var(--glow-core) 75%, transparent),
-      color-mix(in oklab, var(--glow) 22%, transparent) 55%,
-      transparent 75%
+      color-mix(in oklab, #5eead4 30%, #6ee7b7) 0%,
+      color-mix(in oklab, #6ee7b7 55%, transparent) 45%,
+      transparent 100%
     );
-    animation: laptop-drift 24s ease-in-out infinite alternate;
+    opacity: 0.75;
+    animation: laptop-drift 26s ease-in-out infinite alternate;
     will-change: transform;
   }
 
   .laptop-aurora i:nth-child(1) {
-    left: -25vmax;
-    top: -10vmax;
+    translate: -38vmax -22vmax;
+    rotate: 28deg;
   }
 
   .laptop-aurora i:nth-child(2) {
-    right: -30vmax;
-    top: 10vmax;
-    animation-duration: 30s;
+    translate: 36vmax -14vmax;
+    rotate: -34deg;
+    animation-duration: 31s;
     animation-direction: alternate-reverse;
   }
 
   .laptop-aurora i:nth-child(3) {
-    left: 10vmax;
-    bottom: -40vmax;
-    animation-duration: 20s;
-    opacity: 0.7;
+    translate: -30vmax 26vmax;
+    rotate: -18deg;
+    animation-duration: 22s;
+  }
+
+  .laptop-aurora i:nth-child(4) {
+    translate: 34vmax 24vmax;
+    rotate: 22deg;
+    animation-duration: 28s;
+    animation-direction: alternate-reverse;
+  }
+
+  .laptop-aurora i:nth-child(5) {
+    width: 60vmax;
+    height: 22vmax;
+    margin: -11vmax 0 0 -30vmax;
+    translate: 0 -4vmax;
+    rotate: 8deg;
+    opacity: 0.55;
+    animation-duration: 18s;
+  }
+
+  .laptop-aurora i:nth-child(6) {
+    width: 70vmax;
+    height: 16vmax;
+    margin: -8vmax 0 0 -35vmax;
+    translate: 6vmax 34vmax;
+    rotate: -6deg;
+    opacity: 0.6;
+    animation-duration: 24s;
+    animation-direction: alternate-reverse;
   }
 
   @keyframes laptop-drift {
@@ -68,10 +103,10 @@
       transform: translate(0, 0) rotate(0deg) scale(1);
     }
     50% {
-      transform: translate(12vmax, 6vmax) rotate(40deg) scale(1.15);
+      transform: translate(9vmax, 5vmax) rotate(24deg) scale(1.12, 0.9);
     }
     to {
-      transform: translate(-6vmax, 12vmax) rotate(-20deg) scale(0.9);
+      transform: translate(-6vmax, 8vmax) rotate(-14deg) scale(0.92, 1.1);
     }
   }
 
@@ -333,18 +368,77 @@
     }
   }
 
-  .laptop-photo {
-    display: block;
-    width: 100%;
-    height: auto;
+  /*
+   * The photo split at its hinge (74.07% down): the lid, with the photo's top
+   * part on its front and brushed aluminium on its back, swings about its
+   * bottom edge; the base is the photo's keyboard part, flat. Both draw the
+   * one image, sized to the rig, so the halves meet exactly.
+   */
+  .laptop-rig {
+    aspect-ratio: 1600 / 1076;
+    transform-style: preserve-3d;
+  }
+
+  .laptop-view {
+    perspective: 2400px;
+    perspective-origin: 50% 35%;
+  }
+
+  .laptop-lid,
+  .laptop-base {
+    position: absolute;
+    left: 0;
+    right: 0;
+  }
+
+  .laptop-lid {
+    top: 0;
+    height: 74.07%;
+    transform-origin: 50% 100%;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .laptop-lid__front,
+  .laptop-lid__back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+  }
+
+  .laptop-lid__front {
+    background: url('/home/laptop.webp') 0 0 / 100% auto no-repeat;
+  }
+
+  /* Only the lid's own outline, not the photo's empty margins. */
+  .laptop-lid__back {
+    left: 14.3%;
+    right: 14.9%;
+    top: 0.4%;
+    border-radius: 2.4% 2.4% 0 0 / 3.2% 3.2% 0 0;
+    transform: rotateX(180deg);
+    background:
+      radial-gradient(
+        ellipse 9% 7% at 50% 50%,
+        rgba(255, 255, 255, 0.7),
+        transparent 70%
+      ),
+      linear-gradient(170deg, #e4e8e7, #b9c0be 55%, #d3d8d6);
+    box-shadow: inset 0 0 0 1px rgba(4, 18, 13, 0.12);
+  }
+
+  .laptop-base {
+    top: 74.07%;
+    bottom: 0;
+    background: url('/home/laptop.webp') 0 100% / 100% auto no-repeat;
   }
 
   .laptop-screen {
     position: absolute;
     left: 15.55%;
-    top: 5.6%;
+    top: 7.56%;
     width: 69.1%;
-    height: 63.5%;
+    height: 85.73%;
     overflow: hidden;
     border-radius: 0.3%;
     background: #0a0f0d;

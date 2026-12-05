@@ -16,12 +16,13 @@ const STREAKS = Array.from({ length: 26 }, (_, i) => ({
 
 /**
  * The client-portal chapter as the founder's reference film (2026-12-06):
- * green light drifting over the page, the header up top and a laptop low
- * below it. As the reader scrolls the header lifts away, the laptop rises to
- * the middle, its screen wakes and light streaks fly out past it; on the
+ * green smoke drifting over the page, the header up top and a closed laptop
+ * low below it. As the reader scrolls the header lifts away, the lid opens,
+ * the laptop rises to the middle, its screen wakes and light streaks fly out
+ * past it; on the
  * screen the kinds of site we build play one after another (`SiteShowcase`).
  * The laptop is a real photograph (founder, 2026-12-06: "the real laptop"),
- * so it rises rather than opening its lid.
+ * cut at the hinge so the lid can still swing open over the keyboard.
  *
  * Built to stay smooth on a slow laptop, unlike the WebGL waves and the
  * scaled-up café site it replaced: no canvas, no filters, nothing animated
@@ -48,6 +49,7 @@ export function PreviewLaptop({
 
     const ctx = gsap.context(() => {
       if (reduce) {
+        gsap.set('[data-lp-lid]', { rotateX: 0 });
         gsap.set('[data-lp-word]', { opacity: 1 });
         gsap.set('[data-lp-floats] > li', { opacity: 1 });
         return;
@@ -65,16 +67,24 @@ export function PreviewLaptop({
         .to('[data-lp-head]', { opacity: 0, y: -70, duration: 0.3 }, 0)
         .fromTo(
           '[data-lp-rig]',
-          { yPercent: 42, scale: 0.78 },
+          { yPercent: 8, scale: 0.8 },
           { yPercent: 0, scale: 1, duration: 0.45, ease: 'power1.inOut' },
           0.02,
         )
-        // The screen wakes as the laptop rises: dark glass, then the site.
+        // Closed to open, as the reference film: the lid swings up off the
+        // keyboard while the laptop rises.
+        .fromTo(
+          '[data-lp-lid]',
+          { rotateX: -94 },
+          { rotateX: 0, duration: 0.42, ease: 'power1.inOut' },
+          0.04,
+        )
+        // The screen wakes once the lid is up: dark glass, then the site.
         .fromTo(
           '[data-lp-screen] > *',
           { opacity: 0, scale: 1.04 },
-          { opacity: 1, scale: 1, duration: 0.2, ease: 'power2.out' },
-          0.2,
+          { opacity: 1, scale: 1, duration: 0.16, ease: 'power2.out' },
+          0.34,
         )
         .fromTo(
           '[data-lp-word]',
@@ -123,6 +133,9 @@ export function PreviewLaptop({
           <i />
           <i />
           <i />
+          <i />
+          <i />
+          <i />
         </div>
 
         <div className="laptop-streaks" data-lp-streaks="" aria-hidden="true">
@@ -156,18 +169,16 @@ export function PreviewLaptop({
 
         <div className="laptop-view">
           <div className="laptop-rig" data-lp-rig="">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/home/laptop.webp"
-              alt=""
-              width={1600}
-              height={1076}
-              decoding="async"
-              className="laptop-photo"
-            />
-            <div className="laptop-screen" data-lp-screen="">
-              <SiteShowcase />
+            {/* The photo, cut at the hinge: the lid swings shut over the base. */}
+            <div className="laptop-lid" data-lp-lid="">
+              <div className="laptop-lid__front">
+                <div className="laptop-screen" data-lp-screen="">
+                  <SiteShowcase />
+                </div>
+              </div>
+              <div className="laptop-lid__back" />
             </div>
+            <div className="laptop-base" />
           </div>
         </div>
       </div>

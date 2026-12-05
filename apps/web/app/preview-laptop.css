@@ -1,0 +1,619 @@
+/*
+ * PreviewLaptop (components/public/home/preview-laptop.tsx) and the portal
+ * on its screen (portal-screen.tsx). Only `transform` and `opacity` move, so
+ * nothing here repaints per frame; see the component for why.
+ */
+@layer components {
+  .laptop-scroll {
+    position: relative;
+    height: 250svh;
+  }
+
+  .laptop-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  /* Green light drifting over the page's ground, faded out at both edges. */
+  .laptop-aurora {
+    position: absolute;
+    inset: 0;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 14%,
+      #000 86%,
+      transparent
+    );
+  }
+
+  .laptop-aurora i {
+    position: absolute;
+    width: 75vmax;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--glow-core) 75%, transparent),
+      color-mix(in oklab, var(--glow) 22%, transparent) 55%,
+      transparent 75%
+    );
+    animation: laptop-drift 24s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .laptop-aurora i:nth-child(1) {
+    left: -25vmax;
+    top: -10vmax;
+  }
+
+  .laptop-aurora i:nth-child(2) {
+    right: -30vmax;
+    top: 10vmax;
+    animation-duration: 30s;
+    animation-direction: alternate-reverse;
+  }
+
+  .laptop-aurora i:nth-child(3) {
+    left: 10vmax;
+    bottom: -40vmax;
+    animation-duration: 20s;
+    opacity: 0.7;
+  }
+
+  @keyframes laptop-drift {
+    from {
+      transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    50% {
+      transform: translate(12vmax, 6vmax) rotate(40deg) scale(1.15);
+    }
+    to {
+      transform: translate(-6vmax, 12vmax) rotate(-20deg) scale(0.9);
+    }
+  }
+
+  /* Light streaks flying out from behind the laptop. */
+  .laptop-streaks {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .laptop-streaks i {
+    position: absolute;
+    left: 50%;
+    top: 54%;
+    width: var(--l);
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in oklab, var(--glow) 85%, white)
+    );
+    transform-origin: 0 50%;
+    opacity: 0;
+    animation: laptop-streak 1.8s linear infinite;
+    animation-delay: var(--d);
+  }
+
+  @keyframes laptop-streak {
+    from {
+      transform: rotate(var(--a)) translateX(14vmin) scaleX(0.2);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    to {
+      transform: rotate(var(--a)) translateX(85vmin) scaleX(1);
+      opacity: 0;
+    }
+  }
+
+  .laptop-head {
+    position: absolute;
+    inset-inline: 0;
+    top: 13svh;
+    z-index: 3;
+    padding-inline: 1.5rem;
+  }
+
+  /* The big soft word behind the laptop, after the reference's brand word. */
+  .laptop-word {
+    position: absolute;
+    inset-inline: 0;
+    top: 12svh;
+    z-index: 1;
+    margin: 0;
+    text-align: center;
+    font-size: clamp(6rem, 24vw, 20rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: transparent;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--glow) 38%, white),
+      transparent 80%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .laptop-view {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    padding-top: 10svh;
+    perspective: 1800px;
+    perspective-origin: 50% 15%;
+  }
+
+  .laptop-rig {
+    position: relative;
+    width: min(64vw, 880px, 105svh);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  @media (max-width: 767px) {
+    .laptop-rig {
+      width: 88vw;
+    }
+  }
+
+  .laptop-lid {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    transform-origin: 50% 100%;
+    transform: rotateX(-88deg);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .laptop-screen,
+  .laptop-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 2.2cqw 2.2cqw 0.6cqw 0.6cqw;
+    backface-visibility: hidden;
+  }
+
+  .laptop-lid {
+    container-type: inline-size;
+  }
+
+  .laptop-screen {
+    padding: 1.4%;
+    background: #0a0f0d;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 40px 80px -40px rgba(4, 18, 13, 0.55);
+  }
+
+  .laptop-back {
+    transform: rotateY(180deg);
+    background:
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 255, 255, 0.55) 0 4%,
+        transparent 4.5%
+      ),
+      linear-gradient(160deg, #dde3e0, #b4bfba 60%, #ccd4d0);
+    box-shadow: inset 0 0 0 1px rgba(4, 18, 13, 0.14);
+  }
+
+  /* The keyboard deck, lying flat toward the reader from the hinge. */
+  .laptop-base {
+    position: absolute;
+    top: 100%;
+    left: -3%;
+    width: 106%;
+    height: 63%;
+    transform-origin: 50% 0;
+    transform: rotateX(90deg);
+    border-radius: 0 0 3% 3% / 0 0 5% 5%;
+    background:
+      repeating-linear-gradient(
+          to right,
+          transparent 0 0.9%,
+          rgba(0, 0, 0, 0.07) 0.9% 1.1%
+        )
+        12% 10% / 76% 52% no-repeat,
+      repeating-linear-gradient(
+          to bottom,
+          transparent 0 9%,
+          rgba(0, 0, 0, 0.07) 9% 10.5%
+        )
+        12% 10% / 76% 52% no-repeat,
+      linear-gradient(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.06)) 50% 80% / 30%
+        14% no-repeat,
+      linear-gradient(to bottom, #dfe5e2, #c4cdc9);
+    box-shadow:
+      inset 0 0 0 1px rgba(4, 18, 13, 0.12),
+      0 40px 70px -20px rgba(4, 18, 13, 0.35);
+  }
+
+  /* --- The portal on the screen --- */
+
+  .portal-screen {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 1cqw;
+    background: #07140f;
+    color: #e3f4ec;
+    font-size: 1.5cqw;
+  }
+
+  .portal-screen__bar {
+    display: flex;
+    align-items: center;
+    gap: 1.6cqw;
+    padding: 1.1cqw 1.8cqw;
+    background: #0c1d17;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .portal-screen__dots {
+    display: flex;
+    gap: 0.6cqw;
+  }
+
+  .portal-screen__dots i {
+    width: 1cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .portal-screen__url {
+    flex: 1;
+    max-width: 34cqw;
+    margin-inline: auto;
+    padding: 0.5cqw 1.4cqw;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.06);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 1.25cqw;
+    text-align: center;
+    color: rgba(227, 244, 236, 0.7);
+  }
+
+  .portal-screen__live {
+    display: flex;
+    align-items: center;
+    gap: 0.6cqw;
+    font-size: 1.2cqw;
+    font-weight: 600;
+    color: #34d399;
+  }
+
+  .portal-screen__live i,
+  .portal-screen__stages [data-state='now'] i {
+    width: 0.9cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #34d399;
+    animation: portal-pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes portal-pulse {
+    50% {
+      transform: scale(1.6);
+      opacity: 0.45;
+    }
+  }
+
+  .portal-screen__body {
+    display: grid;
+    grid-template-columns: 7cqw minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+  }
+
+  .portal-screen__side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6cqw;
+    padding-top: 2cqw;
+    background: #091812;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .portal-screen__logo {
+    width: 3cqw;
+    aspect-ratio: 1;
+    border-radius: 0.8cqw;
+    background: linear-gradient(135deg, #34d399, #059669);
+  }
+
+  .portal-screen__nav {
+    width: 2.4cqw;
+    height: 0.5cqw;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .portal-screen__nav[data-on] {
+    background: #34d399;
+  }
+
+  .portal-screen__main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8cqw;
+    min-height: 0;
+    padding: 2.4cqw 2.8cqw;
+  }
+
+  .portal-screen__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .portal-screen__eyebrow {
+    margin: 0;
+    font-size: 1.2cqw;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(227, 244, 236, 0.5);
+  }
+
+  .portal-screen__title {
+    margin: 0.4cqw 0 0;
+    font-size: 2.8cqw;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .portal-screen__pct {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 1.2cqw;
+    color: rgba(227, 244, 236, 0.55);
+  }
+
+  .portal-screen__pct b {
+    font-size: 2.6cqw;
+    color: #34d399;
+  }
+
+  .portal-screen__track {
+    height: 0.9cqw;
+    overflow: hidden;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .portal-screen__fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(to right, #059669, #34d399);
+    transform-origin: 0 50%;
+    animation: portal-fill 7s ease-in-out infinite;
+  }
+
+  @keyframes portal-fill {
+    0% {
+      transform: scaleX(0.42);
+    }
+    70%,
+    100% {
+      transform: scaleX(0.62);
+    }
+  }
+
+  .portal-screen__stages {
+    display: flex;
+    gap: 1.2cqw;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portal-screen__stages li {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.8cqw;
+    padding: 1cqw 1.2cqw;
+    border-radius: 1cqw;
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 1.35cqw;
+    color: rgba(227, 244, 236, 0.45);
+  }
+
+  .portal-screen__stages li i {
+    width: 0.9cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .portal-screen__stages [data-state='done'] {
+    color: #e3f4ec;
+  }
+
+  .portal-screen__stages [data-state='done'] i {
+    background: #059669;
+  }
+
+  .portal-screen__stages [data-state='now'] {
+    color: #e3f4ec;
+    background: rgba(52, 211, 153, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.35);
+  }
+
+  .portal-screen__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 1.8cqw;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* A small picture of the site, building itself under a moving scan line. */
+  .portal-screen__preview {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1cqw;
+    overflow: hidden;
+    padding: 1.4cqw;
+    border-radius: 1.2cqw;
+    background: #fbfdfc;
+  }
+
+  .portal-screen__preview > span {
+    display: block;
+    border-radius: 0.6cqw;
+  }
+
+  .portal-screen__mini-bar {
+    height: 1.6cqw;
+    background: #e8efec;
+  }
+
+  .portal-screen__mini-hero {
+    flex: 1;
+    min-height: 6cqw;
+    background: linear-gradient(120deg, #fde68a, #fb923c 55%, #f43f5e);
+  }
+
+  .portal-screen__mini-line {
+    height: 1cqw;
+    width: 80%;
+    background: #dfe7e3;
+  }
+
+  .portal-screen__mini-line--short {
+    width: 52%;
+  }
+
+  .portal-screen__mini-cards {
+    display: flex !important;
+    gap: 0.8cqw;
+  }
+
+  .portal-screen__mini-cards i {
+    flex: 1;
+    height: 4cqw;
+    border-radius: 0.6cqw;
+    background: #eef3f1;
+  }
+
+  .portal-screen__scan {
+    position: absolute !important;
+    inset-inline: 0;
+    top: 0;
+    height: 30%;
+    border-radius: 0 !important;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(52, 211, 153, 0.28) 80%,
+      rgba(52, 211, 153, 0.7)
+    );
+    animation: portal-scan 3.2s ease-in-out infinite;
+  }
+
+  @keyframes portal-scan {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(340%);
+    }
+  }
+
+  .portal-screen__feed {
+    display: flex;
+    flex-direction: column;
+    gap: 1cqw;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portal-screen__feed li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3cqw;
+    padding: 1.1cqw 1.3cqw;
+    border-radius: 1cqw;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 1.3cqw;
+    line-height: 1.35;
+    animation: portal-feed 9s ease-out infinite;
+    animation-delay: calc(var(--i) * 1.4s);
+    opacity: 0;
+  }
+
+  .portal-screen__feed b {
+    font-size: 1.1cqw;
+    color: #34d399;
+  }
+
+  .portal-screen__feed span {
+    color: rgba(227, 244, 236, 0.85);
+  }
+
+  @keyframes portal-feed {
+    0% {
+      opacity: 0;
+      transform: translateY(1.5cqw);
+    }
+    6%,
+    82% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    92%,
+    100% {
+      opacity: 0;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .laptop-scroll {
+      height: auto;
+    }
+
+    .laptop-stage {
+      position: relative;
+      height: 100svh;
+    }
+
+    .laptop-head {
+      top: 6svh;
+    }
+
+    .laptop-view {
+      padding-top: 30svh;
+    }
+
+    .laptop-aurora i,
+    .portal-screen *,
+    .portal-screen__feed li {
+      animation: none !important;
+      opacity: 1;
+    }
+  }
+}

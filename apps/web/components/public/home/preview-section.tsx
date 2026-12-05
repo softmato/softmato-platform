@@ -13,12 +13,13 @@ import { IconChip } from '@/components/portal/icon-chip';
 import type { Tone } from '@/components/portal/tone';
 import {
   PORTAL_HOST,
+  PREVIEW_BADGE,
   PREVIEW_HEADING,
   PREVIEW_LEDE,
   PREVIEW_POINTS,
 } from '@/lib/home/live-preview';
 
-import { PreviewExpand } from './preview-expand';
+import { PreviewLaptop } from './preview-laptop';
 
 const POINT_LOOK: Record<
   (typeof PREVIEW_POINTS)[number]['key'],
@@ -31,31 +32,37 @@ const POINT_LOOK: Record<
 };
 
 /**
- * The live-preview chapter: the header, then a client's site in a small
- * window over green light that opens to fill the screen as the reader
- * scrolls (`PreviewExpand`), with what the portal holds rising over it once
- * it is open. The one chapter shaped as a product shot.
+ * The live-preview chapter: the header over a closed laptop that opens as the
+ * reader scrolls, showing a project moving in the client portal
+ * (`PreviewLaptop`), then what the portal holds and the two calls to action.
  *
- * Until 2026-12-05 the header sat over an editor-and-browser build
- * (`LiveBuild`); the founder kept the header and swapped what is under it.
+ * The founder kept the header and the four points and asked, on 2026-12-06,
+ * for the laptop film in place of the café site, which lagged and read as
+ * generic, and for the live tracking to be the headline claim (`PREVIEW_BADGE`).
  */
 export function PreviewSection() {
   return (
-    <section id="client-portal" className="stage pb-24 pt-20 sm:pb-32 sm:pt-28">
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6">
-        <div className="mx-auto max-w-[44rem] text-center">
-          <p className="eyebrow">Client portal · {PORTAL_HOST}</p>
-          <ToneReveal
-            sentence={PREVIEW_HEADING}
-            className="headline mx-auto mt-6 max-w-[15ch] text-[clamp(2rem,5.2vw,3.75rem)] leading-[1.06]"
-          />
-          <p className="mx-auto mt-6 max-w-[56ch] text-[16px] leading-relaxed text-muted-foreground">
-            {PREVIEW_LEDE}
-          </p>
-        </div>
-      </div>
+    <section id="client-portal" className="stage pb-24 sm:pb-32">
+      <PreviewLaptop
+        head={
+          <div className="mx-auto max-w-[44rem] text-center">
+            <p className="eyebrow">Client portal · {PORTAL_HOST}</p>
+            <ToneReveal
+              sentence={PREVIEW_HEADING}
+              className="headline mx-auto mt-6 max-w-[15ch] text-[clamp(2rem,5.2vw,3.75rem)] leading-[1.06]"
+            />
+            <p className="mx-auto mt-6 max-w-[56ch] text-[16px] leading-relaxed text-muted-foreground">
+              {PREVIEW_LEDE}
+            </p>
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-[13px] font-semibold text-primary ring-1 ring-primary/25">
+              <span className="size-1.5 rounded-full bg-primary" />
+              {PREVIEW_BADGE}
+            </p>
+          </div>
+        }
+      />
 
-      <PreviewExpand>
+      <div className="relative z-10 mx-auto -mt-[12svh] flex w-full max-w-6xl flex-col items-center px-6">
         <ul className="grid w-full max-w-5xl grid-cols-2 gap-3 text-left sm:gap-4 lg:grid-cols-4">
           {PREVIEW_POINTS.map((point) => {
             const look = POINT_LOOK[point.key];
@@ -72,9 +79,7 @@ export function PreviewSection() {
             );
           })}
         </ul>
-      </PreviewExpand>
 
-      <div className="mx-auto w-full max-w-6xl px-6">
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Link
             href="/contact"

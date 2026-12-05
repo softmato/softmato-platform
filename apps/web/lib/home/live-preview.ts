@@ -20,6 +20,13 @@ export const PREVIEW_HEADING: ToneSentence = [
 export const PREVIEW_LEDE =
   'Every project gets its own address on softmato.com and a place in your client portal. Open it whenever you like — on a laptop, a tablet or your phone — and see the latest build, not a screenshot of it.';
 
+/**
+ * The founder's claim, in the founder's words (2026-12-06): the only company in Nepal
+ * that lets a client follow their project live.
+ */
+export const PREVIEW_BADGE =
+  'The only company in Nepal with live project tracking';
+
 export const PREVIEW_HOST = 'your-project.softmato.com';
 
 export const PORTAL_HOST = 'client.softmato.com';

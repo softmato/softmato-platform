@@ -1,0 +1,134 @@
+'use client';
+
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+
+import { prefersReducedMotion } from '@/lib/motion/reduced-motion';
+import { gsap, registerMotionPlugins } from '@/lib/motion/register';
+
+import { PortalScreen } from './portal-screen';
+
+/** Angles of the light streaks, spread round the laptop, with a stagger each. */
+const STREAKS = Array.from({ length: 26 }, (_, i) => ({
+  angle: (i * 360) / 26 + ((i * 37) % 11),
+  delay: -((i * 0.53) % 1.8),
+  length: 14 + ((i * 7) % 10),
+}));
+
+/**
+ * The client-portal chapter as the founder's reference film (2026-12-06):
+ * green light drifting over the page, the header up top and a closed laptop
+ * below it. As the reader scrolls the header lifts away, the lid opens, the
+ * laptop rises to the middle and light streaks fly out past it; on the screen
+ * a project moves in the portal (`PortalScreen`).
+ *
+ * Built to stay smooth on a slow laptop, unlike the WebGL waves and the
+ * scaled-up café site it replaced: no canvas, no filters, nothing animated
+ * but `transform` and `opacity`. The light is three soft gradients drifting
+ * on CSS loops, the streaks are thin divs, and the scroll scrubs a single
+ * GSAP timeline. Off screen every CSS loop is paused (`OffscreenPause`).
+ * Reduced motion shows the laptop open and still.
+ */
+export function PreviewLaptop({ head }: { head: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    registerMotionPlugins();
+    const reduce = prefersReducedMotion();
+
+    const ctx = gsap.context(() => {
+      if (reduce) {
+        gsap.set('[data-lp-lid]', { rotateX: 0 });
+        gsap.set('[data-lp-word]', { opacity: 1 });
+        return;
+      }
+      gsap
+        .timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: el,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.6,
+          },
+        })
+        .to('[data-lp-head]', { opacity: 0, y: -70, duration: 0.3 }, 0)
+        .fromTo(
+          '[data-lp-lid]',
+          { rotateX: -88 },
+          { rotateX: 0, duration: 0.45, ease: 'power1.inOut' },
+          0.02,
+        )
+        .fromTo(
+          '[data-lp-rig]',
+          { yPercent: -8, scale: 0.82 },
+          { yPercent: 0, scale: 1, duration: 0.45, ease: 'power1.inOut' },
+          0.02,
+        )
+        .fromTo(
+          '[data-lp-word]',
+          { opacity: 0, scale: 0.92 },
+          { opacity: 1, scale: 1, duration: 0.3 },
+          0.18,
+        )
+        .fromTo(
+          '[data-lp-streaks]',
+          { opacity: 0 },
+          { opacity: 1, duration: 0.2 },
+          0.15,
+        )
+        .to('[data-lp-streaks]', { opacity: 0.25, duration: 0.3 }, 0.6)
+        .to('[data-lp-rig]', { scale: 1.04, duration: 0.55 }, 0.45);
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div ref={ref} className="laptop-scroll">
+      <div className="laptop-stage">
+        <div className="laptop-aurora" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+
+        <div className="laptop-streaks" data-lp-streaks="" aria-hidden="true">
+          {STREAKS.map((s, i) => (
+            <i
+              key={i}
+              style={
+                {
+                  '--a': `${s.angle}deg`,
+                  '--d': `${s.delay}s`,
+                  '--l': `${s.length}vmin`,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+
+        <div className="laptop-head" data-lp-head="">
+          {head}
+        </div>
+
+        <p className="laptop-word" data-lp-word="" aria-hidden="true">
+          Live
+        </p>
+
+        <div className="laptop-view">
+          <div className="laptop-rig" data-lp-rig="">
+            <div className="laptop-lid" data-lp-lid="">
+              <div className="laptop-screen">
+                <PortalScreen />
+              </div>
+              <div className="laptop-back" />
+            </div>
+            <div className="laptop-base" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

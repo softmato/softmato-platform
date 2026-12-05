@@ -1,5 +1,7 @@
 'use client';
 
+import { ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
@@ -10,6 +12,72 @@ import {
   SPHERE_LEDE,
   SPHERE_SERVICES,
 } from '@/lib/home/services-sphere';
+
+/*
+ * Where the front tile's edges are: `--infinite-menu-tile` is its half-size
+ * in px, `--infinite-menu-lift` how far the globe is raised on a phone.
+ */
+const TILE_TOP =
+  'calc(50% - var(--infinite-menu-lift, 0px) - var(--infinite-menu-tile, 160px))';
+const TILE_BOTTOM =
+  'calc(50% - var(--infinite-menu-lift, 0px) + var(--infinite-menu-tile, 160px))';
+
+/**
+ * The front tile's name above it and its line below it, both centred on
+ * the tile. Beside the tile (the component's own layout) the text ran onto
+ * the neighbouring photos; above and below there is always clear space, and
+ * each sits on a soft white pill in case a tile drifts behind it mid-turn.
+ */
+function TileText({
+  title,
+  description,
+  moving,
+}: {
+  title: string;
+  description: string;
+  moving: boolean;
+}) {
+  const fade = cn(
+    'transition-[opacity,translate] duration-500 ease-out',
+    moving ? 'opacity-0 duration-150' : 'opacity-100',
+  );
+  return (
+    <>
+      <div
+        className="absolute inset-x-0 flex -translate-y-full justify-center px-4 pb-4"
+        style={{ top: TILE_TOP }}
+      >
+        <h3
+          className={cn(
+            'headline rounded-full bg-background/80 px-5 py-1.5 text-center text-[clamp(1.5rem,3vw,2.4rem)] leading-tight backdrop-blur-sm',
+            fade,
+            moving ? 'translate-y-2' : 'translate-y-0',
+          )}
+        >
+          {title}
+        </h3>
+      </div>
+      <div
+        className="absolute inset-x-0 flex justify-center px-4 pt-4"
+        style={{ top: TILE_BOTTOM }}
+      >
+        <Link
+          href="/services"
+          className={cn(
+            'pointer-events-auto flex items-center gap-3 rounded-full bg-background/80 py-1.5 pl-5 pr-1.5 text-[15px] text-muted-foreground backdrop-blur-sm sm:text-[16px]',
+            fade,
+            moving ? 'pointer-events-none -translate-y-2' : 'translate-y-0',
+          )}
+        >
+          {description}
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </span>
+        </Link>
+      </div>
+    </>
+  );
+}
 
 const ITEMS = SPHERE_SERVICES.map((service) => ({
   image: service.image,
@@ -89,6 +157,13 @@ export function ServicesSphere() {
             // The globe fades out at every edge instead of being cut off.
             canvasClassName="[mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent),linear-gradient(to_bottom,transparent,#000_14%,#000_86%,transparent)] [-webkit-mask-composite:source-in]"
             onItemClick={(item) => router.push(item.link ?? '/services')}
+            renderInfo={(item, _index, moving) => (
+              <TileText
+                title={item.title ?? ''}
+                description={item.description ?? ''}
+                moving={moving}
+              />
+            )}
           />
         )}
       </div>

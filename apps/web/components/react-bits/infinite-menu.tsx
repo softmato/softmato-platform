@@ -434,27 +434,38 @@ const InfiniteMenu = ({
         el.remove();
       });
       clips = [];
-      playing = -1;
+      playing = new Set();
     };
-    // Softmato: only the front tile's clip plays. Measured on a real GPU,
-    // two or more clips decoding at once halved the page's frame rate
-    // (13 at once: 30 fps); one plays at 60. The other tiles keep their
-    // poster or the last frame they showed, which at their size and fade
-    // reads the same.
-    let playing = -1;
+    // Softmato: the tiles facing the visitor play their clips (front plus
+    // up to three neighbours); tiles turned away pause on their last frame.
+    // Measured on a real GPU: four clips at 60 fps once the video elements
+    // are kept out of the page (see where they are made).
     const CLIP_TICK = 100;
-    const frontClip = () =>
-      state.count && clips.length
-        ? (state.assign[state.front] ?? 0) % clips.length
-        : -1;
+    const VISIBLE_Z = 0.3;
+    const MAX_PLAYING = 4;
+    let playing = new Set<number>();
+    const facingClips = () => {
+      const set = new Set<number>();
+      if (!visible || reduce || !state.count || !clips.length) return set;
+      const item = (i: number) => (state.assign[i] ?? 0) % clips.length;
+      set.add(item(state.front));
+      state.tiles
+        .map((t, i) => [rotate(state.orientation, t)[2], i] as const)
+        .filter(([z]) => z > VISIBLE_Z)
+        .sort((x, y) => y[0] - x[0])
+        .forEach(([, i]) => {
+          if (set.size < MAX_PLAYING) set.add(item(i));
+        });
+      return set;
+    };
     const syncClips = () => {
-      const target = visible && !reduce ? frontClip() : -1;
-      if (target === playing) return;
-      playing = target;
+      const next = facingClips();
       clips.forEach(({ el, index }) => {
-        if (index === target) void el.play().catch(() => {});
-        else el.pause();
+        const on = next.has(index);
+        if (on && !playing.has(index)) void el.play().catch(() => {});
+        else if (!on && playing.has(index)) el.pause();
       });
+      playing = next;
     };
     const drawClips = (now: number) => {
       if (!clips.length || !clipCtx || now - clipDrawn < CLIP_TICK) return;
@@ -469,7 +480,7 @@ const InfiniteMenu = ({
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, atlasTexture);
       clips.forEach(({ el, index }) => {
-        if (index !== playing) return;
+        if (!playing.has(index)) return;
         if (el.readyState < 2 || !el.videoWidth) return;
         const scale = Math.max(size / el.videoWidth, size / el.videoHeight);
         const w = el.videoWidth * scale;
@@ -494,7 +505,7 @@ const InfiniteMenu = ({
     };
     const playClips = (on: boolean) => {
       if (!on) {
-        playing = -1;
+        playing = new Set();
         clips.forEach(({ el }) => el.pause());
       } else syncClips();
     };
@@ -664,18 +675,13 @@ const InfiniteMenu = ({
           el.muted = true;
           el.loop = true;
           el.playsInline = true;
-          // Only the front clip plays; the rest just need to be ready.
+          // Only the facing clips play; the rest just need to be ready.
           el.preload = 'metadata';
           el.crossOrigin = 'anonymous';
           el.src = item.video;
-          // Chrome pauses a muted video that is not in the page, or not on
-          // screen, to save power. Keep it in the globe, tiny and invisible.
-          el.setAttribute('aria-hidden', 'true');
-          // It sits behind the canvas, under the front tile, at a size Chrome
-          // still treats as on screen, so its frames keep being decoded.
-          el.style.cssText =
-            'position:absolute;left:50%;top:50%;width:96px;height:54px;transform:translate(-50%,-50%);opacity:0.02;pointer-events:none';
-          root.insertBefore(el, canvas);
+          // Not added to the page: a playing video in the page is a layer
+          // the compositor redraws, and two of them halved the frame rate.
+          // Detached, started by play(), it keeps decoding (checked 30 s).
           clips.push({ el, index });
         }
       });

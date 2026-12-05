@@ -219,94 +219,42 @@
     z-index: 2;
     display: grid;
     place-items: center;
-    padding-top: 10svh;
-    perspective: 1800px;
-    perspective-origin: 50% 15%;
+    padding-top: 12svh;
   }
 
+  /*
+   * The laptop is a photograph (public/home/laptop.webp, made in Google Flow
+   * on 2026-12-06 and cut out of its backdrop), with the sites laid over its
+   * screen. The screen's box is measured off the photo: change the photo and
+   * these four numbers change with it.
+   */
   .laptop-rig {
     position: relative;
-    width: min(64vw, 880px, 105svh);
-    transform-style: preserve-3d;
+    width: min(86vw, 1180px, 112svh);
     will-change: transform;
   }
 
   @media (max-width: 767px) {
     .laptop-rig {
-      width: 88vw;
+      width: 118vw;
     }
   }
 
-  .laptop-lid {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    transform-origin: 50% 100%;
-    transform: rotateX(-88deg);
-    transform-style: preserve-3d;
-    will-change: transform;
-  }
-
-  .laptop-screen,
-  .laptop-back {
-    position: absolute;
-    inset: 0;
-    border-radius: 2.2cqw 2.2cqw 0.6cqw 0.6cqw;
-    backface-visibility: hidden;
-  }
-
-  .laptop-lid {
-    container-type: inline-size;
+  .laptop-photo {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .laptop-screen {
-    padding: 1.4%;
-    background: #0a0f0d;
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-      0 40px 80px -40px rgba(4, 18, 13, 0.55);
-  }
-
-  .laptop-back {
-    transform: rotateY(180deg);
-    background:
-      radial-gradient(
-        circle at 50% 50%,
-        rgba(255, 255, 255, 0.55) 0 4%,
-        transparent 4.5%
-      ),
-      linear-gradient(160deg, #dde3e0, #b4bfba 60%, #ccd4d0);
-    box-shadow: inset 0 0 0 1px rgba(4, 18, 13, 0.14);
-  }
-
-  /* The keyboard deck, lying flat toward the reader from the hinge. */
-  .laptop-base {
     position: absolute;
-    top: 100%;
-    left: -3%;
-    width: 106%;
-    height: 63%;
-    transform-origin: 50% 0;
-    transform: rotateX(90deg);
-    border-radius: 0 0 3% 3% / 0 0 5% 5%;
-    background:
-      repeating-linear-gradient(
-          to right,
-          transparent 0 0.9%,
-          rgba(0, 0, 0, 0.07) 0.9% 1.1%
-        )
-        12% 10% / 76% 52% no-repeat,
-      repeating-linear-gradient(
-          to bottom,
-          transparent 0 9%,
-          rgba(0, 0, 0, 0.07) 9% 10.5%
-        )
-        12% 10% / 76% 52% no-repeat,
-      linear-gradient(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.06)) 50% 80% / 30%
-        14% no-repeat,
-      linear-gradient(to bottom, #dfe5e2, #c4cdc9);
-    box-shadow:
-      inset 0 0 0 1px rgba(4, 18, 13, 0.12),
-      0 40px 70px -20px rgba(4, 18, 13, 0.35);
+    left: 15.55%;
+    top: 5.6%;
+    width: 69.1%;
+    height: 63.5%;
+    overflow: hidden;
+    border-radius: 0.3%;
+    background: #0a0f0d;
   }
 
   /* --- The sites on the screen (site-showcase.tsx) --- */
@@ -1012,6 +960,10 @@
 
     .laptop-view {
       padding-top: 30svh;
+    }
+
+    .laptop-screen > * {
+      opacity: 1 !important;
     }
 
     .laptop-aurora i,

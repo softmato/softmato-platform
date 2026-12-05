@@ -435,9 +435,25 @@ const InfiniteMenu = ({
       });
       clips = [];
     };
+    // Softmato: uploading every clip into the atlas on every tick (13 cells
+    // of 512px, 15 times a second, plus a mipmap rebuild) made the whole page
+    // lag. Now the front tile's clip updates every tick and the rest take
+    // turns, a few per tick: the side tiles are small and faded, so a lower
+    // frame rate there doesn't show.
+    let clipTurn = 0;
+    const CLIP_TICK = 80;
+    const CLIPS_PER_TICK = 3;
     const drawClips = (now: number) => {
-      if (!clips.length || !clipCtx || now - clipDrawn < 66) return;
+      if (!clips.length || !clipCtx || now - clipDrawn < CLIP_TICK) return;
       clipDrawn = now;
+      const frontItem = state.count
+        ? (state.assign[state.front] ?? 0) % Math.max(1, clips.length)
+        : -1;
+      const due = new Set<number>();
+      for (let k = 0; k < Math.min(CLIPS_PER_TICK, clips.length); k += 1) {
+        due.add(clipTurn % clips.length);
+        clipTurn += 1;
+      }
       const size = atlas.cell;
       if (clipCell.width !== size) {
         clipCell.width = size;
@@ -446,8 +462,9 @@ const InfiniteMenu = ({
       let drew = false;
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, atlasTexture);
-      for (const { el, index } of clips) {
-        if (el.readyState < 2 || !el.videoWidth) continue;
+      clips.forEach(({ el, index }, n) => {
+        if (index !== frontItem && !due.has(n)) return;
+        if (el.readyState < 2 || !el.videoWidth) return;
         const scale = Math.max(size / el.videoWidth, size / el.videoHeight);
         const w = el.videoWidth * scale;
         const h = el.videoHeight * scale;
@@ -462,7 +479,7 @@ const InfiniteMenu = ({
           clipCell,
         );
         drew = true;
-      }
+      });
       if (drew) {
         gl.generateMipmap(gl.TEXTURE_2D);
         clipFrames += 1;
@@ -493,7 +510,11 @@ const InfiniteMenu = ({
       count: 0,
       orientation: quatNormalize([0.08, -0.3, 0, 1]),
       axis: [0, 1, 0] as V3,
-      speed: settingsRef.current.intro && !reduce ? 3.2 : 0,
+      // Softmato: a gentle push, like a short drag, not a fast spin.
+      speed: settingsRef.current.intro && !reduce ? 1.3 : 0,
+      // Softmato: 1 while the entrance holds the globe pulled back, easing
+      // to 0 once the tiles have loaded.
+      introHold: settingsRef.current.intro && !reduce ? 1 : 0,
       camera: 0,
       target: -1,
       front: 0,
@@ -579,7 +600,9 @@ const InfiniteMenu = ({
       const request = ++atlas.request;
       const total = Math.max(1, list.length);
       atlas.cells = Math.ceil(Math.sqrt(total));
-      atlas.cell = clamp(Math.floor(4096 / atlas.cells), 64, 512);
+      // Softmato: 384px cells (was up to 512) keep each clip upload under
+      // 60% of the old size; the front tile still looks sharp.
+      atlas.cell = clamp(Math.floor(4096 / atlas.cells), 64, 384);
       atlas.canvas.width = atlas.cells * atlas.cell;
       atlas.canvas.height = atlas.cells * atlas.cell;
       const ctx = atlas.canvas.getContext('2d');
@@ -823,7 +846,12 @@ const InfiniteMenu = ({
           // Softmato: the entrance spin holds until the tiles have loaded,
           // so it plays as the visitor arrives instead of burning out
           // behind blank tiles.
-          if (state.started) state.speed *= Math.exp(-dt * (6 - 5 * s.inertia));
+          if (state.started)
+            state.speed *= Math.exp(
+              // Softer decay during the entrance, so the glide lasts as long
+              // as the pull-back and ends with it.
+              -dt * (6 - 5 * s.inertia) * (1 - 0.6 * state.introHold),
+            );
         } else {
           state.speed = 0;
         }
@@ -863,7 +891,16 @@ const InfiniteMenu = ({
       if (!moving) report();
 
       const rest = restDistance();
-      const pullAmount = clamp(drag.active ? 1 : state.speed / 2.2, 0, 1);
+      if (state.started && state.introHold > 0)
+        state.introHold = Math.max(0, state.introHold - dt / 1.8);
+      const hold = state.introHold;
+      // Ease in-out, so the glide out of the held view starts and ends soft.
+      const introPull = hold * hold * (3 - 2 * hold);
+      const pullAmount = clamp(
+        drag.active ? 1 : Math.max(state.speed / 2.2, introPull),
+        0,
+        1,
+      );
       // Softmato: no fly-in from the whole globe. The entrance is the spin
       // alone: it starts in the pulled-back "held" view (from the speed
       // above) and settles into the close-up as the spin slows.
@@ -907,6 +944,7 @@ const InfiniteMenu = ({
         ) > 0.0005 ||
         Math.abs((moving ? 0 : 1) - state.settle) > 0.002 ||
         state.reveal < 1 ||
+        state.introHold > 0 ||
         atlas.dirty ||
         !state.started;
       if (busy) raf = requestAnimationFrame(frame);
@@ -917,7 +955,7 @@ const InfiniteMenu = ({
             ? Math.max(16, (s.autoplay - state.idle) * 1000)
             : Infinity;
         // Clips keep the globe drawing at their own pace while it rests.
-        const wait = Math.min(auto, clips.length ? 66 : Infinity);
+        const wait = Math.min(auto, clips.length ? CLIP_TICK : Infinity);
         if (wait < Infinity) {
           clearTimeout(timer);
           timer = window.setTimeout(wake, wait);

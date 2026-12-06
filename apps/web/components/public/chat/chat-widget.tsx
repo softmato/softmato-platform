@@ -13,6 +13,7 @@ import {
   Square,
   X,
 } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 import ThoughtLine from '@/components/react-bits/ThoughtLine/ThoughtLine';
@@ -64,9 +65,24 @@ export function ChatWidget() {
   const reduce = useReducedMotion();
   const chat = useChat();
 
-  // The page behind is blurred and should not scroll under the panel.
+  // The page is blurred while the visitor talks to Mato. When a link in the
+  // chat opens another page, the blur lifts so they can read that page with
+  // the chat still open; it comes back as soon as they use the chat again.
+  // "Using the chat" is remembered as the page it last happened on, so a
+  // route change lifts the blur without an effect.
+  const pathname = usePathname();
+  const [chatPath, setChatPath] = useState(pathname);
+  const peeking = open && pathname !== chatPath;
+  const engage = () => setChatPath(pathname);
+  const openChat = () => {
+    setChatPath(pathname);
+    setOpen(true);
+  };
+
+  // While blurred, the page should not scroll under the panel.
+  const locked = open && !peeking;
   useEffect(() => {
-    if (!open) return;
+    if (!locked) return;
     const html = document.documentElement;
     const { overflow, scrollbarGutter } = html.style;
     html.style.overflow = 'hidden';
@@ -75,7 +91,7 @@ export function ChatWidget() {
       html.style.overflow = overflow;
       html.style.scrollbarGutter = scrollbarGutter;
     };
-  }, [open]);
+  }, [locked]);
 
   useEffect(() => {
     if (!open) return;
@@ -94,10 +110,10 @@ export function ChatWidget() {
             data-lenis-prevent
             onClick={() => setOpen(false)}
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            animate={{ opacity: peeking ? 0 : 1 }}
             exit={{ opacity: 0, transition: { duration: 0.2 } }}
             transition={{ duration: 0.35, ease: 'easeOut' }}
-            className="fixed inset-0 z-[69] bg-[color-mix(in_oklab,var(--ink)_18%,transparent)] backdrop-blur-[6px]"
+            className={`fixed inset-0 z-[69] bg-[color-mix(in_oklab,var(--ink)_18%,transparent)] backdrop-blur-[6px] ${peeking ? 'pointer-events-none' : ''}`}
           />
         ) : null}
       </AnimatePresence>
@@ -108,8 +124,15 @@ export function ChatWidget() {
             key="panel"
             data-lenis-prevent
             role="dialog"
-            aria-modal="true"
+            aria-modal={!peeking}
             aria-label="Chat with Mato"
+            onPointerDown={(e) => {
+              // A link opens a page to read; anything else is using the chat.
+              if (!(e.target as Element).closest('a')) engage();
+            }}
+            onKeyDown={(e) => {
+              if (e.key !== 'Escape' && e.key !== 'Tab') engage();
+            }}
             initial={
               reduce
                 ? { opacity: 0 }
@@ -167,13 +190,13 @@ export function ChatWidget() {
           <motion.button
             key="launcher"
             type="button"
-            onClick={() => setOpen(true)}
+            onClick={openChat}
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.18 }}
             aria-label="Chat with Mato, Softmato's assistant"
-            className="fixed right-4 bottom-4 z-[70] flex items-center gap-2.5 rounded-full bg-ink py-2.5 pr-5 pl-2.5 text-[14px] font-medium text-white shadow-[0_12px_32px_rgba(4,18,13,0.28)] transition-transform hover:-translate-y-0.5 sm:right-6 sm:bottom-6"
+            className="fixed right-4 bottom-4 z-[70] flex items-center gap-2 rounded-full bg-ink py-1.5 pr-4 pl-1.5 text-[13.5px] font-medium text-white shadow-[0_12px_32px_rgba(4,18,13,0.28)] transition-transform hover:-translate-y-0.5 sm:right-6 sm:bottom-6"
           >
             <span className="relative">
               <MatoAvatar size="md" />
@@ -294,14 +317,14 @@ function Conversation({
   const signature = `${messages.length}:${last?.content.length ?? 0}:${last?.steps?.length ?? 0}:${last?.cards?.length ?? 0}:${working}`;
   useEffect(() => {
     const el = scroller.current;
-    if (!el) return;
+    if (!el || !last) return;
     const answer = el.querySelector<HTMLElement>('[data-last-answer]');
     if (!working && answer && answer.offsetHeight > el.clientHeight * 0.8) {
       el.scrollTo({ top: answer.offsetTop - 12, behavior: 'smooth' });
     } else {
       el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
     }
-  }, [signature, working]);
+  }, [signature, working, last]);
 
   return (
     <div
@@ -455,7 +478,7 @@ function FollowUps({
 
 function Welcome({ onSend }: { onSend: (text: string) => void }) {
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex min-h-full flex-col">
       <div className="pt-2">
         <MatoAvatar size="xl" />
         <p className="mt-4 text-[21px] font-semibold leading-tight tracking-tight">
@@ -470,7 +493,7 @@ function Welcome({ onSend }: { onSend: (text: string) => void }) {
       <p className="mt-6 mb-2 text-[12px] font-medium text-muted-foreground">
         Start with
       </p>
-      <div className="overflow-hidden rounded-2xl border border-border bg-card">
+      <div className="shrink-0 overflow-hidden rounded-2xl border border-border bg-card">
         {STARTERS.map(({ icon: Icon, title, hint, prompt }, i) => (
           <button
             key={title}

@@ -22,7 +22,7 @@ export function ServiceSections({ body }: { body: string }) {
           {sections.map((section) => (
             <div
               key={section.title || 'intro'}
-              className="rounded-3xl border border-border bg-card p-6 shadow-card marker:text-primary sm:p-7 [&>div>*:first-child]:mt-0"
+              className={`${/questions/i.test(section.title) ? 'md:col-span-2 ' : ''}rounded-3xl border border-border bg-card p-6 shadow-card marker:text-primary sm:p-7 [&>div>*:first-child]:mt-0`}
             >
               {section.title ? (
                 <h2 className="headline mb-4 text-[20px]">{section.title}</h2>

@@ -46,4 +46,22 @@ describe('bulletHighlights', () => {
     ]);
     expect(bulletHighlights(BODY, 1)).toEqual(['One codebase, both stores']);
   });
+
+  it('reads the answers, not the problems, and keeps only the bold label', () => {
+    const body = `Lede.
+
+## The problems we usually see
+
+- Data is lost.
+
+## How we handle it
+
+- **We start small.** We agree on a first version.
+- **Right access.** Each person sees what they need.
+
+## What you get
+
+- Source code`;
+    expect(bulletHighlights(body)).toEqual(['We start small', 'Right access']);
+  });
 });

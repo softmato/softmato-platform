@@ -19,209 +19,358 @@ type ServiceSeed = typeof services.$inferInsert;
  *
  * `ui-ux-design`, `seo` and `maintenance-hosting` were added on 2026-09-25 at
  * the founder's request. Maintenance and hosting is offered only for software
- * Softmato built — the founder's word, not a site that someone else built. Their copy is a draft for the founder to check: it
- * describes the work and makes no claim that needs evidence — no rankings, no
- * uptime figures, no response times.
+ * Softmato built — the founder's word, not a site that someone else built.
+ *
+ * **Every body has the same shape (founder, 2026-12-06):** a short lede, then
+ * `## The problems we usually see`, `## How we handle it` (these two sit side
+ * by side, and the service card's checklist reads the bold labels of the
+ * second), `## What you get`, `## A good fit if you`, `## Common questions`
+ * (full width, one `###` per question). Plain words, short sentences, no em
+ * dashes: it should read like someone in Kathmandu wrote it. Still no claim
+ * that needs evidence: no client names, prices, timelines or response times.
  */
 export const serviceSeeds: ServiceSeed[] = [
   {
     slug: 'product-engineering',
     title: 'Product engineering',
-    summary: 'Taking a product from an idea to something people pay for.',
+    summary:
+      'We take your idea and build it into a product people can use and pay for.',
     sortOrder: 1,
     metaDescription:
-      'End-to-end product engineering: architecture, build, launch and the operations after it.',
-    body: `You have a product in mind, or one that exists and has stopped moving. We
-take it from where it is to something that runs in production and can be
-charged for.
+      'Product engineering in Nepal: we plan, build and launch your product, then keep improving it after real users arrive.',
+    body: `Many good ideas stop at the planning stage. Others get built once and then sit still, because nobody knows how to take them further. We help you build the first version, launch it, and keep improving it after real people start using it.
 
-## What this usually includes
+## The problems we usually see
 
-- Working out what the first version actually is, and what it is not
-- Data model and architecture — the decisions that are expensive to change later
-- Building it, in the open, with something to look at every week
-- Payments, invoicing and the books, if money changes hands
-- Deploying it, watching it, and fixing what the first real users find
+- The idea is clear in your head, but nobody has written down what the first version must do.
+- A developer built half of it and left, and now nobody understands the code.
+- It works in a demo, but breaks when real users and real money arrive.
+- You pay every month, but you cannot see what has actually been built.
 
-## How it runs
+## How we handle it
 
-Staged, with a written scope for each stage and an invoice at the end of it. You
-see working software throughout rather than a demo at the finish.
+- **We start small.** We agree on a first version that does a few things well, and we write it down before we build.
+- **We plan the base first.** The database and structure are hard to change later, so we get them right early.
+- **You see progress every week.** You get a working link to try, not only a status update.
+- **We stay after launch.** We watch the system, fix what users find, and plan the next step with you.
 
-We build on what we know: PostgreSQL, TypeScript, Next.js, and payment
-integrations we have already made work in Nepal. If your problem wants something
-else, we will say so rather than reaching for the familiar.`,
+## What you get
+
+- A written scope for each stage, and an invoice at the end of that stage
+- A working product online, with payments connected if you need them
+- The full source code
+- Simple notes on how it is built, so another team can take over if needed
+
+## A good fit if you
+
+- Want to launch a new app or online service for customers in Nepal
+- Have a half-built product that needs someone to finish it properly
+- Run a business and want to turn your way of working into software
+
+## Common questions
+
+### Which technology do you use?
+
+Mostly PostgreSQL, TypeScript and Next.js, along with Nepali payment gateways we have already made work. If your project needs something else, we will tell you honestly.
+
+### How long will it take?
+
+It depends on what the first version must do. After our first talk we write a scope for each stage, so you know what is coming before the work starts.
+
+### How much does it cost?
+
+The price depends on the scope. Tell us about your project and we will send you a quote.`,
   },
   {
     slug: 'web-applications',
     title: 'Web applications',
-    summary:
-      'Custom software for a business problem that off-the-shelf misses.',
+    summary: 'Custom software for the way your business really works.',
     sortOrder: 2,
     metaDescription:
-      'Custom web applications built to fit how your business actually works.',
-    body: `Some problems have no product to buy. The workflow is yours, the rules are
-yours, and every tool you have tried needs you to work its way instead.
+      'Custom web applications in Nepal: admin panels, portals and internal tools built around how your business already works.',
+    body: `Many businesses still run on Excel sheets, WhatsApp groups and paper registers. That works for a while. Then the team grows, the data gets messy, and one wrong cell costs real money. We build web software that fits the way you already work.
 
-## What we build
+## The problems we usually see
 
-Internal tools, admin systems, portals for your customers, reporting that
-matches how you actually count things. Usually replacing a spreadsheet that has
-grown past what a spreadsheet can hold.
+- Important data is spread across many Excel files, and nobody knows which one is the latest.
+- Staff send reports on WhatsApp, and things get lost in the chat.
+- Ready-made software forces you to change how you work, and still misses half of what you need.
+- Everyone can see everything, because there are no proper roles or permissions.
+
+## How we handle it
+
+- **We learn your process first.** We sit with the people who do the work and see how it is done today.
+- **We build around it.** The software follows your rules, your forms and your way of counting.
+- **Right access for each person.** Owners, managers and staff each see only what they need.
+- **Your data stays yours.** You can export it at any time, in a format you can open.
 
 ## What you get
 
-- Software that fits the process you have, not a process you must adopt
-- Roles and permissions worked out properly, so people see what they should
-- Your data exportable, because it is yours
-- The source code, and a handover document that assumes we are not around
+- Internal tools, admin panels, customer portals or reports, made for your business
+- Roles and permissions set up properly from the start
+- Screens that work on phones, tablets and computers
+- The source code, and a handover document that does not depend on us
 
-## What we will tell you first
+## A good fit if you
 
-If an existing product would do the job, we will say so, even though it means
-we do not get the work. Custom software costs more to own than to build, and
-that is a conversation worth having at the start.`,
+- Run a school, clinic, hostel or shop that has outgrown its spreadsheets
+- Need a portal where your customers can log in and check their orders or bills
+- Have a team that loses hours every week making reports by hand
+
+## Common questions
+
+### Should I build custom software or buy a ready-made one?
+
+If a ready-made product does the job, we will tell you, even if it means we do not get the work. Custom software costs more to own than to build, so it has to be worth it.
+
+### What happens after it is built?
+
+We can keep looking after it for you, or hand it over to your own team with full notes. Both are fine with us.
+
+### How much does it cost?
+
+The price depends on what the software must do. Tell us about your work and we will send you a quote.`,
   },
   {
     slug: 'mobile-apps',
     title: 'Mobile apps',
-    summary: 'One codebase, both stores, and a backend that keeps up with it.',
+    summary:
+      'Android and iOS apps from one codebase, with the server behind them.',
     sortOrder: 3,
     metaDescription:
-      'Mobile app development for iOS and Android from one codebase, with the server and admin panel behind it.',
-    body: `A phone is where most people in Nepal meet your software, and an app is not a
-website in a smaller window. It is offline for part of the day, it is opened for
-thirty seconds at a time, and it has to survive a store review.
+      'Mobile app development in Nepal for Android and iOS from one codebase, with the server and admin panel behind it.',
+    body: `In Nepal, most people meet your business on their phone. But an app is not a website on a small screen. The signal drops, people open it for a few seconds at a time, and every update has to pass the Play Store and App Store review.
 
-## What we build
+## The problems we usually see
 
-- **One codebase, both stores** — iOS and Android from the same source, so a fix
-  ships to both and not to whichever we got to first
-- **Accounts and sync** — data that is there in flight mode and settles
-  correctly when the signal comes back, by a rule rather than by luck
-- **Notifications and deep links** — the ones people keep, not the ones they
-  disable in week one
-- **The server behind it** — an app is a client; something has to be the source
-  of truth, and you should be able to run it from a desk
+- The app works on Android but has bugs on iPhone, or the other way round.
+- Users lose what they entered when the internet cuts out.
+- Notifications are so noisy that people turn them off in the first week.
+- The app is ready, but there is no proper way to manage it from the office.
 
-## What we will tell you first
+## How we handle it
 
-Most first apps do not need to be apps. If a fast web page would reach more
-people for less, we will say so — the store review, the two release channels and
-the update everyone has to accept are real costs and they never go away.
+- **One codebase for both.** Android and iOS come from the same code, so a fix reaches both at once.
+- **Built for weak signal.** Data is saved on the phone and syncs correctly when the internet comes back.
+- **Useful notifications only.** We send what people actually need, and open the right screen when they tap.
+- **The server and admin panel too.** You manage users, content and orders from your computer.
 
-Where an app is the right answer it is usually for one of three reasons: it needs
-the camera, the location or the hardware; it has to work with no signal; or
-people open it every day and a browser tab is friction. Any of those, and we are
-the right call.`,
+## What you get
+
+- An app on the Play Store and the App Store
+- The server and admin panel behind it
+- Login, accounts and data sync that work
+- The full source code
+
+## A good fit if you
+
+- Need the camera, location or other phone features
+- Have users in places where the signal is weak or missing
+- Expect customers to open your app every day
+
+## Common questions
+
+### Do I really need an app?
+
+Not always. Many first projects work better as a fast website, which reaches more people for less money. If that is true for you, we will say so.
+
+### Will the app work without internet?
+
+If your users need it, yes. We decide early which parts must work offline, and build those parts for it.
+
+### How do updates reach users?
+
+We make the fix once and send the update to both stores together.`,
   },
   {
     slug: 'payment-integration',
     title: 'Payment integration',
-    summary: 'eSewa, Khalti, Fonepay and bank QR — done so the books balance.',
+    summary:
+      'eSewa, Khalti, Fonepay and bank QR, set up so your books always match.',
     sortOrder: 4,
     metaDescription:
-      'Nepali payment gateway integration — eSewa, Khalti, Fonepay and manual QR — with reconciliation that adds up.',
-    body: `Taking payments in Nepal is not one integration. It is a wallet, another
-wallet, a bank QR, and a customer who sends a screenshot at 11pm — and then the
-question of whether what you were paid matches what you recorded.
+      'Nepali payment gateway integration: eSewa, Khalti, Fonepay and bank QR, with records that match the provider every time.',
+    body: `Taking payments in Nepal is not one integration. Some customers pay with eSewa, some with Khalti, some scan a bank QR, and someone sends a screenshot at 11 at night. At the end of the month, the money you received must match what your system recorded.
 
-We have built this for our own products, which is why we know where it goes
-wrong.
+## The problems we usually see
 
-## What we handle
+- A customer pays, but the order still shows as unpaid.
+- The same payment gets recorded twice.
+- Staff check payment screenshots by hand, one by one.
+- The wallet balance and your own records never match at month end.
 
-- **eSewa and Khalti** — the full flow, including the part everyone gets wrong:
-  never trusting the browser's return URL, and confirming against the provider
-- **Fonepay and bank QR** — dynamic QR where the bank supports it, manual proof
-  with an approval queue where it does not
-- **Reconciliation** — provider statements against your records, with the
-  mismatches surfaced rather than quietly absorbed
-- **Refunds** that reverse correctly in the books, not just in the wallet
+## How we handle it
 
-## Why this is more than an API call
+- **We confirm with the provider.** We never trust only the page the customer lands on. We check every payment with eSewa, Khalti or Fonepay directly.
+- **One payment, one record.** If a confirmation arrives twice, it is still saved once.
+- **A wrong amount stops.** A payment for the wrong amount waits for a person to check it.
+- **The system finds stuck payments.** A regular check finds failed payments before a customer has to call you.
 
-A payment that is confirmed twice must not be recorded twice. A payment for the
-wrong amount must stop and ask rather than proceed. A payment that fails
-silently must be found by a job rather than by a customer's phone call. Those
-three rules are most of the work, and they are the difference between a gateway
-that works in a demo and one you can run a business on.`,
+We built all of this for our own products first, so we know where it usually breaks.
+
+## What you get
+
+- eSewa and Khalti with the full payment flow
+- Fonepay and bank QR, with a simple approval queue for manual payments
+- Reports that compare provider statements with your records and show any mismatch
+- Refunds that are correct in your books, not only in the wallet
+
+## A good fit if you
+
+- Run an online shop or booking site that takes payments in Nepal
+- Collect monthly fees, like a school, hostel or training centre
+- Already have a gateway, but the numbers never add up
+
+## Common questions
+
+### Do card numbers or wallet PINs reach your servers?
+
+No. Customers pay on the provider's own page. Card numbers and wallet PINs never touch our servers.
+
+### Which gateways do you work with?
+
+eSewa, Khalti, Fonepay and manual bank QR. If you need a different one, ask us.
+
+### Is this just adding a payment button?
+
+No. The button is the easy part. Most of the work is making sure every payment is recorded once, correctly, and can be checked later.`,
   },
   {
     slug: 'ui-ux-design',
     title: 'UI/UX design',
-    summary: 'Interfaces worked out around the people who will use them.',
+    summary: 'Screens planned around the people who will use them.',
     sortOrder: 5,
     metaDescription:
-      'UI and UX design: user flows, wireframes and interface design, built by us or handed over ready to build.',
-    body: `Most software that is hard to use was never designed; it was assembled one
-screen at a time. We work out how the thing should behave before anyone draws
-how it should look.
+      'UI and UX design in Nepal: user flows, wireframes and screen designs, built by us or handed to your team ready to build.',
+    body: `A lot of software is hard to use because nobody planned it. Screens were added one at a time until nobody could find anything. We plan how the software should work before we decide how it should look.
 
-## What this usually includes
+## The problems we usually see
 
-- Talking to the people who will use it, and watching how they work today
-- User flows and wireframes — the order of things, before the colour of things
-- Interface design in your brand, with every state drawn: empty, loading,
-  error and the one with too much data in it
-- A design system small enough to be followed
+- Users call your staff because they cannot find a simple button.
+- Every screen looks a little different from the last one.
+- The mockup looked great, but nobody planned for empty pages, errors or long lists.
+- Developers guess what the designer meant, and the finished app looks nothing like the design.
 
-## Built by us, or handed over
+## How we handle it
 
-If we are building it too, design and code move together and nothing is lost in
-a handover. If your own team is building it, you get files they can build from
-and a walkthrough of the decisions behind them.`,
+- **We watch how people work.** We talk to the people who will use it and see how they work today.
+- **Flow first, colour later.** We plan the steps and layout with simple wireframes before any styling.
+- **Every state is drawn.** Empty, loading, error and full pages are all designed, not left to chance.
+- **A small set of rules.** A few clear rules for colours, text and buttons that your team can follow.
+
+## What you get
+
+- User flows and wireframes
+- Final screen designs in your brand colours
+- A small design system with parts that can be reused
+- A walkthrough of the thinking behind each decision
+
+## A good fit if you
+
+- Are starting a new app or website and want it planned properly
+- Have software that works, but users find it confusing
+- Have your own developers who need clear designs to build from
+
+## Common questions
+
+### Can you only design, and let my team build it?
+
+Yes. You get design files your team can build from, and we walk them through why each decision was made.
+
+### What if you build it too?
+
+Then design and code move together, and nothing gets lost between two teams.`,
   },
   {
     slug: 'seo',
     title: 'SEO',
-    summary: 'Sites that search engines can read, and people can find.',
+    summary: 'Websites that Google can read and customers can find.',
     sortOrder: 6,
     metaDescription:
-      'Technical SEO: crawlable pages, structured data, fast loading and clear metadata, for new sites and ones you already run.',
-    body: `Search engines rank what they can read. A lot of sites make that hard —
-pages rendered only in the browser, titles that are all the same, images
-nobody described, and a phone experience that takes too long to arrive.
+      'Technical SEO in Nepal: fast pages, clear titles, structured data and redirects, for new websites and ones you already run.',
+    body: `Search engines can only rank what they can read. Many websites make that hard without knowing it. Pages open slowly on mobile data, every page has the same title, and images have no description.
 
-## What we handle
+## The problems we usually see
 
-- **Technical groundwork** — pages that render on the server, clean URLs,
-  a sitemap, and redirects that do not lose what you already rank for
-- **Metadata** — titles and descriptions written per page, not one for the
-  whole site
-- **Structured data** — so search results can show your business, products and
-  articles properly
-- **Speed** — images, fonts and scripts cut down until the page is quick on a
-  phone as well as on office Wi-Fi
+- Your website does not show up when people search for your business name.
+- Every page has the same title in Google results.
+- The site takes too long to open on mobile data.
+- After a redesign, old links broke and the site lost its search traffic.
 
-## What we will not promise
+## How we handle it
 
-Nobody can promise you a position on a search page, and anyone who does is
-guessing. What we can do is remove every technical reason for you not to be
-found, and show you what changed.`,
+- **A clean technical base.** Pages load from the server, links are simple, and there is a proper sitemap.
+- **Titles written for each page.** Every page gets its own title and description that say what it is about.
+- **Structured data.** We describe your business, products and articles in the format Google understands.
+- **Faster pages.** We cut down images, fonts and scripts until the site opens quickly on a phone.
+
+## What you get
+
+- Proper titles, descriptions and a sitemap
+- Structured data for your business
+- Redirects, so old links keep working
+- A clear list of what we changed, and why
+
+## A good fit if you
+
+- Are launching a new website and want it found from day one
+- Have a site that is slow or hard to find
+- Are about to redesign your site and cannot lose your current traffic
+
+## Common questions
+
+### Can you get us to the top of Google?
+
+Nobody can promise a position on Google, and anyone who does is guessing. We remove every technical reason for you not to be found, and show you what changed.
+
+### Is this for new websites or existing ones?
+
+Both. For a new site we build it right from the start. For an existing site we find what is holding it back and fix it.`,
   },
   {
     slug: 'maintenance-hosting',
     title: 'Maintenance & hosting',
-    summary: 'We keep what we build running, updated and backed up.',
+    summary: 'We keep what we built running, updated and backed up.',
     sortOrder: 7,
     metaDescription:
-      'Maintenance and hosting for the websites and applications Softmato builds: updates, backups, monitoring and fixes after launch.',
-    body: `Software does not stay finished. Dependencies age, certificates expire,
-and the first real users find what testing did not. When we build something,
-looking after it afterwards is part of the same job.
+      'Maintenance and hosting for the websites and apps Softmato builds: updates, checked backups, monitoring and fixes after launch.',
+    body: `Software is never fully finished. Libraries get old, SSL certificates expire, and real users find problems that testing missed. When we build something for you, looking after it is part of the same job.
 
-## What this usually includes
+## The problems we usually see
 
-- Hosting set up in your name, so it stays yours whoever looks after it
-- Updates to the framework and its dependencies, tested before they go out
-- Backups that are checked by restoring them, not just by taking them
-- Monitoring, so a problem is found by a check rather than by a customer
-- Small fixes and changes, planned in rather than queued behind new work
+- The website went down, and you found out from a customer.
+- The developer who built it can no longer be reached.
+- Backups exist, but nobody knows if they actually work.
+- Small changes wait for weeks because newer work always comes first.
 
-## For what we build
+## How we handle it
 
-This is for software we have built. We know how it is put together because we
-put it together, which is what lets us look after it properly.`,
+- **Hosting in your name.** The server and domain stay yours, whoever looks after them.
+- **Tested updates.** We update the framework and libraries, and test them before they go live.
+- **Backups we restore.** We check backups by restoring them, not only by taking them.
+- **Monitoring.** A check finds the problem before your customer does.
+
+## What you get
+
+- Hosting, domain and SSL set up in your name
+- Regular updates and security patches
+- Backups that have been tested
+- Small fixes and changes planned in, not left in a queue
+
+## A good fit if you
+
+- Had us build your website or app
+- Want someone watching it so you can focus on your business
+- Do not have your own tech team
+
+## Common questions
+
+### Can you look after a website someone else built?
+
+No. We only look after software we built, because we know how it is put together. That is what lets us do it properly.
+
+### What happens if something breaks?
+
+Tell us and we fix it. Because we built it, we know where to look.`,
   },
 ];

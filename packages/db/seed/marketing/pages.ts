@@ -90,14 +90,10 @@ grow slowly and still be here in ten years.`,
     slug: 'services',
     title: 'Services',
     metaDescription:
-      'Product engineering, custom web applications, and Nepali payment integration — from a team that runs its own software.',
-    body: `Three things we do well. If what you need is next to one of them, ask —
-we will tell you honestly whether we are the right people for it.
+      'Websites, web apps, mobile apps, payments, design and SEO for businesses in Nepal, from a team that runs its own software.',
+    body: `Here is what we build. If you need something close to one of these, just ask. We will tell you honestly if we are the right people for it.
 
-Every engagement starts with a written scope: what gets built, what it costs,
-and when it lands. Fixed scope where the work is knowable, staged where it is
-not. You own the deliverables once the final invoice is settled, and you get
-the source code either way.`,
+Every project starts with a written scope: what we will build, what it costs and when it will be ready. Fixed scope when the work is clear, stages when it is not. You own the work once the final invoice is paid, and you get the source code either way.`,
   },
   {
     slug: 'products',

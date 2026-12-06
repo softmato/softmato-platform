@@ -43,15 +43,25 @@ export function bulletHighlights(
   limit = 3,
 ): string[] {
   const items: string[] = [];
+  // A body that names its problems first lists them before the answers; the
+  // card's checklist should show the answers.
+  const answers = body?.split(/^## +How we handle it\s*$/m)[1];
+  const source = answers ? answers.split(/^## /m)[0]! : (body ?? '');
 
-  for (const line of (body ?? '').split('\n')) {
+  for (const line of source.split('\n')) {
     if (/^[-*] +/.test(line)) items.push(line.replace(/^[-*] +/, ''));
     else if (items.length && /^ {2,}\S/.test(line))
       items[items.length - 1] += ` ${line.trim()}`;
   }
 
   return items
-    .map((item) => item.replace(/\*\*/g, '').split(' — ')[0]!.trim())
+    .map((item) =>
+      // "**We start small.** We agree…" is titled by its bold label.
+      (item.match(/^\*\*(.+?)\.?\*\*/)?.[1] ?? item)
+        .replace(/\*\*/g, '')
+        .split(' — ')[0]!
+        .trim(),
+    )
     .filter(Boolean)
     .slice(0, limit);
 }

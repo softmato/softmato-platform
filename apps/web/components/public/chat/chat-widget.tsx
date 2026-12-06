@@ -8,6 +8,7 @@ import {
   FileText,
   Layers,
   LayoutGrid,
+  Mic,
   RotateCcw,
   Square,
   X,
@@ -16,7 +17,14 @@ import { useEffect, useRef, useState } from 'react';
 
 import ThoughtLine from '@/components/react-bits/ThoughtLine/ThoughtLine';
 
+import {
+  joinText,
+  useVoiceSupported,
+} from '@/components/public/voice/use-voice-capture';
+
 import { ChatCardView } from './chat-cards';
+import { ChatVoiceBar } from './chat-voice';
+import './mato-orb.css';
 import { ChatMarkdown } from './chat-markdown';
 import { useChat, type UiMessage } from './use-chat';
 
@@ -56,6 +64,19 @@ export function ChatWidget() {
   const reduce = useReducedMotion();
   const chat = useChat();
 
+  // The page behind is blurred and should not scroll under the panel.
+  useEffect(() => {
+    if (!open) return;
+    const html = document.documentElement;
+    const { overflow, scrollbarGutter } = html.style;
+    html.style.overflow = 'hidden';
+    html.style.scrollbarGutter = 'stable';
+    return () => {
+      html.style.overflow = overflow;
+      html.style.scrollbarGutter = scrollbarGutter;
+    };
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
@@ -67,18 +88,59 @@ export function ChatWidget() {
     <>
       <AnimatePresence>
         {open ? (
+          <motion.div
+            key="backdrop"
+            aria-hidden
+            data-lenis-prevent
+            onClick={() => setOpen(false)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.2 } }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+            className="fixed inset-0 z-[69] bg-[color-mix(in_oklab,var(--ink)_18%,transparent)] backdrop-blur-[6px]"
+          />
+        ) : null}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {open ? (
           <motion.section
             key="panel"
+            data-lenis-prevent
             role="dialog"
+            aria-modal="true"
             aria-label="Chat with Mato"
             initial={
-              reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }
+              reduce
+                ? { opacity: 0 }
+                : { opacity: 0, y: 40, scale: 0.86, filter: 'blur(10px)' }
             }
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+            animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+            exit={
+              reduce
+                ? { opacity: 0 }
+                : {
+                    opacity: 0,
+                    y: 24,
+                    scale: 0.92,
+                    filter: 'blur(6px)',
+                    transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+                  }
+            }
+            transition={
+              reduce
+                ? { duration: 0.15 }
+                : {
+                    type: 'spring',
+                    stiffness: 380,
+                    damping: 32,
+                    mass: 0.9,
+                    filter: { duration: 0.25, ease: 'easeOut' },
+                    opacity: { duration: 0.2 },
+                  }
+            }
             style={{ transformOrigin: 'bottom right' }}
-            className="fixed inset-x-2 top-2 bottom-2 z-[70] flex flex-col overflow-hidden rounded-[22px] border border-border bg-background text-foreground shadow-[0_24px_80px_rgba(6,20,15,0.18)] sm:inset-x-auto sm:top-auto sm:right-6 sm:bottom-6 sm:h-[min(680px,calc(100dvh-48px))] sm:w-[420px]"
+            className="fixed inset-x-2 top-2 bottom-2 z-[70] flex flex-col overflow-hidden rounded-[22px] border border-border bg-background text-foreground shadow-[0_24px_80px_rgba(6,20,15,0.22)] sm:inset-x-auto sm:top-auto sm:right-6 sm:bottom-6 sm:h-[min(680px,calc(100dvh-48px))] sm:w-[420px]"
           >
             <PanelHeader
               onClose={() => setOpen(false)}
@@ -135,13 +197,15 @@ function PanelHeader({
   canReset: boolean;
 }) {
   return (
-    <header className="flex items-center gap-3 border-b border-border px-4 py-3">
+    <div className="flex items-center gap-3 border-b border-border px-4 py-3">
       <span className="relative">
         <MatoAvatar size="lg" />
         <span className="absolute right-0 bottom-0 size-2.5 rounded-full border-2 border-background bg-glow" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[15px] font-semibold leading-tight">Mato</p>
+        <p className="truncate text-[15px] font-semibold leading-tight text-foreground">
+          Mato
+        </p>
         <p className="mt-0.5 truncate text-[12px] text-muted-foreground">
           Softmato&apos;s AI assistant
         </p>
@@ -154,24 +218,37 @@ function PanelHeader({
       <IconButton label="Close" onClick={onClose}>
         <X className="size-[18px]" />
       </IconButton>
-    </header>
+    </div>
   );
 }
 
-/** Mato's mark: an "M" on the brand's deep green. */
-export function MatoAvatar({ size }: { size: 'sm' | 'md' | 'lg' }) {
-  const box =
-    size === 'sm'
-      ? 'size-6 text-[11px]'
-      : size === 'md'
-        ? 'size-8 text-[13px]'
-        : 'size-10 text-[15px]';
+/**
+ * Mato's face: a glass orb (generated in Google Flow, public/chat/mato.webp).
+ * While Mato is thinking it breathes and the light inside turns.
+ */
+export function MatoAvatar({
+  size,
+  thinking = false,
+}: {
+  size: 'sm' | 'md' | 'lg' | 'xl';
+  thinking?: boolean;
+}) {
+  const px = { sm: 24, md: 32, lg: 40, xl: 52 }[size];
   return (
     <span
       aria-hidden
-      className={`grid shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_30%_25%,var(--glow)_0%,var(--glow-deep)_55%,var(--ink)_100%)] font-semibold tracking-tight text-white ring-1 ring-white/10 ${box}`}
+      className="mato-orb"
+      style={{ '--orb-size': `${px}px` } as React.CSSProperties}
+      {...(thinking ? { 'data-thinking': '' } : {})}
     >
-      M
+      {/* eslint-disable-next-line @next/next/no-img-element -- tiny decorative image, sized by CSS */}
+      <img
+        src="/chat/mato.webp"
+        alt=""
+        width={px}
+        height={px}
+        draggable={false}
+      />
     </span>
   );
 }
@@ -276,7 +353,7 @@ function AssistantMessage({
   return (
     <div className="flex gap-2.5" {...(last ? { 'data-last-answer': '' } : {})}>
       <div className="pt-0.5">
-        <MatoAvatar size="sm" />
+        <MatoAvatar size="sm" thinking={Boolean(message.working)} />
       </div>
       <div className="min-w-0 flex-1 space-y-3">
         {showThought ? (
@@ -380,8 +457,8 @@ function Welcome({ onSend }: { onSend: (text: string) => void }) {
   return (
     <div className="flex h-full flex-col">
       <div className="pt-2">
-        <MatoAvatar size="md" />
-        <p className="mt-3.5 text-[21px] font-semibold leading-tight tracking-tight">
+        <MatoAvatar size="xl" />
+        <p className="mt-4 text-[21px] font-semibold leading-tight tracking-tight">
           Namaste, I&apos;m Mato.
         </p>
         <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
@@ -435,7 +512,11 @@ function Composer({
   autoFocus?: boolean;
 }) {
   const [text, setText] = useState('');
+  const [listening, setListening] = useState(false);
   const area = useRef<HTMLTextAreaElement>(null);
+  const halo = useRef<HTMLDivElement>(null);
+  const beforeVoice = useRef('');
+  const voiceSupported = useVoiceSupported();
 
   useEffect(() => {
     if (autoFocus && window.matchMedia('(min-width: 640px)').matches) {
@@ -457,6 +538,16 @@ function Composer({
     setText('');
   };
 
+  const startVoice = () => {
+    beforeVoice.current = text;
+    setListening(true);
+  };
+  const endVoice = (keep: boolean) => {
+    if (!keep) setText(beforeVoice.current);
+    setListening(false);
+    requestAnimationFrame(() => area.current?.focus());
+  };
+
   return (
     <div className="border-t border-border bg-background px-3 pt-3 pb-2.5">
       <form
@@ -464,12 +555,24 @@ function Composer({
           e.preventDefault();
           submit();
         }}
-        className="flex items-end gap-2 rounded-[18px] border border-border bg-card py-1.5 pr-1.5 pl-3.5 transition-colors focus-within:border-primary/50"
+        className={`relative flex items-end gap-1.5 rounded-[18px] border bg-card py-1.5 pr-1.5 pl-3.5 transition-colors ${
+          listening
+            ? 'border-glow/60'
+            : 'border-border focus-within:border-primary/50'
+        }`}
       >
+        {listening ? (
+          <div
+            ref={halo}
+            aria-hidden
+            className="pointer-events-none absolute -inset-px rounded-[18px] opacity-50 shadow-[0_0_0_4px_color-mix(in_oklab,var(--glow)_16%,transparent),0_10px_32px_-8px_color-mix(in_oklab,var(--glow)_55%,transparent)] transition-opacity duration-150"
+          />
+        ) : null}
         <textarea
           ref={area}
           rows={1}
           value={text}
+          readOnly={listening}
           maxLength={1500}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
@@ -482,11 +585,22 @@ function Composer({
               submit();
             }
           }}
-          placeholder="Message Mato…"
+          placeholder={listening ? 'Listening… speak now' : 'Message Mato…'}
           aria-label="Message"
-          className="max-h-[120px] min-h-[36px] flex-1 resize-none bg-transparent py-2 text-[14px] leading-snug outline-none placeholder:text-muted-foreground"
+          className="relative max-h-[120px] min-h-[36px] flex-1 resize-none bg-transparent py-2 text-[14px] leading-snug outline-none placeholder:text-muted-foreground"
         />
-        {busy ? (
+        {!listening && voiceSupported && !busy ? (
+          <button
+            type="button"
+            onClick={startVoice}
+            aria-label="Speak your message"
+            title="Speak your message"
+            className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-surface hover:text-primary"
+          >
+            <Mic className="size-[18px]" />
+          </button>
+        ) : null}
+        {listening ? null : busy ? (
           <button
             type="button"
             onClick={onStop}
@@ -506,10 +620,36 @@ function Composer({
           </button>
         )}
       </form>
-      <p className="mt-2 text-center text-[11px] text-muted-foreground">
-        AI answers can be wrong. The founders confirm anything important by
-        email.
-      </p>
+      <AnimatePresence initial={false}>
+        {listening ? (
+          <motion.div
+            key="voice"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+            className="overflow-hidden"
+          >
+            <ChatVoiceBar
+              glow={halo}
+              onText={(heard) => setText(joinText(beforeVoice.current, heard))}
+              onDone={() => endVoice(true)}
+              onCancel={() => endVoice(false)}
+            />
+          </motion.div>
+        ) : (
+          <motion.p
+            key="note"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="mt-2 text-center text-[11px] text-muted-foreground"
+          >
+            AI answers can be wrong. The founders confirm anything important by
+            email.
+          </motion.p>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

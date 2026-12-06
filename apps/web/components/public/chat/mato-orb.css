@@ -1,0 +1,57 @@
+/*
+ * Mato's face: the glass orb from public/chat/mato.webp. A soft green
+ * shadow sits it on the page; while Mato is thinking it breathes and the
+ * swirl inside slowly turns. Only transform animates.
+ */
+.mato-orb {
+  --orb-size: 32px;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--orb-size);
+  height: var(--orb-size);
+  border-radius: 50%;
+  filter: drop-shadow(
+    0 calc(var(--orb-size) * 0.1) calc(var(--orb-size) * 0.16)
+      color-mix(in oklab, var(--glow-deep) 40%, transparent)
+  );
+}
+
+.mato-orb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  user-select: none;
+}
+
+.mato-orb[data-thinking] {
+  animation: mato-orb-breathe 1.6s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+
+.mato-orb[data-thinking] img {
+  animation: mato-orb-spin 2.4s linear infinite;
+}
+
+@keyframes mato-orb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mato-orb-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mato-orb,
+  .mato-orb img {
+    animation: none !important;
+  }
+}

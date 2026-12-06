@@ -198,11 +198,13 @@ export function ChatWidget() {
             aria-label="Chat with Mato, Softmato's assistant"
             className="fixed right-4 bottom-4 z-[70] flex items-center gap-2 rounded-full bg-ink py-1.5 pr-4 pl-1.5 text-[13.5px] font-medium text-white shadow-[0_12px_32px_rgba(4,18,13,0.28)] transition-transform hover:-translate-y-0.5 sm:right-6 sm:bottom-6"
           >
-            <span className="relative">
+            {/* A flex box, so the orb sits on the pill's centre line rather than
+                on the text baseline (an inline box adds space under it). */}
+            <span className="relative flex">
               <MatoAvatar size="md" />
               <span className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full border-2 border-ink bg-glow" />
             </span>
-            Ask Mato
+            <span className="leading-none">Ask Mato</span>
           </motion.button>
         ) : null}
       </AnimatePresence>

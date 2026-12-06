@@ -1,199 +1,420 @@
 import { describe, it, expect } from 'vitest';
+
 import { retrieveContext } from '../lib/ai/retrieve-context';
 import { buildSystemPrompt } from '../lib/ai/system-prompt';
-import { executeTool, AI_TOOL_DEFINITIONS } from '../lib/ai/tools';
-import { getAvailableSlots, __resetStore } from '../lib/ai/leads-store';
-import { defaultAiProvider, SmartFallbackProvider } from '../lib/ai/provider';
+import {
+  AI_TOOL_DEFINITIONS,
+  executeTool,
+  saidYes,
+  type Catalog,
+  type ToolContext,
+} from '../lib/ai/tools';
+import { memoryStore, slotKeyFromSubject } from '../lib/ai/agent/store';
+import {
+  completeWithFailover,
+  providersFromEnv,
+  type LlmProvider,
+  type LlmRequest,
+  type LlmResponse,
+} from '../lib/ai/agent/llm';
+import {
+  runAgent,
+  cleanHistory,
+  stripRecords,
+  type AgentEvent,
+} from '../lib/ai/agent/run';
 
-describe('Softmato AI Assistant Core System', () => {
-  describe('Context Retrieval Engine', () => {
-    it('retrieves pricing context when asked about costs and pricing tiers', async () => {
-      const contexts = await retrieveContext(
-        'How much does custom website development cost?',
-      );
-      expect(contexts.length).toBeGreaterThan(0);
-      const pricingDoc = contexts.find((c) => c.filename === 'pricing.md');
-      expect(pricingDoc).toBeDefined();
-      expect(pricingDoc?.content).toContain('Pricing');
-    });
+const catalog: Catalog = {
+  async services() {
+    return [
+      { title: 'Web development', url: '/services/web', summary: 'Sites' },
+    ];
+  },
+  async products() {
+    return [];
+  },
+};
 
-    it('retrieves service context for tech stack inquiries', async () => {
-      const contexts = await retrieveContext(
-        'What services and mobile app features do you offer?',
-      );
-      expect(contexts.length).toBeGreaterThan(0);
-      const servicesDoc = contexts.find((c) => c.filename === 'services.md');
-      expect(servicesDoc).toBeDefined();
-      expect(servicesDoc?.content).toContain('Services');
-    });
+function context(): ToolContext & { store: ReturnType<typeof memoryStore> } {
+  return { store: memoryStore(), catalog };
+}
 
-    it('falls back gracefully to general company context for unknown terms', async () => {
-      const contexts = await retrieveContext('random unmapped queryxyz');
-      expect(contexts.length).toBeGreaterThan(0);
-      expect(contexts.some((c) => c.filename === 'company.md')).toBe(true);
-    });
+/** A model that plays back a script, one response per call. */
+function scripted(responses: Array<Partial<LlmResponse>>): LlmProvider & {
+  requests: LlmRequest[];
+} {
+  const requests: LlmRequest[] = [];
+  let i = 0;
+  return {
+    id: 'fake:model',
+    requests,
+    async complete(req) {
+      requests.push(structuredClone(req));
+      const next = responses[i] ?? { text: 'done' };
+      i += 1;
+      return { text: '', toolCalls: [], provider: 'fake:model', ...next };
+    },
+  };
+}
+
+const confirmedVisitor = {
+  name: 'Ram Thapa',
+  email: 'ram.thapa@softmato-test.invalid',
+  visitor_confirmed: true,
+};
+
+describe('knowledge retrieval', () => {
+  it('finds pricing notes for a cost question', async () => {
+    const found = await retrieveContext('How much does a website cost?');
+    expect(found.some((c) => c.filename === 'pricing.md')).toBe(true);
   });
 
-  describe('System Prompt Generator', () => {
-    it('formats system prompt with retrieved context blocks and strict rules', () => {
-      const mockContext = [
-        {
-          filename: 'company.md',
-          content: 'Softmato Technology Pvt Ltd overview',
-          score: 2,
-        },
-      ];
-      const prompt = buildSystemPrompt(mockContext);
-      expect(prompt).toContain('Alex');
-      expect(prompt).toContain('Knowledge (company.md)');
-      expect(prompt).toContain('Strict Human Rules');
-    });
+  it('falls back to the company overview for unknown terms', async () => {
+    const found = await retrieveContext('random unmapped queryxyz');
+    expect(found.some((c) => c.filename === 'company.md')).toBe(true);
+  });
+});
+
+describe('system prompt', () => {
+  it('carries today in Nepal time and the no-guessing rules', () => {
+    const prompt = buildSystemPrompt(new Date('2026-12-06T09:00:00Z'));
+    expect(prompt).toContain('2026-12-06');
+    expect(prompt).toContain('Never give a price');
+    expect(prompt).toContain('never claim to be a person');
+    expect(prompt).toContain('You are Mato');
+  });
+});
+
+describe('tools', () => {
+  it('registers every tool with an object schema', () => {
+    const names = AI_TOOL_DEFINITIONS.map((t) => t.name);
+    expect(names).toEqual(
+      expect.arrayContaining([
+        'search_knowledge',
+        'list_services',
+        'get_plans',
+        'list_products',
+        'get_available_slots',
+        'book_discovery_call',
+        'request_quote',
+        'message_team',
+      ]),
+    );
+    for (const t of AI_TOOL_DEFINITIONS) {
+      expect(t.parameters.type).toBe('object');
+    }
   });
 
-  describe('AI Tools & Function Calling', () => {
-    it('has valid tool definitions for LLM registration', () => {
-      expect(AI_TOOL_DEFINITIONS.length).toBe(4);
-      const toolNames = AI_TOOL_DEFINITIONS.map((t) => t.name);
-      expect(toolNames).toContain('get_available_meeting_slots');
-      expect(toolNames).toContain('book_meeting');
-      expect(toolNames).toContain('create_lead');
-      expect(toolNames).toContain('contact_human_team');
-    });
+  it('offers only future slots, each with a spoken label', async () => {
+    const res = await executeTool('get_available_slots', {}, context());
+    expect(res.ok).toBe(true);
+    const slots = res.data?.slots as Array<{ date: string; label: string }>;
+    expect(slots.length).toBeGreaterThan(0);
+    const today = new Date().toISOString().slice(0, 10);
+    for (const s of slots) {
+      expect(s.date >= today).toBe(true);
+      expect(s.label).toMatch(/\(\d{1,2} \w{3} \d{4}\)/);
+    }
+  });
 
-    it('offers only future slots, never a hardcoded past date', async () => {
-      const res = await executeTool('get_available_meeting_slots', {});
-      expect(res.success).toBe(true);
-      const data = res.data as Record<string, unknown>;
-      const slots = data.availableSlots as Array<{
-        date: string;
-        time: string;
-      }>;
+  it('filters slots to the afternoon', async () => {
+    const res = await executeTool(
+      'get_available_slots',
+      { part_of_day: 'afternoon' },
+      context(),
+    );
+    const slots = res.data?.slots as Array<{ time: string }>;
+    for (const s of slots) expect(s.time >= '12:00').toBe(true);
+  });
 
-      expect(Array.isArray(slots)).toBe(true);
-      expect(slots.length).toBeGreaterThan(0);
+  it('books an open slot and then treats it as taken', async () => {
+    const ctx = context();
+    const open = await executeTool('get_available_slots', {}, ctx);
+    const slot = (
+      open.data?.slots as Array<{ date: string; time: string }>
+    )[0]!;
 
-      const today = new Date().toISOString().slice(0, 10);
-      for (const slot of slots) {
-        expect(slot.date >= today).toBe(true);
-      }
-    });
-
-    /*
-     * This block sends no mail. It used to: with `.env.local` loaded by
-     * vitest.config.ts a live Resend key was present, so every run delivered a
-     * booking confirmation to the fixture address and a "[NEW BOOKING]" alert
-     * to the founders' inbox. `sendEmail` now refuses outright under a test
-     * runner; these cases assert on the returned record, which is the thing
-     * actually under test.
-     */
-    it('books a real offered slot and confirms it', async () => {
-      __resetStore();
-      const slot = getAvailableSlots()[0];
-      expect(slot).toBeDefined();
-
-      const res = await executeTool('book_meeting', {
-        name: 'Ram Thapa',
-        email: 'ram.thapa@softmato-test.invalid',
-        date: slot!.date,
-        time: slot!.time,
-        details: 'Initial project discussion',
-      });
-
-      expect(res.success).toBe(true);
-      const data = res.data as Record<string, unknown>;
-      expect(data.status).toBe('CONFIRMED');
-      expect(data.bookingId).toBeDefined();
-      expect(data.date).toBe(slot!.date);
-      // Email is suppressed under test, and the tool reports that honestly.
-      expect(data.clientNotified).toBe(false);
-    });
-
-    it('refuses a slot that is not on offer instead of confirming it', async () => {
-      __resetStore();
-      const res = await executeTool('book_meeting', {
-        name: 'Ram Thapa',
-        email: 'ram.thapa@softmato-test.invalid',
-        date: '2020-01-01',
-        time: '14:00 NPT',
-      });
-      expect(res.success).toBe(false);
-      expect(res.error).toContain('not one of our open slots');
-    });
-
-    it('refuses to double-book a slot it has already given away', async () => {
-      __resetStore();
-      const slot = getAvailableSlots()[0]!;
-      const args = {
-        name: 'Ram Thapa',
-        email: 'ram.thapa@softmato-test.invalid',
+    const booked = await executeTool(
+      'book_discovery_call',
+      {
+        ...confirmedVisitor,
         date: slot.date,
         time: slot.time,
-      };
+        topic: 'A shop website',
+      },
+      ctx,
+    );
+    expect(booked.ok).toBe(true);
+    expect(booked.data?.reference).toBe('SM-1');
+    expect(ctx.store.saved[0]?.subject).toContain(slot.date);
+    expect(slotKeyFromSubject(ctx.store.saved[0]!.subject)).toBe(
+      `${slot.date} ${slot.time.slice(0, 5)}`,
+    );
 
-      expect((await executeTool('book_meeting', args)).success).toBe(true);
-      const second = await executeTool('book_meeting', {
-        ...args,
-        name: 'Sita Gurung',
+    const again = await executeTool(
+      'book_discovery_call',
+      {
+        ...confirmedVisitor,
         email: 'sita@softmato-test.invalid',
-      });
+        date: slot.date,
+        time: slot.time,
+        topic: 'Second try',
+      },
+      ctx,
+    );
+    expect(again.ok).toBe(false);
+    expect(again.error).toContain('not open');
 
-      expect(second.success).toBe(false);
-      expect(second.error).toContain('just been taken');
-    });
-
-    it('rejects a malformed date rather than accepting any 8-character string', async () => {
-      const res = await executeTool('book_meeting', {
-        name: 'Ram Thapa',
-        email: 'ram.thapa@softmato-test.invalid',
-        date: 'aaaaaaaa',
-        time: '14:00',
-      });
-      expect(res.success).toBe(false);
-    });
-
-    it('fails tool execution when required input is invalid', async () => {
-      const res = await executeTool('book_meeting', {
-        name: 'J',
-        email: 'invalid-email',
-      });
-      expect(res.success).toBe(false);
-      expect(res.error).toBeDefined();
-    });
-
-    it('executes create_lead tool successfully', async () => {
-      const res = await executeTool('create_lead', {
-        name: 'Alex Smith',
-        email: 'alex@company.com',
-        company: 'TechCorp',
-        requirements: 'Need custom SaaS web application and mobile app',
-      });
-      expect(res.success).toBe(true);
-      const data = res.data as Record<string, unknown>;
-      expect(data.status).toBe('RECEIVED');
-      expect(data.leadId).toBeDefined();
-    });
+    const after = await executeTool('get_available_slots', {}, ctx);
+    const keys = (
+      after.data?.slots as Array<{ date: string; time: string }>
+    ).map((s) => `${s.date} ${s.time}`);
+    expect(keys).not.toContain(`${slot.date} ${slot.time}`);
   });
 
-  describe('AI Provider Abstraction', () => {
-    it('uses fallback provider seamlessly when external keys are missing', async () => {
-      const fallback = new SmartFallbackProvider();
-      const response = await fallback.chat({
-        messages: [{ role: 'user', content: 'Tell me about Softmato' }],
-        systemPrompt: 'Test system prompt',
-      });
-      expect(response.message).toBeDefined();
-      expect(response.providerName).toBe('Softmato Local Engine');
-    });
+  it('refuses a slot that was never offered and suggests open ones', async () => {
+    const res = await executeTool(
+      'book_discovery_call',
+      {
+        ...confirmedVisitor,
+        date: '2020-01-01',
+        time: '14:00 NPT',
+        topic: 'x y z',
+      },
+      context(),
+    );
+    expect(res.ok).toBe(false);
+    expect(Array.isArray(res.data?.slots)).toBe(true);
+  });
 
-    it('resilient provider executes chat without throwing', async () => {
-      const response = await defaultAiProvider.chat({
-        messages: [
-          { role: 'user', content: 'What are your available meeting slots?' },
-        ],
-        systemPrompt: 'Test prompt',
-      });
-      expect(response.message).toBeDefined();
-      expect(response.finishReason).toBeDefined();
-    }, 15000);
+  it('will not save anything the visitor has not confirmed', async () => {
+    const ctx = context();
+    const res = await executeTool(
+      'message_team',
+      {
+        ...confirmedVisitor,
+        visitor_confirmed: false,
+        message: 'Call me please',
+      },
+      ctx,
+    );
+    expect(res.ok).toBe(false);
+    expect(res.error).toContain('confirm');
+    expect(ctx.store.saved).toHaveLength(0);
+  });
+
+  it('rejects a bad email with a message the model can act on', async () => {
+    const res = await executeTool(
+      'request_quote',
+      {
+        ...confirmedVisitor,
+        email: 'not-an-email',
+        project_type: 'website',
+        description: 'A website for my momo shop with an online menu',
+      },
+      context(),
+    );
+    expect(res.ok).toBe(false);
+    expect(res.error).toContain('email');
+  });
+
+  it('saves a quote request with the project details', async () => {
+    const ctx = context();
+    const res = await executeTool(
+      'request_quote',
+      {
+        ...confirmedVisitor,
+        project_type: 'website_and_app',
+        plan: 'advanced',
+        company: 'Thapa Momo',
+        description: 'Online ordering for three momo outlets in Lalitpur',
+        timeline: 'Before Dashain',
+      },
+      ctx,
+    );
+    expect(res.ok).toBe(true);
+    const saved = ctx.store.saved[0]!;
+    expect(saved.subject).toBe('Quote request: Website and app for Thapa Momo');
+    expect(saved.message).toContain('Timeline: Before Dashain');
+  });
+
+  it('stops writes when the rate budget is spent', async () => {
+    const ctx = { ...context(), allowWrite: () => false };
+    const res = await executeTool(
+      'message_team',
+      { ...confirmedVisitor, message: 'Hello there team' },
+      ctx,
+    );
+    expect(res.ok).toBe(false);
+    expect(ctx.store.saved).toHaveLength(0);
+  });
+
+  it('returns plans without prices', async () => {
+    const res = await executeTool('get_plans', {}, context());
+    const plans = res.data?.plans as Array<{ name: string; website: string[] }>;
+    expect(plans.map((p) => p.name)).toEqual(['Static', 'Advanced', 'Custom']);
+    expect(JSON.stringify(plans)).not.toMatch(/Rs\.?|NPR|\$/);
+    expect(JSON.stringify(plans)).not.toContain('](');
+  });
+
+  it('needs a clear yes in the latest message before booking', async () => {
+    const ctx = {
+      ...context(),
+      lastUserMessage: 'Sita, sita@example.com, momo shop site',
+    };
+    const open = await executeTool('get_available_slots', {}, ctx);
+    const slot = (
+      open.data?.slots as Array<{ date: string; time: string }>
+    )[0]!;
+    const args = {
+      ...confirmedVisitor,
+      date: slot.date,
+      time: slot.time,
+      topic: 'Momo shop',
+    };
+
+    const early = await executeTool('book_discovery_call', args, ctx);
+    expect(early.ok).toBe(false);
+    expect(ctx.store.saved).toHaveLength(0);
+
+    const later = await executeTool('book_discovery_call', args, {
+      ...ctx,
+      lastUserMessage: 'yes please',
+    });
+    expect(later.ok).toBe(true);
+  });
+
+  it('books only one upcoming call per email', async () => {
+    const ctx = context();
+    const open = await executeTool('get_available_slots', {}, ctx);
+    const [a, b] = open.data?.slots as Array<{ date: string; time: string }>;
+    const first = await executeTool(
+      'book_discovery_call',
+      { ...confirmedVisitor, date: a!.date, time: a!.time, topic: 'Momo shop' },
+      ctx,
+    );
+    const second = await executeTool(
+      'book_discovery_call',
+      { ...confirmedVisitor, date: b!.date, time: b!.time, topic: 'Momo shop' },
+      ctx,
+    );
+    expect(first.ok).toBe(true);
+    expect(second.ok).toBe(false);
+    expect(second.error).toContain('already has a call booked');
+  });
+
+  it('reads yes and no the way a visitor writes them', () => {
+    for (const yes of [
+      'yes',
+      'Yes, book it',
+      'ok',
+      'haan',
+      'ho, thik cha',
+      'sure go ahead',
+    ])
+      expect(saidYes(yes)).toBe(true);
+    for (const no of ['no', 'wait, change the time', 'Sita, sita@x.com', 'hmm'])
+      expect(saidYes(no)).toBe(false);
+  });
+
+  it('handles junk arguments without throwing', async () => {
+    const res = await executeTool('book_discovery_call', '{oops', context());
+    expect(res.ok).toBe(false);
+  });
+});
+
+describe('agent loop', () => {
+  it('feeds tool results back to the model before it answers', async () => {
+    const model = scripted([
+      { toolCalls: [{ id: 'x', name: 'list_services', arguments: '{}' }] },
+      { text: 'We build websites. Want to see the plans?' },
+    ]);
+    const events: AgentEvent[] = [];
+    await runAgent(
+      [{ role: 'user', content: 'What do you do?' }],
+      context(),
+      [model],
+      (e) => events.push(e),
+    );
+
+    expect(events.map((e) => e.type)).toEqual([
+      'step',
+      'tool_result',
+      'text',
+      'done',
+    ]);
+    const second = model.requests[1]!;
+    const toolMessage = second.messages.find((m) => m.role === 'tool');
+    expect(
+      toolMessage && 'content' in toolMessage && toolMessage.content,
+    ).toContain('Web development');
+  });
+
+  it('stops after a bounded number of tool rounds', async () => {
+    const loop = Array.from({ length: 10 }, () => ({
+      toolCalls: [{ id: 'x', name: 'get_plans', arguments: '{}' }],
+    }));
+    const model = scripted(loop);
+    const events: AgentEvent[] = [];
+    await runAgent(
+      [{ role: 'user', content: 'plans?' }],
+      context(),
+      [model],
+      (e) => events.push(e),
+    );
+    expect(model.requests.length).toBeLessThanOrEqual(6);
+    expect(events.at(-1)?.type).toBe('done');
+  });
+
+  it('moves on to the next provider when one fails', async () => {
+    const broken: LlmProvider = {
+      id: 'broken',
+      async complete() {
+        throw new Error('429 quota');
+      },
+    };
+    const working = scripted([{ text: 'hello' }]);
+    const res = await completeWithFailover([broken, working], {
+      messages: [{ role: 'user', content: 'hi' }],
+    });
+    expect(res.text).toBe('hello');
+  });
+
+  it('removes tool records the model copies into its reply', () => {
+    expect(
+      stripRecords(
+        'All set. [Booked SM-5 for Mon 7 Dec, 10:00 am]\n\n[Message sent to the team, SM-6, a@b.co]',
+      ),
+    ).toBe('All set.');
+  });
+
+  it('drops leading assistant turns and caps message length', () => {
+    const history = cleanHistory([
+      { role: 'assistant', content: 'Welcome!' },
+      { role: 'user', content: 'x'.repeat(5000) },
+    ]);
+    expect(history[0]?.role).toBe('user');
+    expect((history[0] as { content: string }).content.length).toBe(1500);
+  });
+
+  it('builds providers only for keys that are set, in order', () => {
+    const providers = providersFromEnv({
+      GROQ_API_KEY: 'g',
+      GEMINI_API_KEY: 'k',
+      GEMINI_MODEL_NAME: 'gemini-2.5-flash',
+    });
+    expect(providers.map((p) => p.id)).toEqual([
+      'gemini:gemini-2.5-flash',
+      'gemini:gemini-flash-latest',
+      'gemini:gemini-flash-lite-latest',
+      'groq:llama-3.3-70b-versatile',
+    ]);
+    expect(
+      providersFromEnv({
+        GROQ_API_KEY: 'g',
+        GEMINI_API_KEY: 'k',
+        AI_PROVIDER_ORDER: 'groq',
+      }).map((p) => p.id),
+    ).toEqual(['groq:llama-3.3-70b-versatile']);
   });
 });

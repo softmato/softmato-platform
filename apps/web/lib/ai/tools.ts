@@ -1,307 +1,712 @@
-import { z } from 'zod';
-import type { ToolDefinition, ToolExecutionResult } from './types';
-
 /**
- * 1. AI Tool Definitions JSON Schema for LLM function calling
+ * The things the website assistant can actually do.
+ *
+ * Each tool has a JSON schema the model sees, a zod schema the server checks
+ * the model's arguments against, and an executor. A tool never trusts the
+ * model: dates must be real open slots, emails must be emails, and anything
+ * that saves or sends needs the visitor to have said yes first.
+ *
+ * Results go two places. The model reads them to write its answer, and the
+ * chat widget reads them to draw cards (slot picker, plan cards, booking
+ * confirmation), so `data` is kept plain and small.
  */
-export const AI_TOOL_DEFINITIONS: ToolDefinition[] = [
-  {
-    name: 'get_available_meeting_slots',
-    description:
-      'Retrieves upcoming available meeting slots for client discovery and architecture calls with Softmato engineers.',
-    parameters: {
-      type: 'object',
-      properties: {},
-    },
+
+import { z } from 'zod';
+
+import { TIERS } from '@/lib/plans/tiers';
+import { UPCOMING_PRODUCTS } from '@/lib/products/upcoming';
+
+import type { LlmTool } from './agent/llm';
+import { BOOKING_PREFIX, slotKey, type EnquiryStore } from './agent/store';
+import { speakSlot } from './format-reply';
+import { retrieveContext } from './retrieve-context';
+import { generateSlots, isOfferedSlot } from './slots';
+
+export interface CatalogItem {
+  title: string;
+  url: string;
+  summary: string;
+  status?: string;
+}
+
+export interface Catalog {
+  services(): Promise<CatalogItem[]>;
+  products(): Promise<CatalogItem[]>;
+}
+
+export interface ToolContext {
+  store: EnquiryStore;
+  catalog: Catalog;
+  now?: Date;
+  /** Budget check for tools that save or send. False means slow down. */
+  allowWrite?: () => boolean;
+  ipHash?: string | null;
+  userAgent?: string | null;
+  /**
+   * The visitor's latest message. Tools that save or send check it for a
+   * clear yes, so the model cannot book or send on its own say-so.
+   */
+  lastUserMessage?: string;
+}
+
+export interface ToolResult {
+  tool: string;
+  ok: boolean;
+  data?: Record<string, unknown>;
+  error?: string;
+}
+
+/* ------------------------------------------------------------------------ */
+/* Definitions the model sees                                               */
+/* ------------------------------------------------------------------------ */
+
+const contactFields = {
+  name: { type: 'string', description: "The visitor's name, as they gave it." },
+  email: {
+    type: 'string',
+    description: "The visitor's email address, as they typed it.",
   },
-  {
-    name: 'book_meeting',
+  phone: {
+    type: 'string',
+    description: 'Phone or WhatsApp number, only if the visitor gave one.',
+  },
+  visitor_confirmed: {
+    type: 'boolean',
     description:
-      'Books a discovery meeting with the Softmato team. Requires client name, email, date, time slot, and project details.',
+      'True only if you showed the visitor a short summary of what you are about to send and they clearly said yes.',
+  },
+};
+
+export const AI_TOOL_DEFINITIONS: LlmTool[] = [
+  {
+    name: 'search_knowledge',
+    description:
+      "Search Softmato's own notes: company, founders, how projects run, process, policies, payments, hosting, support, FAQ. Use it before answering any factual question about Softmato you are not sure of.",
     parameters: {
       type: 'object',
       properties: {
-        name: { type: 'string', description: 'Full name of the client' },
-        email: {
+        query: {
           type: 'string',
-          description: 'Valid email address of the client',
+          description: 'What to look up, in a few words.',
         },
+      },
+      required: ['query'],
+    },
+  },
+  {
+    name: 'list_services',
+    description:
+      'The services Softmato offers right now, with a link to each service page.',
+    parameters: { type: 'object', properties: {} },
+  },
+  {
+    name: 'get_plans',
+    description:
+      'The three plans (Static, Advanced, Custom) and what each includes for a website and for a mobile app. Use for any question about pricing, packages or which plan fits. Plans have no fixed prices.',
+    parameters: { type: 'object', properties: {} },
+  },
+  {
+    name: 'list_products',
+    description:
+      "Softmato's own products (live and in development), with links.",
+    parameters: { type: 'object', properties: {} },
+  },
+  {
+    name: 'get_available_slots',
+    description:
+      'Open 15-minute discovery call times with the founders, in Nepal time. Always call this before offering or booking a time.',
+    parameters: {
+      type: 'object',
+      properties: {
         date: {
           type: 'string',
-          description: 'Meeting date in YYYY-MM-DD format (e.g., 2026-09-02)',
-        },
-        time: {
-          type: 'string',
-          description: 'Selected time slot (e.g., "14:00 NPT" or "10:00 NPT")',
-        },
-        details: {
-          type: 'string',
           description:
-            'Brief description of project requirements or discussion topics',
+            'Only this day, as YYYY-MM-DD. Leave out to get the next open times.',
+        },
+        part_of_day: {
+          type: 'string',
+          enum: ['morning', 'afternoon'],
+          description: 'Only morning or only afternoon times.',
+        },
+        purpose: {
+          type: 'string',
+          enum: ['show', 'check'],
+          description:
+            '"show" (default) draws a time picker for the visitor. Use "check" to quietly confirm a time the visitor already picked is still open.',
         },
       },
-      required: ['name', 'email', 'date', 'time'],
     },
   },
   {
-    name: 'create_lead',
+    name: 'book_discovery_call',
     description:
-      'Registers a project lead or business inquiry for a custom project quote or technical proposal.',
+      'Book a 15-minute discovery call in one of the open slots. Needs name, email, the slot (date + time exactly as get_available_slots returned it) and what they want to talk about. Confirm with the visitor first.',
     parameters: {
       type: 'object',
       properties: {
-        name: { type: 'string', description: 'Client name' },
-        email: { type: 'string', description: 'Client email' },
-        company: {
-          type: 'string',
-          description: 'Company name or organization (optional)',
-        },
-        requirements: {
+        ...contactFields,
+        date: { type: 'string', description: 'Slot date, YYYY-MM-DD.' },
+        time: { type: 'string', description: 'Slot time, e.g. "14:00 NPT".' },
+        topic: {
           type: 'string',
           description:
-            'Detailed summary of project requirements, timeline, or goal',
+            'What the visitor wants to talk about, in a sentence or two.',
         },
       },
-      required: ['name', 'email', 'requirements'],
+      required: ['name', 'email', 'date', 'time', 'topic', 'visitor_confirmed'],
     },
   },
   {
-    name: 'contact_human_team',
+    name: 'request_quote',
     description:
-      'Hands off an inquiry or support request directly to the Softmato human team.',
+      "Send the visitor's project to the founders so they can reply with a quote. Gather the project details in conversation first, then confirm with the visitor.",
     parameters: {
       type: 'object',
       properties: {
-        name: { type: 'string', description: 'Name of the contact person' },
-        email: { type: 'string', description: 'Email of the contact person' },
+        ...contactFields,
+        company: { type: 'string', description: 'Business name, if given.' },
+        project_type: {
+          type: 'string',
+          enum: [
+            'website',
+            'mobile_app',
+            'website_and_app',
+            'custom_software',
+            'design',
+            'seo_marketing',
+            'other',
+          ],
+          description: 'What kind of project it is.',
+        },
+        plan: {
+          type: 'string',
+          enum: ['static', 'advanced', 'custom', 'not_sure'],
+          description: 'Which plan seems to fit, if discussed.',
+        },
+        description: {
+          type: 'string',
+          description:
+            "The project in the visitor's own terms: what it should do, who uses it, must-have features.",
+        },
+        budget: {
+          type: 'string',
+          description: 'Budget, only if they gave one.',
+        },
+        timeline: {
+          type: 'string',
+          description: 'When they need it, only if they said.',
+        },
+      },
+      required: [
+        'name',
+        'email',
+        'project_type',
+        'description',
+        'visitor_confirmed',
+      ],
+    },
+  },
+  {
+    name: 'message_team',
+    description:
+      'Pass a message to the founders when the visitor wants a person, has a question you cannot answer, or needs support. Confirm with the visitor first.',
+    parameters: {
+      type: 'object',
+      properties: {
+        ...contactFields,
         message: {
           type: 'string',
-          description: 'Support message or question for the team',
+          description:
+            'The message for the team, with enough context to reply.',
         },
       },
-      required: ['name', 'email', 'message'],
+      required: ['name', 'email', 'message', 'visitor_confirmed'],
     },
   },
 ];
 
-import {
-  getAvailableSlots,
-  recordBooking,
-  recordLead,
-  recordSupportRequest,
-} from './leads-store';
-import { sendEmail } from '@/lib/email/send';
-import { env } from '@/lib/env';
-import {
-  bookingClientEmail,
-  bookingOwnerEmail,
-} from '@/lib/email/templates/booking-confirmation';
+/* ------------------------------------------------------------------------ */
+/* Argument checks                                                          */
+/* ------------------------------------------------------------------------ */
 
-/**
- * Zod Schemas for Server-side Tool Input Validation
- */
-/**
- * `date` was previously `z.string().min(8)`, which accepts "aaaaaaaa" and
- * every date in the past. A booking is a promise to be somewhere at a time,
- * so the shape of the string is the least of what has to be true about it.
- */
-const bookMeetingSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Invalid email address'),
-  phone: z.string().optional(),
-  date: z
+const optionalText = z
+  .string()
+  .trim()
+  .optional()
+  .transform((v) => (v ? v : undefined));
+
+const contactSchema = z.object({
+  name: z.string().trim().min(2, 'Ask the visitor for their name.'),
+  email: z
     .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be YYYY-MM-DD')
-    .refine(
-      (d) => !Number.isNaN(Date.parse(d)),
-      'Date is not a real calendar date',
-    ),
-  time: z.string().regex(/^\d{1,2}:\d{2}/, 'Time must be HH:MM'),
-  details: z.string().optional(),
+    .trim()
+    .email('That email does not look right. Ask the visitor to check it.'),
+  phone: optionalText,
+  visitor_confirmed: z.literal(true, {
+    errorMap: () => ({
+      message:
+        'Not sent. Show the visitor a short summary and ask them to confirm first.',
+    }),
+  }),
 });
 
-const createLeadSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Invalid email address'),
-  phone: z.string().optional(),
-  company: z.string().optional(),
-  requirements: z.string().min(5, 'Requirements description must be provided'),
+const bookSchema = contactSchema.extend({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be YYYY-MM-DD.'),
+  time: z.string().trim().min(4),
+  topic: z.string().trim().min(3, 'Ask what they want to talk about.'),
 });
 
-const contactHumanSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Invalid email address'),
-  phone: z.string().optional(),
-  message: z.string().min(5, 'Message must be at least 5 characters'),
+const quoteSchema = contactSchema.extend({
+  company: optionalText,
+  project_type: z.string().trim().min(2),
+  plan: optionalText,
+  description: z
+    .string()
+    .trim()
+    .min(15, 'Ask a little more about the project before sending it.'),
+  budget: optionalText,
+  timeline: optionalText,
 });
 
-/**
- * Server-side Tool Executors
- */
+const messageSchema = contactSchema.extend({
+  message: z.string().trim().min(5),
+});
+
+/* ------------------------------------------------------------------------ */
+/* Executors                                                                */
+/* ------------------------------------------------------------------------ */
+
+const WRITE_TOOLS = new Set([
+  'book_discovery_call',
+  'request_quote',
+  'message_team',
+]);
+
 export async function executeTool(
-  toolName: string,
-  rawArgs: Record<string, unknown> | string,
-): Promise<ToolExecutionResult> {
-  let argsObj: Record<string, unknown> = {};
-  if (typeof rawArgs === 'string') {
-    try {
-      argsObj = JSON.parse(rawArgs);
-    } catch {
-      return {
-        toolName,
-        success: false,
-        error: 'Invalid JSON arguments provided',
-      };
-    }
-  } else {
-    argsObj = rawArgs;
+  tool: string,
+  rawArgs: string | Record<string, unknown>,
+  ctx: ToolContext,
+): Promise<ToolResult> {
+  let args: Record<string, unknown>;
+  try {
+    args =
+      typeof rawArgs === 'string'
+        ? ((rawArgs.trim() ? JSON.parse(rawArgs) : {}) as Record<
+            string,
+            unknown
+          >)
+        : rawArgs;
+  } catch {
+    return { tool, ok: false, error: 'The arguments were not valid JSON.' };
+  }
+
+  if (
+    WRITE_TOOLS.has(tool) &&
+    ctx.lastUserMessage !== undefined &&
+    !saidYes(ctx.lastUserMessage)
+  ) {
+    return {
+      tool,
+      ok: false,
+      error:
+        'Not done yet. Show the visitor a one-line summary of what you will send or book, ask them to confirm, and wait for their yes.',
+    };
+  }
+
+  if (WRITE_TOOLS.has(tool) && ctx.allowWrite && !ctx.allowWrite()) {
+    return {
+      tool,
+      ok: false,
+      error:
+        'Too many requests from this visitor in a short time. Tell them to use the contact page at /contact instead.',
+    };
   }
 
   try {
-    switch (toolName) {
-      case 'get_available_meeting_slots': {
-        const slots = getAvailableSlots();
+    switch (tool) {
+      case 'search_knowledge':
+        return await searchKnowledge(args);
+      case 'list_services':
         return {
-          toolName,
-          success: true,
-          data: {
-            availableSlots: slots,
-            timezone: 'Nepal Standard Time (NPT, UTC+5:45)',
-            message: `Found ${slots.length} available discovery meeting slots.`,
-          },
+          tool,
+          ok: true,
+          data: { services: await ctx.catalog.services() },
         };
-      }
-
-      case 'book_meeting': {
-        const parsed = bookMeetingSchema.parse(argsObj);
-
-        const outcome = recordBooking({
-          name: parsed.name,
-          email: parsed.email,
-          date: parsed.date,
-          time: parsed.time,
-          ...(parsed.phone ? { phone: parsed.phone } : {}),
-          ...(parsed.details ? { details: parsed.details } : {}),
-        });
-
-        // A slot we cannot honour is a failure, not a confirmation. Returning
-        // success here is what let the assistant double-book, and what mailed
-        // confirmations for times nobody was ever free.
-        if (!outcome.ok || !outcome.record) {
-          const available = getAvailableSlots().slice(0, 4);
-          return {
-            toolName,
-            success: false,
-            error:
-              outcome.failure === 'ALREADY_TAKEN'
-                ? `That slot has just been taken. Still open: ${available
-                    .map((s) => `${s.date} ${s.time}`)
-                    .join(', ')}`
-                : `${parsed.date} at ${parsed.time} is not one of our open slots. Currently open: ${available
-                    .map((s) => `${s.date} ${s.time}`)
-                    .join(', ')}`,
-          };
-        }
-
-        const record = outcome.record;
-
-        // Email must never decide whether a booking stands — the slot is
-        // already held. But the visitor is told what actually happened rather
-        // than a blanket "invitation dispatched" that was true only sometimes.
-        let clientNotified = false;
-        try {
-          const clientResult = await sendEmail({
-            to: parsed.email,
-            template: bookingClientEmail(record),
-          });
-          clientNotified = clientResult.sent;
-
-          // COMPANY_EMAIL is currently unset in deployment, so the shipped
-          // default is what actually carries founder alerts today. Set
-          // COMPANY_EMAIL to route them elsewhere.
-          if (!env.COMPANY_EMAIL) {
-            console.warn(
-              '[book_meeting] COMPANY_EMAIL unset — alerting the default address',
-            );
-          }
-          await sendEmail({
-            to: env.COMPANY_EMAIL || 'admin@softmato.com',
-            template: bookingOwnerEmail(record),
-          });
-        } catch (emailErr) {
-          console.warn('[book_meeting] Email dispatch failed:', emailErr);
-        }
-
+      case 'list_products':
         return {
-          toolName,
-          success: true,
-          data: {
-            bookingId: record.bookingId,
-            status: 'CONFIRMED',
-            client: parsed.name,
-            email: parsed.email,
-            date: parsed.date,
-            time: parsed.time,
-            clientNotified,
-            message: clientNotified
-              ? `Meeting booked. Reference ${record.bookingId}. Confirmation sent to ${parsed.email}.`
-              : `Meeting booked. Reference ${record.bookingId}. Please note the reference — we could not send the confirmation email.`,
-          },
+          tool,
+          ok: true,
+          data: { products: await ctx.catalog.products() },
         };
-      }
-
-      case 'create_lead': {
-        const parsed = createLeadSchema.parse(argsObj);
-        const record = recordLead({
-          name: parsed.name,
-          email: parsed.email,
-          requirements: parsed.requirements,
-          ...(parsed.phone ? { phone: parsed.phone } : {}),
-          ...(parsed.company ? { company: parsed.company } : {}),
-        });
-
-        return {
-          toolName,
-          success: true,
-          data: {
-            leadId: record.leadId,
-            status: 'RECEIVED',
-            name: parsed.name,
-            email: parsed.email,
-            ...(parsed.company ? { company: parsed.company } : {}),
-            message: `Lead registered under reference ${record.leadId}. A Softmato solutions engineer will review your project requirements and follow up within 24 hours.`,
-          },
-        };
-      }
-
-      case 'contact_human_team': {
-        const parsed = contactHumanSchema.parse(argsObj);
-        const record = recordSupportRequest({
-          name: parsed.name,
-          email: parsed.email,
-          message: parsed.message,
-          ...(parsed.phone ? { phone: parsed.phone } : {}),
-        });
-
-        return {
-          toolName,
-          success: true,
-          data: {
-            requestId: record.requestId,
-            status: 'HANDED_OFF',
-            contactName: parsed.name,
-            email: parsed.email,
-            message: `Support inquiry ${record.requestId} submitted to Softmato leadership and technical team. We will respond to ${parsed.email} shortly.`,
-          },
-        };
-      }
-
+      case 'get_plans':
+        return getPlans();
+      case 'get_available_slots':
+        return await getSlots(args, ctx);
+      case 'book_discovery_call':
+        return await bookCall(args, ctx);
+      case 'request_quote':
+        return await requestQuote(args, ctx);
+      case 'message_team':
+        return await messageTeam(args, ctx);
       default:
-        return { toolName, success: false, error: `Unknown tool: ${toolName}` };
+        return { tool, ok: false, error: `There is no tool called ${tool}.` };
     }
   } catch (err) {
-    const errorMsg =
-      err instanceof Error ? err.message : 'Tool execution error';
-    return { toolName, success: false, error: errorMsg };
+    if (err instanceof z.ZodError) {
+      return {
+        tool,
+        ok: false,
+        error: err.issues.map((i) => i.message).join(' '),
+      };
+    }
+    console.error(`[ai] tool ${tool} failed:`, err);
+    return {
+      tool,
+      ok: false,
+      error:
+        'Something went wrong on our side. Apologise and suggest the contact page at /contact.',
+    };
   }
+}
+
+/**
+ * Did the visitor's latest message agree to go ahead? Deliberately simple:
+ * a clear yes in English or romanised Nepali, and no "no" or "wait" at the
+ * start.
+ */
+export function saidYes(message: string): boolean {
+  const text = message.trim().toLowerCase();
+  if (/^(no|nope|nah|not|don'?t|wait|hold on|change|cancel)\b/.test(text)) {
+    return false;
+  }
+  return /\b(yes|yeah|yep|yup|ya|ok|okay|okk?|sure|confirm(ed)?|go ahead|book it|send it|do it|please do|correct|sounds good|perfect|that'?s right|haan|ho|hajur|huncha|thik cha|thikcha)\b/.test(
+    text,
+  );
+}
+
+async function searchKnowledge(
+  args: Record<string, unknown>,
+): Promise<ToolResult> {
+  const query = String(args.query ?? '').trim();
+  const found = await retrieveContext(query, 4);
+  return {
+    tool: 'search_knowledge',
+    ok: true,
+    data: {
+      results: found.map((c) => ({ source: c.filename, text: c.content })),
+    },
+  };
+}
+
+function getPlans(): ToolResult {
+  return {
+    tool: 'get_plans',
+    ok: true,
+    data: {
+      note: 'Each plan includes everything in the one before it. There are no fixed prices: the founders quote after they understand the project. Full details at /plans.',
+      plans: TIERS.map((t) => ({
+        id: t.id,
+        name: t.name,
+        tagline: t.tagline,
+        website: t.web.map(stripLinks),
+        app: t.app.map(stripLinks),
+        ...(t.both ? { both: t.both.map(stripLinks) } : {}),
+      })),
+      url: '/plans',
+    },
+  };
+}
+
+/** `Your own [client portal](/client-portal)` → `Your own client portal`. */
+function stripLinks(line: string): string {
+  return line.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+}
+
+async function openSlots(ctx: ToolContext) {
+  const taken = await ctx.store.takenSlots();
+  return generateSlots(ctx.now ?? new Date()).filter(
+    (s) => !taken.has(slotKey(s.date, s.time)),
+  );
+}
+
+async function getSlots(
+  args: Record<string, unknown>,
+  ctx: ToolContext,
+): Promise<ToolResult> {
+  let slots = await openSlots(ctx);
+  const date = typeof args.date === 'string' ? args.date : undefined;
+  const part = typeof args.part_of_day === 'string' ? args.part_of_day : '';
+
+  if (date) slots = slots.filter((s) => s.date === date);
+  if (part === 'morning') slots = slots.filter((s) => s.time < '12:00');
+  if (part === 'afternoon') slots = slots.filter((s) => s.time >= '12:00');
+
+  const shown = slots.slice(0, 8).map((s) => ({
+    date: s.date,
+    time: s.time,
+    label: speakSlot(s.date, s.time),
+  }));
+
+  return {
+    tool: 'get_available_slots',
+    ok: true,
+    data: {
+      purpose: args.purpose === 'check' ? 'check' : 'show',
+      timezone: 'Nepal time (UTC+5:45)',
+      lengthMinutes: 15,
+      slots: shown,
+      ...(shown.length === 0
+        ? {
+            note: date
+              ? 'Nothing open that day. Offer to look at other days.'
+              : 'Nothing open in the next two weeks. Offer to pass a message to the team instead.',
+          }
+        : {}),
+    },
+  };
+}
+
+async function bookCall(
+  args: Record<string, unknown>,
+  ctx: ToolContext,
+): Promise<ToolResult> {
+  const parsed = bookSchema.parse(args);
+  const now = ctx.now ?? new Date();
+
+  // One upcoming call per person. A second "yes" must not book a second slot.
+  const nowKey = slotKey(
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kathmandu' }).format(
+      now,
+    ),
+    new Intl.DateTimeFormat('en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'Asia/Kathmandu',
+    }).format(now),
+  );
+  const upcoming = (await ctx.store.bookingsFor(parsed.email)).find(
+    (k) => k > nowKey,
+  );
+  if (upcoming) {
+    const [date, time] = upcoming.split(' ') as [string, string];
+    return {
+      tool: 'book_discovery_call',
+      ok: false,
+      error: `This email already has a call booked for ${speakSlot(date, time)}. Do not book another. If they want a different time, offer to pass a message to the team with message_team.`,
+    };
+  }
+
+  const taken = await ctx.store.takenSlots();
+  const key = slotKey(parsed.date, parsed.time);
+  if (!isOfferedSlot(parsed.date, parsed.time, now) || taken.has(key)) {
+    const open = (await openSlots(ctx)).slice(0, 4);
+    return {
+      tool: 'book_discovery_call',
+      ok: false,
+      error: `${parsed.date} ${parsed.time} is not open. Open times: ${open
+        .map((s) => `${s.date} ${s.time}`)
+        .join(', ')}`,
+      data: {
+        slots: open.map((s) => ({
+          date: s.date,
+          time: s.time,
+          label: speakSlot(s.date, s.time),
+        })),
+      },
+    };
+  }
+
+  const saved = await ctx.store.save({
+    kind: 'booking',
+    name: parsed.name,
+    email: parsed.email,
+    phone: parsed.phone,
+    subject: `${BOOKING_PREFIX} ${parsed.date} ${parsed.time} (website chat)`,
+    message: parsed.topic,
+    slot: { date: parsed.date, time: parsed.time },
+    ipHash: ctx.ipHash,
+    userAgent: ctx.userAgent,
+  });
+
+  return {
+    tool: 'book_discovery_call',
+    ok: true,
+    data: {
+      reference: saved.reference,
+      when: speakSlot(parsed.date, parsed.time),
+      date: parsed.date,
+      time: parsed.time,
+      name: parsed.name,
+      email: parsed.email,
+      confirmationEmailSent: Boolean(saved.visitorNotified),
+    },
+  };
+}
+
+const PROJECT_LABELS: Record<string, string> = {
+  website: 'Website',
+  mobile_app: 'Mobile app',
+  website_and_app: 'Website and app',
+  custom_software: 'Custom software',
+  design: 'Design',
+  seo_marketing: 'SEO and marketing',
+  other: 'Project',
+};
+
+async function requestQuote(
+  args: Record<string, unknown>,
+  ctx: ToolContext,
+): Promise<ToolResult> {
+  const parsed = quoteSchema.parse(args);
+  const label = PROJECT_LABELS[parsed.project_type] ?? 'Project';
+
+  const lines = [
+    parsed.description,
+    '',
+    `Type: ${label}`,
+    parsed.plan && parsed.plan !== 'not_sure' ? `Plan: ${parsed.plan}` : null,
+    parsed.company ? `Company: ${parsed.company}` : null,
+    parsed.budget ? `Budget: ${parsed.budget}` : null,
+    parsed.timeline ? `Timeline: ${parsed.timeline}` : null,
+    '',
+    'Sent from the website chat.',
+  ].filter((l): l is string => l !== null);
+
+  const saved = await ctx.store.save({
+    kind: 'quote',
+    name: parsed.name,
+    email: parsed.email,
+    phone: parsed.phone,
+    subject: `Quote request: ${label}${parsed.company ? ` for ${parsed.company}` : ''}`,
+    message: lines.join('\n'),
+    ipHash: ctx.ipHash,
+    userAgent: ctx.userAgent,
+  });
+
+  return {
+    tool: 'request_quote',
+    ok: true,
+    data: {
+      reference: saved.reference,
+      projectType: label,
+      name: parsed.name,
+      email: parsed.email,
+      reply: 'The founders reply by email, usually within one working day.',
+    },
+  };
+}
+
+async function messageTeam(
+  args: Record<string, unknown>,
+  ctx: ToolContext,
+): Promise<ToolResult> {
+  const parsed = messageSchema.parse(args);
+
+  const saved = await ctx.store.save({
+    kind: 'message',
+    name: parsed.name,
+    email: parsed.email,
+    phone: parsed.phone,
+    subject: 'Message from the website chat',
+    message: parsed.message,
+    ipHash: ctx.ipHash,
+    userAgent: ctx.userAgent,
+  });
+
+  return {
+    tool: 'message_team',
+    ok: true,
+    data: {
+      reference: saved.reference,
+      name: parsed.name,
+      email: parsed.email,
+      reply: 'The founders reply by email, usually within one working day.',
+    },
+  };
+}
+
+/* ------------------------------------------------------------------------ */
+/* Catalog                                                                  */
+/* ------------------------------------------------------------------------ */
+
+/**
+ * Services and products from the CMS, the same rows the site shows. If the
+ * database cannot be reached the assistant still answers, from the knowledge
+ * notes and the products listed in code.
+ */
+export function cmsCatalog(): Catalog {
+  return {
+    async services() {
+      try {
+        const { listPublishedServices } =
+          await import('@/lib/cms/public-queries');
+        const rows = await listPublishedServices();
+        if (rows.length > 0) {
+          return rows.map((r) => ({
+            title: r.title,
+            url: `/services/${r.slug}`,
+            summary: r.summary ?? '',
+          }));
+        }
+      } catch (err) {
+        console.warn('[ai] services from CMS failed:', err);
+      }
+      return fallbackServices();
+    },
+    async products() {
+      const upcoming = UPCOMING_PRODUCTS.map((p) => ({
+        title: p.title,
+        url: `/products/${p.slug}`,
+        summary: p.tagline,
+        status: p.status,
+      }));
+      try {
+        const { listPublishedProducts } =
+          await import('@/lib/cms/public-queries');
+        const rows = await listPublishedProducts();
+        return [
+          ...rows.map((r) => ({
+            title: r.title,
+            url: `/products/${r.slug}`,
+            summary: r.tagline ?? '',
+            status: 'Live',
+          })),
+          ...upcoming,
+        ];
+      } catch (err) {
+        console.warn('[ai] products from CMS failed:', err);
+        return upcoming;
+      }
+    },
+  };
+}
+
+function fallbackServices(): CatalogItem[] {
+  return [
+    {
+      title: 'Web development',
+      url: '/services',
+      summary: 'Websites and web apps, built for phones and desktops.',
+    },
+    {
+      title: 'App development',
+      url: '/services',
+      summary: 'One app for iPhone and Android.',
+    },
+    {
+      title: 'Web and app design',
+      url: '/services',
+      summary: 'Screens and flows designed before anything is built.',
+    },
+    {
+      title: 'SEO',
+      url: '/services',
+      summary: 'Help people find you on Google.',
+    },
+    {
+      title: 'Digital marketing',
+      url: '/services',
+      summary: 'Social media and campaigns for your brand.',
+    },
+  ];
 }

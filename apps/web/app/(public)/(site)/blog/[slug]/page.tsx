@@ -1,3 +1,4 @@
+import { CalendarDays } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -57,6 +58,7 @@ export default async function BlogPostPage({
       <JsonLd id="post" data={blogPostingNode(post)} />
 
       <PageHeader
+        icon={CalendarDays}
         eyebrow={
           post.publishedAt ? formatBsWithAd(post.publishedAt) : undefined
         }

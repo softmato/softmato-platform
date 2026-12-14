@@ -1,3 +1,4 @@
+import { MessageSquare } from 'lucide-react';
 import type { Metadata } from 'next';
 
 import { getPage } from '@/lib/cms/public-queries';
@@ -8,7 +9,6 @@ import { JsonLd } from '@/lib/seo/json-ld';
 import { CmsPage } from '@/components/public/cms-page';
 import { ContactDetails } from '@/components/public/contact-details';
 import { ContactForm } from '@/components/public/contact-form';
-import { PageArt } from '@/components/public/page-art';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage('contact');
@@ -25,12 +25,7 @@ export default async function ContactPage() {
 
       <CmsPage
         slug="contact"
-        art={
-          <PageArt
-            mark="contact"
-            className="size-36 text-foreground/80 [stroke-width:1.2] lg:size-44"
-          />
-        }
+        intro={{ icon: MessageSquare, eyebrow: 'Get in touch' }}
       >
         {/*
         The form leads and the details follow it in source order, so a screen

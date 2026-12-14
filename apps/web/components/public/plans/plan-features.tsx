@@ -20,6 +20,26 @@ function FeatureText({ text }: { text: string }) {
   );
 }
 
+/** A plan's lines, each with its tick. */
+export function PlanLines({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-2.5">
+      {items.map((item) => (
+        <li
+          key={item}
+          className="flex gap-3 text-[14.5px] leading-snug text-foreground"
+        >
+          <Check
+            className="mt-0.5 size-4 flex-none text-foreground/55"
+            aria-hidden="true"
+          />
+          <FeatureText text={item} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
  * One labelled group of a plan's lines — Website, App, or both — so a reader
  * looking only at apps can skip straight to their half of every card.
@@ -42,20 +62,9 @@ export function PlanFeatures({
         {label}
       </p>
 
-      <ul className="mt-3.5 space-y-2.5">
-        {items.map((item) => (
-          <li
-            key={item}
-            className="flex gap-3 text-[14.5px] leading-snug text-foreground"
-          >
-            <Check
-              className="mt-0.5 size-4 flex-none text-foreground/55"
-              aria-hidden="true"
-            />
-            <FeatureText text={item} />
-          </li>
-        ))}
-      </ul>
+      <div className="mt-3.5">
+        <PlanLines items={items} />
+      </div>
     </div>
   );
 }

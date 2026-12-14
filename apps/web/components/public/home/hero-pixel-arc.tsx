@@ -6,7 +6,7 @@ import { DataPixelArc } from '@/components/motion/data-pixel-arc';
 import { prefersReducedMotion } from '@/lib/motion/reduced-motion';
 
 import { createLetterMelt } from './hero-melt';
-import { heroStart } from './hero-start';
+import { heroDone, heroStart } from './hero-start';
 
 /**
  * The hero's light: ThreeUI's Data Pixel Arc, a dome of lit pixels behind the
@@ -22,10 +22,17 @@ import { heroStart } from './hero-start';
  * with `@starting-style`, so the fade costs no JavaScript.
  */
 export function HeroPixelArc() {
-  const [ready, setReady] = useState(false);
-  const [melt] = useState(createLetterMelt);
+  /*
+   * Back on the home page by navigation: no fade, no wait. The server and the
+   * first client render both say "not yet" (`heroDone` is false for both), so
+   * hydration still matches.
+   */
+  const [instant] = useState(heroDone);
+  const [ready, setReady] = useState(instant);
+  const [melt] = useState(() => createLetterMelt(instant));
 
   useEffect(() => {
+    if (instant) return;
     let live = true;
     void heroStart().then(() => {
       if (live) setReady(true);
@@ -33,7 +40,7 @@ export function HeroPixelArc() {
     return () => {
       live = false;
     };
-  }, []);
+  }, [instant]);
 
   return (
     <div
@@ -43,7 +50,11 @@ export function HeroPixelArc() {
       {ready ? (
         <DataPixelArc
           onFrame={prefersReducedMotion() ? undefined : melt}
-          className="opacity-100 transition-opacity duration-900 ease-out starting:opacity-0"
+          className={
+            instant
+              ? 'opacity-100'
+              : 'opacity-100 transition-opacity duration-900 ease-out starting:opacity-0'
+          }
           still={prefersReducedMotion()}
           smooth
           gutter={0.15}

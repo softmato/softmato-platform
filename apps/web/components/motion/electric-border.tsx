@@ -10,7 +10,9 @@ import { cn } from '@/lib/cn';
  *
  * - `color` may be any CSS colour including `var(--glow)`. The canvas cannot
  *   read a custom property, so the stroke is resolved from the computed
- *   `--electric-border-color` each frame — the theme switch just works.
+ *   `--electric-border-color` on resize and whenever the loop starts — not
+ *   every frame, because `getComputedStyle` forces a style recalc and this
+ *   loop runs at 60fps beside the rest of the home page's motion.
  * - The loop only runs while the element is on screen. Four of these at 10
  *   noise octaves each is real main-thread work on a page already measured for
  *   scroll jank; off screen it costs nothing.
@@ -137,8 +139,17 @@ export function ElectricBorder({
     let time = 0;
     let last = 0;
     let frame = 0;
+    let stroke = color;
+
+    const readStroke = () => {
+      stroke =
+        getComputedStyle(container)
+          .getPropertyValue('--electric-border-color')
+          .trim() || color;
+    };
 
     const resize = () => {
+      readStroke();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = container.offsetWidth + OFFSET * 2;
       height = container.offsetHeight + OFFSET * 2;
@@ -151,10 +162,7 @@ export function ElectricBorder({
     const draw = () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
-      ctx.strokeStyle =
-        getComputedStyle(container)
-          .getPropertyValue('--electric-border-color')
-          .trim() || color;
+      ctx.strokeStyle = stroke;
       ctx.lineWidth = 1;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
@@ -186,6 +194,7 @@ export function ElectricBorder({
 
     const start = () => {
       if (frame || still) return;
+      readStroke();
       last = performance.now();
       frame = requestAnimationFrame(tick);
     };

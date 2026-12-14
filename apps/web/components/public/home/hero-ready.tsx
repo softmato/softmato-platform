@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
+
+import { heroDone } from './hero-start';
 
 /**
  * Hands the hero's entrance from CSS to JavaScript.
@@ -18,6 +20,17 @@ import { useEffect, useRef } from 'react';
  */
 export function HeroReady() {
   const ref = useRef<HTMLSpanElement>(null);
+
+  /*
+   * Coming back to the home page by navigation, nothing sets a start state, so
+   * there is nothing to wait for — and a passive effect may land after a
+   * paint, which would show the letters hidden for a frame. Take it off before
+   * the first one.
+   */
+  useLayoutEffect(() => {
+    if (heroDone())
+      ref.current?.parentElement?.removeAttribute('data-hero-pending');
+  }, []);
 
   useEffect(() => {
     ref.current?.parentElement?.removeAttribute('data-hero-pending');

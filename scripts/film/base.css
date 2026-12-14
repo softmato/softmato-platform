@@ -1,0 +1,230 @@
+/*
+ * The service films' shared look: ink on transparent, one green, the same hand
+ * as the marks in `components/public/services/`. Every scene is plain HTML/SVG
+ * animated with CSS only, so `render.mjs` can seek it to any frame.
+ */
+:root {
+  --ink: #04120d;
+  --green: #047857;
+  --mint: #7be0b0;
+  --soft: #cfeadd;
+  --wash: #eef6f2;
+  --line: #dee8e2;
+  --quiet: #55665d;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html,
+body {
+  width: 1080px;
+  height: 900px;
+  background: transparent;
+  overflow: hidden;
+}
+body {
+  position: relative;
+  font:
+    500 22px/1.25 Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+}
+h4 {
+  font:
+    700 26px/1.1 Outfit,
+    Inter,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+small {
+  font-size: 19px;
+  color: var(--quiet);
+  font-weight: 500;
+}
+svg {
+  overflow: visible;
+}
+
+.at {
+  position: absolute;
+}
+.card {
+  position: absolute;
+  background: #fff;
+  border: 1px solid #e6eeea;
+  border-radius: 30px;
+  box-shadow:
+    0 24px 60px rgba(6, 20, 15, 0.13),
+    0 2px 6px rgba(6, 20, 15, 0.05);
+}
+.dark {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.pad {
+  padding: 26px 28px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--green);
+  flex: none;
+}
+.badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--green);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.badge svg {
+  width: 28px;
+  height: 28px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border-radius: 99px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  font-weight: 600;
+  font-size: 21px;
+}
+.pill.on {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.bar {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--line);
+}
+.bar.g {
+  background: var(--soft);
+}
+.bar.d {
+  background: var(--green);
+}
+.bar.i {
+  background: var(--ink);
+}
+.sq {
+  border-radius: 14px;
+  background: var(--wash);
+}
+.sq.g {
+  background: var(--green);
+}
+.sq.s {
+  background: var(--soft);
+}
+.sq.i {
+  background: var(--ink);
+}
+
+/* Motion: all of it ends by about 3.6s and nothing loops, so the last frame is the poster. */
+.rise,
+.pop,
+.fade,
+.grow,
+.wipe,
+.slide,
+.draw,
+.tick {
+  animation-duration: 0.8s;
+  animation-delay: var(--d, 0s);
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rise {
+  animation-name: rise;
+}
+.pop {
+  animation-name: pop;
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.fade {
+  animation-name: fade;
+  animation-duration: 0.6s;
+}
+.grow {
+  animation-name: grow;
+  transform-origin: 50% 100%;
+}
+.wipe {
+  animation-name: wipe;
+}
+.slide {
+  animation-name: slide;
+}
+.draw {
+  animation-name: draw;
+  animation-duration: 1.4s;
+  stroke-dasharray: 1;
+}
+.tick {
+  animation-name: draw;
+  animation-duration: 0.5s;
+  stroke-dasharray: 1;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

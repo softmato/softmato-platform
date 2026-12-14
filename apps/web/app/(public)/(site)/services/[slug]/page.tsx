@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -13,6 +14,7 @@ import { JsonLd } from '@/lib/seo/json-ld';
 import { ScopeBand } from '@/components/public/services/scope-band';
 import { ServiceGrid } from '@/components/public/services/service-grid';
 import { ServiceHero } from '@/components/public/services/service-hero';
+import { getShowcase } from '@/components/public/services/showcase';
 import { ServiceSections } from '@/components/public/services/service-sections';
 
 export async function generateStaticParams() {
@@ -42,10 +44,11 @@ export default async function ServicePage({
 
   if (!service) notFound();
 
+  const showcase = getShowcase(slug);
   const others = all.filter((other) => other.slug !== slug).slice(0, 3);
 
   return (
-    <article>
+    <article style={{ '--tint': showcase?.design.tint } as CSSProperties}>
       <JsonLd
         id="breadcrumbs"
         data={breadcrumbList([
@@ -59,8 +62,14 @@ export default async function ServicePage({
         slug={slug}
         title={service.title}
         summary={service.summary}
+        {...showcase?.hero}
       />
-      <ServiceSections body={service.body} />
+      <ServiceSections
+        body={service.body}
+        beforeFaq={showcase?.beforeFaq}
+        afterFaq={showcase?.afterFaq}
+        cards={showcase?.design.bodyCards ?? false}
+      />
       <ScopeBand />
 
       {others.length ? (

@@ -1,3 +1,4 @@
+import type { LucideIcon } from 'lucide-react';
 import { notFound } from 'next/navigation';
 
 import { getPage } from '@/lib/cms/public-queries';
@@ -19,6 +20,7 @@ export async function CmsPage({
   slug,
   marks,
   eyebrow,
+  intro,
   art,
   children,
 }: {
@@ -26,6 +28,11 @@ export async function CmsPage({
   /** Drawings over the body's `##` sections — see `Markdown`. */
   marks?: Record<string, React.ReactNode> | undefined;
   eyebrow?: string | undefined;
+  /**
+   * Opens the page centred, with the icon pill (`PageIntro`), the way plans and
+   * services do, instead of the left-aligned ruled header.
+   */
+  intro?: { icon: LucideIcon; eyebrow: string } | undefined;
   /** The page's mark, opposite the title — see `PageHeader`. */
   art?: React.ReactNode;
   /** Rendered under the body, for pages with more than copy on them. */
@@ -39,7 +46,13 @@ export async function CmsPage({
 
   return (
     <article>
-      <PageHeader eyebrow={eyebrow} title={page.title} lead={lede} art={art} />
+      <PageHeader
+        eyebrow={intro?.eyebrow ?? eyebrow}
+        icon={intro?.icon}
+        title={page.title}
+        lead={lede}
+        art={art}
+      />
       {rest ? (
         <div className="mt-8">
           <Markdown marks={marks}>{rest}</Markdown>

@@ -5,7 +5,6 @@
  *   admin.softmato.com      → (admin)
  *   payment.softmato.com    → (checkout)
  *   client.softmato.com     → (portal) — the only host it is served on
- *   developer.softmato.com  → (public), rooted at /developers
  *   <slug>.softmato.com     → (previews) — a client's site in progress
  *
  * Route groups are invisible in URLs, so the rewrite targets a real path
@@ -32,34 +31,10 @@ const SUBDOMAIN_SURFACE: Record<string, Surface> = {
   /** The portal's first host, redirected to `client.` below. */
   agency: 'portal',
   www: 'public',
-  /*
-   * The documentation host is the **public** surface, not a fifth one, and
-   * that is the whole trick — see `DOCUMENTATION_HOSTS` below.
-   */
+  /** Retired documentation hosts: reserved so they never read as a preview slug. */
   developer: 'public',
   developers: 'public',
 };
-
-/**
- * Hosts whose *root* is the developer documentation.
- *
- * Unlike the other subdomains, this one does not prefix every path. It rewrites
- * `/` to `/developers` and lets everything else through to the public site
- * unchanged, because the documentation links out to `/legal/partner-terms` and
- * the two pages link to each other — under a blanket prefix that link would
- * become `/developers/legal/partner-terms` and 404.
- *
- * `softmato.com/developers` therefore keeps working, and stays the canonical
- * URL: it is the only address that exists in local development and in preview
- * deployments, where no `developer.` host is ever pointed at anything. A
- * rewrite that made the path stop working would make the page untestable
- * everywhere except production.
- *
- * **DNS is not code.** The subdomain still needs a CNAME to Vercel and the
- * domain added to the project. Until then this is inert and the path is the
- * only way in.
- */
-const DOCUMENTATION_HOSTS = new Set(['developer', 'developers']);
 
 /** Path prefix each surface's routes live behind. */
 const SURFACE_PREFIX: Record<Surface, string> = {
@@ -81,13 +56,6 @@ function surfaceFor(hostname: string): Surface {
   if (labels.length < 2) return 'public';
 
   return SUBDOMAIN_SURFACE[labels[0] ?? ''] ?? 'public';
-}
-
-function isDocumentationHost(hostname: string): boolean {
-  const host = hostname.split(':')[0] ?? '';
-  const labels = host.split('.');
-
-  return labels.length >= 2 && DOCUMENTATION_HOSTS.has(labels[0] ?? '');
 }
 
 /**
@@ -153,14 +121,6 @@ export function proxy(request: NextRequest): NextResponse {
       `${portalOrigin(`${proto}://${host}`)}${pathname}${search}`,
       308,
     );
-  }
-
-  if (pathname === '/' && isDocumentationHost(host)) {
-    const url = request.nextUrl.clone();
-    url.pathname = '/developers';
-    url.search = search;
-
-    return NextResponse.rewrite(url);
   }
 
   // The client portal lives on its own host at clean paths. `/portal/…`

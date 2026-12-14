@@ -39,6 +39,9 @@ rebrand again, replace the masters and re-run `pnpm brand:build`.
 ## Generated files
 
 - `mark-192.png`, `mark-512.png` — PWA manifest icons
+- `mark-inline.png` — the glyph at 192px with no padding, for the S drawn
+  inside page content (the home page's payment diagrams). Never put the
+  master on a page: it is ~800 KB.
 - `logo-og.png` — the lockup with its white canvas keyed out and the border
   trimmed, for the social card
 - `../../app/favicon.ico` — 16/32/48 in one container, for `/favicon.ico`,

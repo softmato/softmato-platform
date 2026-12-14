@@ -1,8 +1,22 @@
 'use client';
 
-import { EmeraldHorizon } from '@/components/three/emerald-horizon';
+import dynamic from 'next/dynamic';
+
 import { useNearViewport } from '@/components/three/use-near-viewport';
 import { prefersReducedMotion } from '@/lib/motion/reduced-motion';
+
+/*
+ * Imported dynamically, not statically. The footer is on every public page,
+ * so a static import put all of three.js into every page's first-load
+ * JavaScript (~150 kB gzipped, parsed during load) for a scene that only
+ * mounts when the reader nears the bottom. Now the chunk is fetched on
+ * approach, the same moment the scene mounts.
+ */
+const EmeraldHorizon = dynamic(
+  () =>
+    import('@/components/three/emerald-horizon').then((m) => m.EmeraldHorizon),
+  { ssr: false },
+);
 
 /**
  * The emerald horizon the page ends on: ThreeUI's Emerald Horizon at its

@@ -1,3 +1,4 @@
+import { Newspaper } from 'lucide-react';
 import type { Metadata } from 'next';
 
 import { getPage, listPublishedPosts } from '@/lib/cms/public-queries';
@@ -11,7 +12,8 @@ import { PostList } from '@/components/public/blog/post-list';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage('blog');
-  return page ? metadataFor(page, { path: '/blog' }) : { title: 'Blog' };
+  // The blog renders without a `pages` row, so the fallback needs its own canonical.
+  return metadataFor(page ?? { title: 'Blog' }, { path: '/blog' });
 }
 
 export default async function BlogIndexPage() {
@@ -36,7 +38,7 @@ export default async function BlogIndexPage() {
         })}
       />
 
-      <PageHeader eyebrow="Writing" title="Blog" />
+      <PageHeader icon={Newspaper} eyebrow="Writing" title="Blog" />
 
       <PostList
         posts={posts.map((post) => ({

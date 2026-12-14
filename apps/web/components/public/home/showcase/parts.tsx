@@ -1,11 +1,17 @@
 import { Fragment, type CSSProperties } from 'react';
 
-/** A photo in a clipping frame, so it can drift in (scale) without spilling. */
+/**
+ * A photo in a clipping frame, so it can drift in (scale) without spilling.
+ * Each `.webp` has a lighter `.avif` beside it.
+ */
 export function Photo({ src, className }: { src: string; className?: string }) {
   return (
     <span className={className}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" loading="lazy" decoding="async" />
+      <picture className="contents">
+        <source srcSet={src.replace('.webp', '.avif')} type="image/avif" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt="" loading="lazy" decoding="async" />
+      </picture>
     </span>
   );
 }

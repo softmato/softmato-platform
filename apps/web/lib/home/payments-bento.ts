@@ -33,8 +33,6 @@ export const BENTO_COPY = {
     name: 'Added to what you already have',
     description:
       'We add the payment step to your current website, app or software. You do not need to start again.',
-    cta: 'Read the developer docs',
-    href: '/developers',
   },
   activity: {
     name: 'Know the moment someone pays',

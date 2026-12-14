@@ -1,0 +1,227 @@
+/*
+ * Hover motion for the service marks (`service-art.tsx`).
+ *
+ * Nothing here runs until a card is pointed at or focused: the marks are still
+ * drawings at rest, so there is no idle cost and no JavaScript. Only
+ * `transform`, `opacity` and `stroke-dashoffset` move, on shapes a few dozen
+ * units across. Every keyframe ends where the mark rests, so letting go never
+ * snaps. Touch screens (no hover) and reduced motion get the still drawing.
+ *
+ * The trigger is the services card's own `group` (`service-grid.tsx`), so the
+ * same marks stay still wherever they are not inside one.
+ */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Shapes that move about their own middle. */
+  .sa-ping,
+  .sa-wa-n1,
+  .sa-wa-n2,
+  .sa-wa-hub,
+  .sa-mh-node,
+  .sa-smm-a1,
+  .sa-smm-a2 {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .sa-pe-top,
+  .sa-pe-mid,
+  .sa-pe-bot,
+  .sa-pay-card {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Product engineering: the layers fan apart and settle back. */
+  .group:is(:hover, :focus-visible) .sa-pe-top {
+    transform: translateY(-3.5px);
+  }
+  .group:is(:hover, :focus-visible) .sa-pe-bot {
+    transform: translateY(3.5px);
+  }
+
+  /* Web applications: the graph draws itself again, node by node. */
+  .sa-wa-line {
+    stroke-dasharray: 34;
+  }
+  .group:is(:hover, :focus-visible) .sa-wa-line {
+    animation: sa-draw 0.6s ease-out both;
+  }
+  .group:is(:hover, :focus-visible) .sa-wa-n1 {
+    animation: sa-pop-in 0.45s 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+  .group:is(:hover, :focus-visible) .sa-wa-n2 {
+    animation: sa-pop-in 0.45s 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+  .group:is(:hover, :focus-visible) .sa-wa-hub {
+    animation: sa-ping 0.6s 0.05s ease-out;
+  }
+
+  /* Mobile apps: the phone buzzes, the home button answers. */
+  .sa-mo-phone {
+    transform-origin: 32px 32px;
+  }
+  .group:is(:hover, :focus-visible) .sa-mo-phone {
+    animation: sa-buzz 0.7s ease-in-out;
+  }
+
+  /* Payments: the card tips, the amount is written out again. */
+  .sa-pay-card {
+    transform-origin: 32px 32px;
+  }
+  .group:is(:hover, :focus-visible) .sa-pay-card {
+    transform: rotate(-4deg);
+  }
+  .sa-pay-lines {
+    stroke-dasharray: 18;
+  }
+  .group:is(:hover, :focus-visible) .sa-pay-lines {
+    animation: sa-draw-18 0.55s 0.1s ease-out backwards;
+  }
+
+  /* UI/UX design: the pen writes a short line. */
+  .group:is(:hover, :focus-visible) .sa-nib {
+    animation: sa-write 0.9s ease-in-out;
+  }
+
+  /* SEO: the lens sweeps about its handle while the trend line redraws. */
+  .sa-seo-lens {
+    transform-origin: 56px 56px;
+  }
+  .group:is(:hover, :focus-visible) .sa-seo-lens {
+    animation: sa-scan 0.9s ease-in-out;
+  }
+  .sa-seo-line {
+    stroke-dasharray: 28;
+  }
+  .group:is(:hover, :focus-visible) .sa-seo-line {
+    animation: sa-draw-28 0.7s 0.1s ease-out backwards;
+  }
+
+  /* Social media marketing: the horn kicks, two waves leave it in turn. */
+  .sa-smm-body {
+    transform-origin: 18px 34px;
+  }
+  .group:is(:hover, :focus-visible) .sa-smm-body {
+    animation: sa-kick 0.6s ease-out;
+  }
+  .group:is(:hover, :focus-visible) .sa-smm-a1 {
+    animation: sa-wave 0.7s 0.1s ease-out backwards;
+  }
+  .group:is(:hover, :focus-visible) .sa-smm-a2 {
+    animation: sa-wave 0.7s 0.3s ease-out backwards;
+  }
+
+  /* Maintenance: the status light and the second rack's blink in turn. */
+  .sa-mh-bars {
+    stroke-dasharray: 16;
+  }
+  .group:is(:hover, :focus-visible) .sa-mh-bars {
+    animation: sa-draw-16 0.6s ease-out backwards;
+  }
+  .group:is(:hover, :focus-visible) .sa-mh-node {
+    animation: sa-ping 0.5s 0.3s ease-out;
+  }
+
+  /* The brand dot's own beat, wherever a mark uses it. */
+  .group:is(:hover, :focus-visible) .sa-ping {
+    animation: sa-ping 0.6s 0.1s ease-out;
+  }
+}
+
+@keyframes sa-draw {
+  from {
+    stroke-dashoffset: 34;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sa-draw-28 {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sa-draw-18 {
+  from {
+    stroke-dashoffset: 18;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sa-draw-16 {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sa-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes sa-ping {
+  40% {
+    transform: scale(1.35);
+  }
+}
+@keyframes sa-buzz {
+  15% {
+    transform: rotate(-7deg);
+  }
+  35% {
+    transform: rotate(6deg);
+  }
+  55% {
+    transform: rotate(-4deg);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes sa-write {
+  20% {
+    transform: translate(3px, -1px);
+  }
+  40% {
+    transform: translate(-2px, 1px);
+  }
+  60% {
+    transform: translate(3px, -1px);
+  }
+  80% {
+    transform: translate(-1px, 0);
+  }
+}
+@keyframes sa-scan {
+  35% {
+    transform: rotate(-7deg);
+  }
+  70% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes sa-kick {
+  30% {
+    transform: rotate(-6deg) translateX(-1.5px);
+  }
+}
+@keyframes sa-wave {
+  from {
+    opacity: 0;
+    transform: translateX(-4px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

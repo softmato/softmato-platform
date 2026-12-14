@@ -200,6 +200,9 @@
     inset: 0;
     z-index: 2;
     display: grid;
+    /* One column of the stage's own width, so a laptop wider than a phone
+       hangs off both edges evenly instead of only the right. */
+    grid-template-columns: 100%;
     place-items: center;
     padding-top: 12svh;
   }

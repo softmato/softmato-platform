@@ -89,13 +89,6 @@ export async function SiteFooter({
                 { href: '/client-portal', label: 'Client portal demo' },
                 { href: '/careers', label: 'Careers' },
                 { href: '/contact', label: 'Contact' },
-                /*
-                 * Linked as the path, not as `developer.softmato.com`. The
-                 * subdomain is a rewrite onto this route, so the path is the
-                 * address that resolves everywhere — including in a preview
-                 * deployment, where the subdomain does not exist.
-                 */
-                { href: '/developers', label: 'Developers' },
               ].map((link) => (
                 <li key={link.href}>
                   <FooterLink href={link.href}>{link.label}</FooterLink>

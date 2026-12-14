@@ -55,6 +55,11 @@ export function CmsImage({
   className,
 }: CmsImageProps) {
   if (!optimizable(src)) {
+    /*
+     * Lazy, like the `next/image` branch below. A non-lazy `<img>` is
+     * preloaded in `<head>` by React, so the Kathmandu photo halfway down the
+     * home page was competing with the hero for the first bytes.
+     */
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
@@ -62,6 +67,8 @@ export function CmsImage({
         alt={alt}
         width={width}
         height={height}
+        loading="lazy"
+        decoding="async"
         className={className}
       />
     );

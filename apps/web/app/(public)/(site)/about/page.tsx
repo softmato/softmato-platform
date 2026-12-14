@@ -1,3 +1,4 @@
+import { Building2 } from 'lucide-react';
 import type { Metadata } from 'next';
 
 import { getPage } from '@/lib/cms/public-queries';
@@ -27,7 +28,11 @@ export default async function AboutPage() {
           description: page?.metaDescription,
         })}
       />
-      <CmsPage slug="about" marks={ABOUT_MARKS} />
+      <CmsPage
+        slug="about"
+        marks={ABOUT_MARKS}
+        intro={{ icon: Building2, eyebrow: 'Who we are' }}
+      />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { Briefcase } from 'lucide-react';
 import type { Metadata } from 'next';
 
 import { getPage } from '@/lib/cms/public-queries';
@@ -27,7 +28,11 @@ export default async function CareersPage() {
           description: page?.metaDescription,
         })}
       />
-      <CmsPage slug="careers" marks={CAREERS_MARKS} />
+      <CmsPage
+        slug="careers"
+        marks={CAREERS_MARKS}
+        intro={{ icon: Briefcase, eyebrow: 'Join us' }}
+      />
     </>
   );
 }

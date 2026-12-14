@@ -76,8 +76,10 @@ export function PaymentFlow({ className }: { className?: string }) {
         <Node ref={hubRef} label="Softmato" className="size-[4.5rem] p-3.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/mark.png"
+            src="/brand/mark-inline.png"
             alt=""
+            loading="lazy"
+            decoding="async"
             className="size-full object-contain"
           />
         </Node>

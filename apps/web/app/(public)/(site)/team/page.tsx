@@ -1,3 +1,4 @@
+import { Users } from 'lucide-react';
 import type { Metadata } from 'next';
 
 import { getPage, listPublishedTeam } from '@/lib/cms/public-queries';
@@ -30,7 +31,7 @@ export default async function TeamPage() {
           members,
         })}
       />
-      <CmsPage slug="team">
+      <CmsPage slug="team" intro={{ icon: Users, eyebrow: 'The people' }}>
         <TeamGrid members={members} />
       </CmsPage>
     </>

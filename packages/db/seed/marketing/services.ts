@@ -187,7 +187,7 @@ We make the fix once and send the update to both stores together.`,
     title: 'Payment integration',
     summary:
       'eSewa, Khalti, Fonepay and bank QR, set up so your books always match.',
-    sortOrder: 4,
+    sortOrder: 6,
     metaDescription:
       'Nepali payment gateway integration: eSewa, Khalti, Fonepay and bank QR, with records that match the provider every time.',
     body: `Taking payments in Nepal is not one integration. Some customers pay with eSewa, some with Khalti, some scan a bank QR, and someone sends a screenshot at 11 at night. At the end of the month, the money you received must match what your system recorded.
@@ -239,7 +239,7 @@ No. The button is the easy part. Most of the work is making sure every payment i
     slug: 'ui-ux-design',
     title: 'UI/UX design',
     summary: 'Screens planned around the people who will use them.',
-    sortOrder: 5,
+    sortOrder: 7,
     metaDescription:
       'UI and UX design in Nepal: user flows, wireframes and screen designs, built by us or handed to your team ready to build.',
     body: `A lot of software is hard to use because nobody planned it. Screens were added one at a time until nobody could find anything. We plan how the software should work before we decide how it should look.
@@ -285,7 +285,7 @@ Then design and code move together, and nothing gets lost between two teams.`,
     slug: 'seo',
     title: 'SEO',
     summary: 'Websites that Google can read and customers can find.',
-    sortOrder: 6,
+    sortOrder: 5,
     metaDescription:
       'Technical SEO in Nepal: fast pages, clear titles, structured data and redirects, for new websites and ones you already run.',
     body: `Search engines can only rank what they can read. Many websites make that hard without knowing it. Pages open slowly on mobile data, every page has the same title, and images have no description.
@@ -331,7 +331,7 @@ Both. For a new site we build it right from the start. For an existing site we f
     slug: 'maintenance-hosting',
     title: 'Maintenance & hosting',
     summary: 'We keep what we built running, updated and backed up.',
-    sortOrder: 7,
+    sortOrder: 8,
     metaDescription:
       'Maintenance and hosting for the websites and apps Softmato builds: updates, checked backups, monitoring and fixes after launch.',
     body: `Software is never fully finished. Libraries get old, SSL certificates expire, and real users find problems that testing missed. When we build something for you, looking after it is part of the same job.
@@ -372,5 +372,56 @@ No. We only look after software we built, because we know how it is put together
 ### What happens if something breaks?
 
 Tell us and we fix it. Because we built it, we know where to look.`,
+  },
+  {
+    slug: 'social-media-marketing',
+    title: 'Social media marketing',
+    summary:
+      'Posts, pages and ads that bring the right people to your business.',
+    sortOrder: 4,
+    metaDescription:
+      'Social media marketing in Nepal: page setup, regular content, paid ads on Facebook and Instagram, and a monthly report you can read.',
+    body: `Most customers in Nepal look at your Facebook or Instagram page before they call you. If the page is empty, or posts only when someone remembers, they go to the next business. We run your social media so it looks alive and brings real enquiries.
+
+## The problems we usually see
+
+- The page was set up once, and nobody has posted for weeks.
+- Posts get few views, and the people who see them are not your customers.
+- Money goes into boosting posts, but nobody can say what it brought back.
+- Messages and comments wait days for an answer.
+
+## How we handle it
+
+- **We set the page up properly.** Name, photo, contact details and buttons are checked, so people can reach you in one tap.
+- **We plan content for the month.** Posts follow a plan that fits your business, not whatever comes to mind that day.
+- **We run ads with a purpose.** Each ad has one goal, such as messages or calls, and we stop the ones that do not work.
+- **You get a report you can read.** Every month we show what we posted, what worked and what we change next.
+
+## What you get
+
+- A cleaned-up page on Facebook and Instagram, and on TikTok or LinkedIn if they suit you
+- Posts, short-form content and captions made for your business
+- Ad management on Facebook and Instagram
+- A monthly report and a call to talk through it
+
+## A good fit if you
+
+- Run a shop, school, clinic or service business that customers find through Facebook and Instagram
+- Have a page that has gone quiet and want it looked after
+- Spend on ads now and want to know what they bring
+
+## Common questions
+
+### Can you promise more followers or sales?
+
+No. Nobody can promise that, and anyone who does is guessing. We do the work properly and show you the numbers every month, so you can see what is happening.
+
+### Do you also build the website?
+
+We can. A page and a website work best together, and we build both. You can also hire us for the social media alone.
+
+### How much does it cost?
+
+It depends on how much you want us to look after. Tell us about your business and we will send you a quote.`,
   },
 ];

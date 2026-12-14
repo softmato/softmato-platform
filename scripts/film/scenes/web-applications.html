@@ -1,0 +1,55 @@
+<!-- A browser window with a working dashboard, a new-order card and a growth card. -->
+<div class="card rise" style="left:130px;top:130px;width:660px;height:560px;border-radius:34px;overflow:hidden;--d:.1s">
+  <div class="row" style="height:64px;padding:0 26px;border-bottom:1px solid var(--line);gap:10px">
+    <i class="dot" style="background:#dee8e2"></i><i class="dot" style="background:#dee8e2"></i><i class="dot" style="background:#dee8e2"></i>
+    <div class="bar fade" style="margin-left:24px;flex:1;height:30px;border-radius:15px;background:var(--wash);--d:.5s"></div>
+  </div>
+  <div style="display:flex;height:496px">
+    <div class="col" style="width:150px;padding:26px 20px;background:var(--wash);gap:18px">
+      <div class="row"><div class="dot fade" style="--d:.6s"></div><div class="bar d" style="width:70px"></div></div>
+      <div class="bar fade" style="width:90px;--d:.7s"></div>
+      <div class="bar fade" style="width:70px;--d:.8s"></div>
+      <div class="bar fade" style="width:100px;--d:.9s"></div>
+      <div class="bar fade" style="width:60px;--d:1s"></div>
+    </div>
+    <div class="col" style="flex:1;padding:26px 28px;gap:20px">
+      <h4 class="fade" style="--d:.7s">Dashboard</h4>
+      <div class="row" style="gap:14px">
+        <div class="sq pop" style="flex:1;height:96px;padding:16px;--d:.9s"><div class="bar" style="width:50px;height:10px;background:#cfd9d3"></div><div class="bar i" style="width:84px;height:20px;margin-top:16px"></div></div>
+        <div class="sq pop" style="flex:1;height:96px;padding:16px;--d:1.05s"><div class="bar" style="width:50px;height:10px;background:#cfd9d3"></div><div class="bar i" style="width:64px;height:20px;margin-top:16px"></div></div>
+        <div class="sq g pop" style="flex:1;height:96px;padding:16px;--d:1.2s"><div class="bar" style="width:50px;height:10px;background:rgba(255,255,255,.45)"></div><div class="bar" style="width:76px;height:20px;margin-top:16px;background:#fff"></div></div>
+      </div>
+      <svg width="454" height="118" viewBox="0 0 500 130">
+        <path d="M0 126H490" stroke="#dee8e2" stroke-width="2"/>
+        <path class="fade" style="--d:2s" d="M0 100C60 96 90 70 150 78S250 40 310 50S390 20 470 8V126H0Z" fill="#cfeadd" opacity=".5"/>
+        <path class="draw" pathLength="1" style="--d:1.4s" d="M0 100C60 96 90 70 150 78S250 40 310 50S390 20 470 8" fill="none" stroke="#04120d" stroke-width="4" stroke-linecap="round"/>
+        <g class="pop" style="--d:2.7s;transform-origin:470px 8px"><circle cx="470" cy="8" r="14" fill="#cfeadd"/><circle cx="470" cy="8" r="7" fill="#047857"/></g>
+      </svg>
+      <div class="col" style="gap:14px">
+        <div class="row slide" style="--d:1.9s"><div class="sq s" style="width:34px;height:34px;border-radius:10px"></div><div class="bar" style="flex:1"></div><div class="bar g" style="width:60px"></div></div>
+        <div class="row slide" style="--d:2.05s"><div class="sq s" style="width:34px;height:34px;border-radius:10px"></div><div class="bar" style="flex:1;max-width:260px"></div><div class="bar g" style="width:60px;margin-left:auto"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card pad rise" style="left:600px;top:70px;width:400px;--d:2.2s">
+  <div class="row"><div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <div class="col" style="gap:4px"><h4 style="font-size:24px">New order</h4><small>Paid and confirmed</small></div></div>
+</div>
+
+<div class="card dark pad rise" style="left:640px;top:480px;width:340px;--d:2.5s">
+  <small style="color:#9fb8ac">This week</small>
+  <div class="row" style="align-items:flex-end;gap:14px;height:150px;margin-top:18px">
+    <div class="grow" style="--d:2.8s;width:44px;height:50px;border-radius:10px;background:rgba(255,255,255,.18)"></div>
+    <div class="grow" style="--d:2.9s;width:44px;height:80px;border-radius:10px;background:rgba(255,255,255,.18)"></div>
+    <div class="grow" style="--d:3s;width:44px;height:110px;border-radius:10px;background:rgba(255,255,255,.18)"></div>
+    <div class="grow" style="--d:3.1s;width:44px;height:148px;border-radius:10px;background:var(--mint)"></div>
+  </div>
+</div>
+
+<svg class="at" style="left:10px;top:560px" width="170" height="260" viewBox="0 0 170 260" fill="none" stroke="#04120d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <rect class="pop" style="--d:1.6s;transform-origin:60px 90px" x="10" y="30" width="100" height="120" rx="20" fill="#fff"/>
+  <path class="draw" pathLength="1" style="--d:2s" d="M34 72l-12 12 12 12M86 72l12 12-12 12"/>
+  <path class="draw" pathLength="1" style="--d:2.4s" d="M54 100l12-30" stroke="#047857"/>
+</svg>

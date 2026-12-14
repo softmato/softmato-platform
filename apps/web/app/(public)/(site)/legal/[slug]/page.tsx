@@ -1,3 +1,4 @@
+import { Scale } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -94,7 +95,7 @@ export default async function LegalDocumentPage({
         <JsonLd id="breadcrumbs" data={breadcrumbList([{ name: doc.title }])} />
         <JsonLd id="policy" data={legalPageNode(doc)} />
 
-        <PageHeader eyebrow="Legal" title={doc.title} />
+        <PageHeader icon={Scale} eyebrow="Legal" title={doc.title} />
 
         {/*
          * Version and effective date are stated on the page, not just stored.

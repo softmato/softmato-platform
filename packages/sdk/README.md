@@ -55,8 +55,7 @@ import { SoftmatoClient, verifyWebhook } from '@softmato/sdk';
 const softmato = new SoftmatoClient({ secret: process.env.SOFTMATO_SECRET! });
 ```
 
-The full guide, including the rules a live credential is held to, is at
-[softmato.com/developers](https://softmato.com/developers) and in
+The full guide, including the rules a live credential is held to, is in
 `docs/INTEGRATION.md` in this repository.
 
 ---

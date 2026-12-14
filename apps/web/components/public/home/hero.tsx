@@ -86,6 +86,7 @@ export function Hero({
 
           <StaggerIn
             delay={HERO.tagline}
+            heroOnce
             className="hero-stagger mt-6 text-center sm:mt-8"
           >
             {/*
@@ -101,7 +102,11 @@ export function Hero({
           </StaggerIn>
         </h1>
 
-        <StaggerIn delay={HERO.copy} className="hero-stagger text-center">
+        <StaggerIn
+          delay={HERO.copy}
+          heroOnce
+          className="hero-stagger text-center"
+        >
           <div className="mt-11 flex flex-wrap items-center justify-center gap-3">
             <Link href="/contact" className="pill-cta pill-solid">
               Start a project

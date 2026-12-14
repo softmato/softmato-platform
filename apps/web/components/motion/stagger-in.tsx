@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from 'react';
 
+import { heroDone } from '@/components/public/home/hero-start';
 import { cn } from '@/lib/cn';
 import { prefersReducedMotion } from '@/lib/motion/reduced-motion';
 import { gsap, registerMotionPlugins } from '@/lib/motion/register';
@@ -34,6 +35,7 @@ export function StaggerIn({
   as = 'div',
   delay = 0,
   onScroll = false,
+  heroOnce = false,
   className,
 }: {
   children: ReactNode;
@@ -50,6 +52,11 @@ export function StaggerIn({
    * time the reader arrives is an entrance nobody saw.
    */
   onScroll?: boolean;
+  /**
+   * Part of the home hero's opening: plays when the page loads, not again when
+   * the reader navigates back to it (`heroDone`).
+   */
+  heroOnce?: boolean;
   className?: string | undefined;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -57,7 +64,7 @@ export function StaggerIn({
   useEffect(() => {
     const el = ref.current;
 
-    if (!el || prefersReducedMotion()) return;
+    if (!el || prefersReducedMotion() || (heroOnce && heroDone())) return;
 
     registerMotionPlugins();
 
@@ -85,7 +92,7 @@ export function StaggerIn({
     }, el);
 
     return () => ctx.revert();
-  }, [delay, onScroll]);
+  }, [delay, onScroll, heroOnce]);
 
   /*
    * Narrowed to one concrete tag for the type-checker's benefit. Every member

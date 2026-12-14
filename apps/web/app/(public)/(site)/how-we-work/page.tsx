@@ -2,6 +2,7 @@
  * `/how-we-work` — how Softmato handles a client's project, written for the
  * client. Copy in `lib/process/steps.ts`.
  */
+import { Workflow } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -36,6 +37,7 @@ export default function HowWeWorkPage() {
       />
 
       <PageHeader
+        icon={Workflow}
         eyebrow="Working with Softmato"
         title={TITLE}
         lead={PROCESS_LEAD}

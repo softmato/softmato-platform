@@ -106,6 +106,21 @@ const nextConfig: NextConfig = {
     'pg',
     '@neondatabase/serverless',
   ],
+  // The service pictures keep their names when replaced, so
+  // they are cached for a day and revalidated quietly for a week.
+  async headers() {
+    return [
+      {
+        source: '/services/:file(.+\\.(?:webm|webp|avif|png))',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=604800',
+          },
+        ],
+      },
+    ];
+  },
   // The product was renamed HostelHub → HostelPalika; the old URL is indexed.
   async redirects() {
     return [

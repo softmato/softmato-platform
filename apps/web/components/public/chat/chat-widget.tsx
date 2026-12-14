@@ -24,6 +24,7 @@ import {
 } from '@/components/public/voice/use-voice-capture';
 
 import { ChatCardView } from './chat-cards';
+import { ChatLauncher } from './chat-launcher';
 import { ChatVoiceBar } from './chat-voice';
 import './mato-orb.css';
 import { ChatMarkdown } from './chat-markdown';
@@ -186,27 +187,7 @@ export function ChatWidget() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {!open ? (
-          <motion.button
-            key="launcher"
-            type="button"
-            onClick={openChat}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            transition={{ duration: 0.18 }}
-            aria-label="Chat with Mato, Softmato's assistant"
-            className="fixed right-4 bottom-4 z-[70] flex items-center gap-2 rounded-full bg-ink py-1.5 pr-4 pl-1.5 text-[13.5px] font-medium text-white shadow-[0_12px_32px_rgba(4,18,13,0.28)] transition-transform hover:-translate-y-0.5 sm:right-6 sm:bottom-6"
-          >
-            {/* A flex box, so the orb sits on the pill's centre line rather than
-                on the text baseline (an inline box adds space under it). */}
-            <span className="relative flex">
-              <MatoAvatar size="md" />
-              <span className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full border-2 border-ink bg-glow" />
-            </span>
-            <span className="leading-none">Ask Mato</span>
-          </motion.button>
-        ) : null}
+        {!open ? <ChatLauncher key="launcher" onOpen={openChat} /> : null}
       </AnimatePresence>
     </>
   );

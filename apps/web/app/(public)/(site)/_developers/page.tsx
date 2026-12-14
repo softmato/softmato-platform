@@ -1,15 +1,10 @@
 /**
- * `/developers` — the integration documentation, rendered from
- * `docs/INTEGRATION.md` in the repository.
+ * The integration documentation, rendered from `docs/INTEGRATION.md`.
  *
- * Served to the public as `developer.softmato.com`, which is a rewrite onto
- * this path rather than a second application — see `apps/web/middleware.ts`.
- * The path keeps working either way, which is what makes the page testable
- * locally and in a preview deployment where no such subdomain exists.
- *
- * The furniture is the legal page's, because this is the same shape of page: a
- * long document, read by someone looking for one section, with a table of
- * contents. What differs is where the words come from — git, not the CMS.
+ * **Not served.** The founder took it off the site on 2026-12-14 but wants the
+ * code kept: the underscore makes this a private folder, so Next gives it no
+ * route and `/developers` is a 404. To bring it back, rename the folder to
+ * `developers` and link it from the footer and `app/sitemap.ts`.
  */
 import type { Metadata } from 'next';
 import Link from 'next/link';

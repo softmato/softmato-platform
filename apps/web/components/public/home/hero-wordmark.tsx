@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '@/lib/motion/reduced-motion';
 import { gsap, registerMotionPlugins } from '@/lib/motion/register';
 
-import { heroStart } from './hero-start';
+import { heroDone, heroStart } from './hero-start';
 import { HERO } from './hero-timing';
 
 /**
@@ -56,6 +56,12 @@ export function HeroWordmark({ name = 'Softmato' }: { name?: string }) {
     const el = root.current;
 
     if (!el || prefersReducedMotion()) return;
+
+    /* Already played in this document: the letters are simply there. */
+    if (heroDone()) {
+      el.setAttribute('data-hero-settled', '');
+      return;
+    }
 
     registerMotionPlugins();
 

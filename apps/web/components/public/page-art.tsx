@@ -83,13 +83,6 @@ const MARKS = {
       <Hub x={32} y={47} />
     </>
   ),
-  /** Code brackets, the hub on the slash. */
-  developers: (
-    <>
-      <path d="M20 18 6 32l14 14M44 18l14 14-14 14M37 12 27 52" />
-      <Hub x={32} y={32} />
-    </>
-  ),
   /** A dashboard window, the hub the selected item. */
   'client-portal': (
     <>

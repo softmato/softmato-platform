@@ -8,7 +8,7 @@
  *
  * So the explanation leaves the rows entirely and becomes reference material,
  * parked where this codebase already parks reference material: the `TocRail`
- * pattern from the legal and `/developers` pages, sticky at the top right,
+ * pattern from the legal pages, sticky at the top right,
  * plain text on the page ground with no frame. A card in the margin reads as a
  * second piece of content; this should read as a margin note.
  *

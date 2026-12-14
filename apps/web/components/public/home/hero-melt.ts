@@ -45,7 +45,8 @@ function smoothstep(t: number) {
   return t * t * (3 - 2 * t);
 }
 
-export function createLetterMelt() {
+/** `instant`: the entrance already played, so start at full strength. */
+export function createLetterMelt(instant = false) {
   let word: HTMLElement | null = null;
   let settledAt = 0;
   let measuredFor = '';
@@ -84,7 +85,7 @@ export function createLetterMelt() {
     const now = performance.now();
     const seconds = now / 1000;
 
-    settledAt ||= now;
+    settledAt ||= instant ? now - INTRO_MS : now;
     const intro = smoothstep(Math.min(1, (now - settledAt) / INTRO_MS));
 
     letters.forEach((letter, index) => {

@@ -1,4 +1,7 @@
+import type { LucideIcon } from 'lucide-react';
+
 import { BlurIn } from '@/components/motion/blur-in';
+import { PageIntro } from '@/components/public/page-intro';
 
 /**
  * The top of an inner page: eyebrow, title, lead.
@@ -16,18 +19,33 @@ import { BlurIn } from '@/components/motion/blur-in';
  * `art` is the page's mark (page-art.tsx), set opposite the title rather than
  * above it: the title stays the first thing read, the mark a quiet second.
  * Hidden on narrow screens, where it would only push the page down.
+ *
+ * Give it an `icon` and an `eyebrow` and the page opens centred instead
+ * (`PageIntro`, the opening plans and services use) — every page of the site
+ * opens the same way. The `art` mark and the rule belong to the left-aligned
+ * version and are not drawn then; the content under it keeps its own width.
  */
 export function PageHeader({
   eyebrow,
   title,
   lead,
   art,
+  icon,
 }: {
+  icon?: LucideIcon | undefined;
   eyebrow?: string | undefined;
   title: string;
   lead?: string | null | undefined;
   art?: React.ReactNode;
 }) {
+  if (icon && eyebrow) {
+    return (
+      <div className="mb-8">
+        <PageIntro icon={icon} eyebrow={eyebrow} title={title} lead={lead} />
+      </div>
+    );
+  }
+
   return (
     <header>
       <div className="flex items-center justify-between gap-12">

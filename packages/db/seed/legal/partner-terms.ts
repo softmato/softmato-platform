@@ -20,9 +20,7 @@ export const partnerTerms: LegalDocumentSeed = {
   title: 'Integration Terms',
   body: body(
     `These terms apply to a team that has been issued credentials for the
-Softmato payment API. They sit alongside the technical documentation at
-[/developers](/developers), which describes the same rules in the form you will
-meet them as an engineer.
+Softmato payment API.
 
 Nothing here replaces the agreement under which the product itself is built or
 operated. It covers the API, the credentials, and the money that moves through
@@ -141,9 +139,6 @@ is not indexed by search engines.]`,
 These terms are versioned, and the version that applied on any past date
 remains available. Where we tighten a technical rule in a way that could break
 a working integration, we will say so before it takes effect.
-
-The engineering detail behind every clause above is at
-[/developers](/developers).
 
 ${CONTACT_BLOCK}`,
   ),

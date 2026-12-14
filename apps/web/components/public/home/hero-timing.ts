@@ -121,4 +121,11 @@ export const HERO = {
 
   /** Buttons, then the small print under them. */
   copy: 2.1,
+
+  /**
+   * The floating "Ask Mato" launcher, last of all: it slides in from the right
+   * edge while the buttons are still settling, so the first thing on the page
+   * is the light and the last is the offer of help.
+   */
+  launcher: 2.6,
 } as const;

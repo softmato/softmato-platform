@@ -8,7 +8,7 @@
  */
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Lock } from 'lucide-react';
+import { LayoutDashboard, Lock } from 'lucide-react';
 
 import { MarkArrow } from '@/components/public/marks';
 import { PageHeader } from '@/components/public/page-header';
@@ -46,7 +46,12 @@ export default function ClientPortalDemoPage() {
         })}
       />
 
-      <PageHeader eyebrow="Client portal · demo" title={TITLE} lead={LEAD} />
+      <PageHeader
+        icon={LayoutDashboard}
+        eyebrow="Client portal · demo"
+        title={TITLE}
+        lead={LEAD}
+      />
 
       <div className="portal-mono mt-10 overflow-hidden rounded-2xl border border-border bg-background text-foreground shadow-float">
         <div className="flex flex-wrap items-center gap-3 border-b border-border bg-muted/40 px-4 py-3 text-sm">

@@ -49,7 +49,6 @@ export function PaymentsSection() {
     },
     {
       id: 'flow',
-      href: BENTO_COPY.flow.href,
       colSpan: 2,
       content: (
         <Tile

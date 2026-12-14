@@ -84,6 +84,16 @@ const JOBS: Job[] = [
     size: 512,
     pad: 0.1,
   },
+  /*
+   * The glyph inside the home page's payment diagrams, drawn at 56–72px.
+   * Unpadded, so it fills its box exactly as the master did; the master is
+   * ~800 KB and was being preloaded to paint a thumbnail.
+   */
+  {
+    from: MASTERS.mark,
+    to: path.join(BRAND, 'mark-inline.png'),
+    size: 192,
+  },
 ];
 
 /**

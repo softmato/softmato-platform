@@ -1,51 +1,50 @@
-import type { Tier } from '@/lib/plans/tiers';
+export type PlanLevel = 1 | 2 | 3;
 
 /**
  * One monoline mark per plan: a hub with more linked parts at each step —
- * one link for static, three for advanced, a joined network for custom. Ink
+ * one link for the first plan, three for the second, a joined network for the
+ * third. Every plan on the site uses these three, whatever the service. Ink
  * only, with a single brand dot in the hub, so the marks read as one family
  * and never compete with the text.
  */
 type Point = [number, number];
 
-const MARKS: Record<
-  Tier['id'],
-  { hub: Point; nodes: Point[]; ring?: Point[] }
-> = {
-  static: { hub: [32, 48], nodes: [[32, 14]] },
-  advanced: {
-    hub: [32, 48],
-    nodes: [
-      [32, 12],
-      [9, 26],
-      [55, 26],
-    ],
-  },
-  custom: {
-    hub: [32, 34],
-    nodes: [
-      [32, 8],
-      [9, 20],
-      [55, 20],
-      [12, 54],
-      [52, 54],
-    ],
-    ring: [
-      [9, 20],
-      [32, 8],
-      [55, 20],
-    ],
-  },
-};
+const MARKS: Record<PlanLevel, { hub: Point; nodes: Point[]; ring?: Point[] }> =
+  {
+    1: { hub: [32, 48], nodes: [[32, 14]] },
+    2: {
+      hub: [32, 48],
+      nodes: [
+        [32, 12],
+        [9, 26],
+        [55, 26],
+      ],
+    },
+    3: {
+      hub: [32, 34],
+      nodes: [
+        [32, 8],
+        [9, 20],
+        [55, 20],
+        [12, 54],
+        [52, 54],
+      ],
+      ring: [
+        [9, 20],
+        [32, 8],
+        [55, 20],
+      ],
+    },
+  };
 
 export function PlanArt({
-  plan,
+  level,
   className,
 }: {
-  plan: Tier['id'];
+  level: PlanLevel;
   className?: string;
 }) {
-  const { hub, nodes, ring } = MARKS[plan];
+  const { hub, nodes, ring } = MARKS[level];
 
   return (
     <svg

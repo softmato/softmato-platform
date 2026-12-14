@@ -43,7 +43,10 @@ const LAYERS = [
 
 export function PaymentCardsArt({ className }: { className?: string }) {
   return (
-    <div aria-hidden="true" className={cn('pointer-events-none', className)}>
+    <div
+      aria-hidden="true"
+      className={cn('pointer-events-none max-sm:scale-[0.86]', className)}
+    >
       {LAYERS.map((layer, i) => {
         const payment = PAYMENTS[i];
         if (!payment) return null;

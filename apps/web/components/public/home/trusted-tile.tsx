@@ -35,7 +35,7 @@ export function TrustedTile({ slot }: { slot: TrustedSlot }) {
           <span aria-hidden="true" className="trusted-pop trusted-plus">
             +
           </span>
-          <span className="trusted-pop text-[12px] font-medium">
+          <span className="trusted-pop sr-only text-[12px] font-medium sm:not-sr-only">
             Waiting for you
           </span>
         </div>

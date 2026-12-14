@@ -9,7 +9,6 @@ import {
   DEFAULT_OG_IMAGE,
   isProductionSite,
   origin,
-  siteUrl,
 } from '@/lib/seo/site';
 
 /**
@@ -68,12 +67,17 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  alternates: { canonical: '/' },
+  /*
+   * No `alternates.canonical` and no `openGraph.url` here. Both are inherited
+   * by every page that does not set its own, so a default of `/` told Google
+   * that `/blog` (no CMS row, so no metadata of its own) was a copy of the
+   * home page. Each page declares its own canonical; a page that forgets gets
+   * none, which is harmless, rather than the home page's, which de-indexes it.
+   */
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
     locale: 'en_US',
-    url: siteUrl('/'),
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],

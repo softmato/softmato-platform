@@ -212,7 +212,18 @@ describe('content nodes', () => {
     const node = blogPostingNode({ slug: 'why', title: 'Why' });
 
     /* blog_posts has no author column; the company is the author. */
-    expect(node.author).toEqual({ '@id': siteUrl('/#organization') });
+    expect(node.author).toEqual({
+      '@type': 'Organization',
+      '@id': siteUrl('/#organization'),
+      name: 'Softmato',
+      url: siteUrl('/'),
+    });
+  });
+
+  test('a post with no cover still carries an image', () => {
+    const node = blogPostingNode({ slug: 'why', title: 'Why' });
+
+    expect(node.image).toBe(siteUrl('/opengraph-image'));
   });
 
   test('a service points at the organisation rather than describing it', () => {

@@ -2,7 +2,7 @@ import 'server-only';
 
 import { compact } from './json-ld';
 import { ORGANIZATION_ID } from './organization';
-import { SITE_NAME, origin, siteUrl } from './site';
+import { DEFAULT_OG_IMAGE, SITE_NAME, origin, siteUrl } from './site';
 
 /**
  * Structured data for the kinds of content page this site has: a post, a
@@ -31,6 +31,16 @@ function iso(date: Date | null | undefined): string | undefined {
   return date ? date.toISOString() : undefined;
 }
 
+/** The company by `@id`, plus the name and URL a consumer needs on its own. */
+function organizationRef() {
+  return {
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID(),
+    name: SITE_NAME,
+    url: siteUrl('/'),
+  };
+}
+
 export function blogPostingNode(post: {
   slug: string;
   title: string;
@@ -51,7 +61,8 @@ export function blogPostingNode(post: {
     url,
     headline: post.title,
     description: post.metaDescription ?? post.excerpt ?? undefined,
-    image: absoluteImage(post.coverImageUrl),
+    // The shared social card when there is no cover; Article wants an image.
+    image: absoluteImage(post.coverImageUrl ?? DEFAULT_OG_IMAGE),
     datePublished: iso(post.publishedAt),
     /*
      * `dateModified` is the row's `updatedAt`, which moves when the founder
@@ -62,9 +73,13 @@ export function blogPostingNode(post: {
     /*
      * The blog_posts table has no author column, so the company is the author.
      * Naming a person here would be inventing one.
+     *
+     * Named, not a bare `@id` like the other builders: the Organization block
+     * is only on the home page, and Google's Article check reads `author.name`
+     * from the post's own page, so a bare reference reported a missing author.
      */
-    author: { '@id': ORGANIZATION_ID() },
-    publisher: { '@id': ORGANIZATION_ID() },
+    author: organizationRef(),
+    publisher: organizationRef(),
     keywords: post.tags?.length ? post.tags.join(', ') : undefined,
     inLanguage: 'en',
   });

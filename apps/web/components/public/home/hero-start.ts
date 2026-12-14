@@ -32,6 +32,30 @@
  */
 let pending: Promise<void> | null = null;
 
+/*
+ * The entrance is for the document's first paint of `/`, not for every mount.
+ *
+ * Module state lives exactly as long as the document: a refresh resets it, a
+ * client-side navigation back to the home page does not — which is the
+ * difference between "the page loaded" and "the hero component mounted again".
+ * Without this the hero rebuilt itself, light and letters and all, every time
+ * the reader came back to it from another page.
+ */
+const landedOnHome =
+  typeof window !== 'undefined' && window.location.pathname === '/';
+let played = false;
+
+/**
+ * True once the hero's entrance is not going to play (again): it already did in
+ * this document, or the document did not start on the home page. Call it from
+ * an effect or an initialiser, never during a server render — the server has no
+ * answer, and says "not yet", which is what the first client render says too.
+ */
+export function heroDone(): boolean {
+  if (typeof window === 'undefined') return false;
+  return played || !landedOnHome;
+}
+
 /** Long enough for a cached font, short enough not to be a stall. */
 const FONT_WAIT_CAP = 450;
 
@@ -48,6 +72,7 @@ export function heroStart(): Promise<void> {
     const go = () => {
       if (settled) return;
       settled = true;
+      played = true;
       resolve();
     };
 

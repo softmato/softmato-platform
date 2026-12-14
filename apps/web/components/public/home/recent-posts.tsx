@@ -61,7 +61,7 @@ export async function RecentPosts() {
                   {String(index + 1).padStart(2, '0')}
                 </span>
 
-                <span className="min-w-0 flex-1">
+                <span className="min-w-0 max-sm:order-last max-sm:basis-full sm:flex-1">
                   <span className="headline block text-[clamp(1.15rem,2.2vw,1.5rem)] transition-colors duration-200 group-hover:text-primary">
                     {post.title}
                   </span>
@@ -75,7 +75,7 @@ export async function RecentPosts() {
                 {post.publishedAt ? (
                   <BsDate
                     date={post.publishedAt}
-                    className="numeric shrink-0 text-[12px] text-muted-foreground"
+                    className="numeric ml-auto shrink-0 text-[12px] text-muted-foreground"
                   />
                 ) : null}
               </Link>

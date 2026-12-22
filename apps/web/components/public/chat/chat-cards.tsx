@@ -10,6 +10,7 @@ import {
   Send,
 } from 'lucide-react';
 
+import { ContactCard } from './chat-contact-card';
 import type { ChatCard } from './use-chat';
 
 /**
@@ -23,10 +24,13 @@ export function ChatCardView({
   card,
   onSend,
   disabled,
+  last,
 }: {
   card: ChatCard;
   onSend: Send;
   disabled: boolean;
+  /** Is this the latest answer? */
+  last: boolean;
 }) {
   const data = card.data ?? {};
   switch (card.tool) {
@@ -56,6 +60,11 @@ export function ChatCardView({
       return (
         <LinkList title="Our products" items={asArray<Item>(data.products)} />
       );
+    case 'ask_contact_details':
+      // Once the chat has moved on, the form has been sent or passed over.
+      return last ? (
+        <ContactCard data={data} onSend={onSend} disabled={disabled} />
+      ) : null;
     case 'request_quote':
       return <ConfirmCard kind="quote" data={data} />;
     case 'message_team':
@@ -321,6 +330,7 @@ function ConfirmCard({
   if (kind === 'quote' && data.projectType)
     rows.push(['Project', String(data.projectType)]);
   if (data.name) rows.push(['Name', String(data.name)]);
+  if (data.phone) rows.push(['Phone', String(data.phone)]);
   if (data.email) rows.push(['Email', String(data.email)]);
   if (data.reference) rows.push(['Reference', String(data.reference)]);
 

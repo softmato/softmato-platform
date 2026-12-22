@@ -14,10 +14,12 @@
 import { z } from 'zod';
 
 import { TIERS } from '@/lib/plans/tiers';
+import { normalisePhone, PHONE_HELP } from '@/lib/contact/phone';
 import { UPCOMING_PRODUCTS } from '@/lib/products/upcoming';
 
 import type { LlmTool } from './agent/llm';
 import { BOOKING_PREFIX, slotKey, type EnquiryStore } from './agent/store';
+import { gavePhone } from './agent/visitor';
 import { speakSlot } from './format-reply';
 import { retrieveContext } from './retrieve-context';
 import { generateSlots, isOfferedSlot } from './slots';
@@ -32,6 +34,8 @@ export interface CatalogItem {
 export interface Catalog {
   services(): Promise<CatalogItem[]>;
   products(): Promise<CatalogItem[]>;
+  /** Everything a service page says, by its slug. */
+  service(slug: string): Promise<{ title: string; text: string } | null>;
 }
 
 export interface ToolContext {
@@ -47,6 +51,12 @@ export interface ToolContext {
    * clear yes, so the model cannot book or send on its own say-so.
    */
   lastUserMessage?: string;
+  /** Everything the visitor wrote. A phone number must come from here. */
+  visitorWords?: string;
+  /** The chat so far, saved with an enquiry so the founders have context. */
+  transcript?: string;
+  /** The page the visitor is reading (see `readingPage`). */
+  page?: string | null;
 }
 
 export interface ToolResult {
@@ -68,7 +78,8 @@ const contactFields = {
   },
   phone: {
     type: 'string',
-    description: 'Phone or WhatsApp number, only if the visitor gave one.',
+    description:
+      'Phone or WhatsApp number, exactly as the visitor typed it. Never guess or fill in one.',
   },
   visitor_confirmed: {
     type: 'boolean',
@@ -98,6 +109,22 @@ export const AI_TOOL_DEFINITIONS: LlmTool[] = [
     description:
       'The services Softmato offers right now, with a link to each service page.',
     parameters: { type: 'object', properties: {} },
+  },
+  {
+    name: 'get_service_details',
+    description:
+      'Everything one service page says: what is included, how the work goes, common questions. Use it when the visitor asks about a particular service, or is reading its page.',
+    parameters: {
+      type: 'object',
+      properties: {
+        slug: {
+          type: 'string',
+          description:
+            'The last part of the service link, e.g. "seo" from /services/seo. list_services has them.',
+        },
+      },
+      required: ['slug'],
+    },
   },
   {
     name: 'get_plans',
@@ -138,9 +165,33 @@ export const AI_TOOL_DEFINITIONS: LlmTool[] = [
     },
   },
   {
+    name: 'ask_contact_details',
+    description:
+      'Shows the visitor a short form for their name, phone number and email, with a button that confirms and sends. Use it instead of asking for these one by one, once you know what the call, quote or message is about. Pressing the button comes back to you as their yes together with the details.',
+    parameters: {
+      type: 'object',
+      properties: {
+        purpose: {
+          type: 'string',
+          enum: ['booking', 'quote', 'message'],
+          description: 'What happens once they press the button.',
+        },
+        summary: {
+          type: 'string',
+          description:
+            'One line shown above the form saying what will be booked or sent, in the visitor\'s language. E.g. "Call on Mon 7 Dec, 10:00 am, about an online shop".',
+        },
+        name: { type: 'string', description: 'Their name, if they gave it.' },
+        phone: { type: 'string', description: 'Their phone, if they gave it.' },
+        email: { type: 'string', description: 'Their email, if they gave it.' },
+      },
+      required: ['purpose', 'summary'],
+    },
+  },
+  {
     name: 'book_discovery_call',
     description:
-      'Book a 15-minute discovery call in one of the open slots. Needs name, email, the slot (date + time exactly as get_available_slots returned it) and what they want to talk about. Confirm with the visitor first.',
+      'Book a 15-minute discovery call in one of the open slots. Needs name, phone, email, the slot (date + time exactly as get_available_slots returned it) and what they want to talk about. Confirm with the visitor first.',
     parameters: {
       type: 'object',
       properties: {
@@ -153,13 +204,21 @@ export const AI_TOOL_DEFINITIONS: LlmTool[] = [
             'What the visitor wants to talk about, in a sentence or two.',
         },
       },
-      required: ['name', 'email', 'date', 'time', 'topic', 'visitor_confirmed'],
+      required: [
+        'name',
+        'phone',
+        'email',
+        'date',
+        'time',
+        'topic',
+        'visitor_confirmed',
+      ],
     },
   },
   {
     name: 'request_quote',
     description:
-      "Send the visitor's project to the founders so they can reply with a quote. Gather the project details in conversation first, then confirm with the visitor.",
+      "Send the visitor's project to the founders so they can get back with a quote. Gather the project details in conversation first, then confirm with the visitor.",
     parameters: {
       type: 'object',
       properties: {
@@ -199,6 +258,7 @@ export const AI_TOOL_DEFINITIONS: LlmTool[] = [
       },
       required: [
         'name',
+        'phone',
         'email',
         'project_type',
         'description',
@@ -220,7 +280,7 @@ export const AI_TOOL_DEFINITIONS: LlmTool[] = [
             'The message for the team, with enough context to reply.',
         },
       },
-      required: ['name', 'email', 'message', 'visitor_confirmed'],
+      required: ['name', 'phone', 'email', 'message', 'visitor_confirmed'],
     },
   },
 ];
@@ -241,7 +301,18 @@ const contactSchema = z.object({
     .string()
     .trim()
     .email('That email does not look right. Ask the visitor to check it.'),
-  phone: optionalText,
+  phone: z
+    .string()
+    .default('')
+    .transform((raw, issue) => {
+      const phone = normalisePhone(raw);
+      if (phone) return phone;
+      issue.addIssue({
+        code: 'custom',
+        message: `${raw.trim() ? PHONE_HELP : 'The founders need a phone number to reach the visitor.'} Call ask_contact_details now, so they can type it.`,
+      });
+      return z.NEVER;
+    }),
   visitor_confirmed: z.literal(true, {
     errorMap: () => ({
       message:
@@ -322,6 +393,19 @@ export async function executeTool(
     };
   }
 
+  if (
+    WRITE_TOOLS.has(tool) &&
+    ctx.visitorWords !== undefined &&
+    !gavePhone(ctx.visitorWords, normalisePhone(String(args.phone ?? '')) ?? '')
+  ) {
+    return {
+      tool,
+      ok: false,
+      error:
+        'The visitor has not given that phone number. Call ask_contact_details so they can type it themselves.',
+    };
+  }
+
   try {
     switch (tool) {
       case 'search_knowledge':
@@ -332,6 +416,10 @@ export async function executeTool(
           ok: true,
           data: { services: await ctx.catalog.services() },
         };
+      case 'get_service_details':
+        return await serviceDetails(args, ctx);
+      case 'ask_contact_details':
+        return askContactDetails(args, ctx);
       case 'list_products':
         return {
           tool,
@@ -369,6 +457,29 @@ export async function executeTool(
   }
 }
 
+const NEPALI_YES = new Set([
+  'हो',
+  'हजुर',
+  'हुन्छ',
+  'हस्',
+  'ठीक',
+  'ठिक',
+  'ओके',
+  'गर्नुस्',
+  'गर्नुहोस्',
+  'पठाउनुस्',
+  'पठाउनुहोस्',
+]);
+const NEPALI_NO = new Set([
+  'होइन',
+  'हैन',
+  'छैन',
+  'हुँदैन',
+  'पर्दैन',
+  'पर्खनुस्',
+  'पर्खनुहोस्',
+]);
+
 /**
  * Did the visitor's latest message agree to go ahead? Deliberately simple:
  * a clear yes in English or romanised Nepali, and no "no" or "wait" at the
@@ -376,10 +487,17 @@ export async function executeTool(
  */
 export function saidYes(message: string): boolean {
   const text = message.trim().toLowerCase();
+
+  // Devanagari, word by word: \b only knows Latin letters, and हो (yes) is
+  // also the start of होटल (hotel) and होइन (no).
+  const words = text.split(/[\s,.!?।]+/);
+  if (words.some((w) => NEPALI_NO.has(w))) return false;
+  if (words.some((w) => NEPALI_YES.has(w))) return true;
+
   if (/^(no|nope|nah|not|don'?t|wait|hold on|change|cancel)\b/.test(text)) {
     return false;
   }
-  return /\b(yes|yeah|yep|yup|ya|ok|okay|okk?|sure|confirm(ed)?|go ahead|book it|send it|do it|please do|correct|sounds good|perfect|that'?s right|haan|ho|hajur|huncha|thik cha|thikcha)\b/.test(
+  return /\b(yes|yeah|yep|yup|ya|ok|okay|okk?|sure|confirm(ed)?|go ahead|book it|send it|do it|please do|correct|sounds good|perfect|that'?s right|haan|ho|hajur|hunchh?a|hus|thik chh?a|thikchh?a)\b/.test(
     text,
   );
 }
@@ -394,6 +512,55 @@ async function searchKnowledge(
     ok: true,
     data: {
       results: found.map((c) => ({ source: c.filename, text: c.content })),
+    },
+  };
+}
+
+async function serviceDetails(
+  args: Record<string, unknown>,
+  ctx: ToolContext,
+): Promise<ToolResult> {
+  const tool = 'get_service_details';
+  // Models pass "/services/seo" as often as "seo".
+  const slug = String(args.slug ?? '')
+    .split('/')
+    .pop() as string;
+  const found = await ctx.catalog.service(slug);
+  return found
+    ? { tool, ok: true, data: { ...found, url: `/services/${slug}` } }
+    : {
+        tool,
+        ok: false,
+        error: `There is no service "${slug}". Call list_services for the real ones.`,
+      };
+}
+
+const CONTACT_PURPOSES = ['booking', 'quote', 'message'];
+
+/** Draws the contact form. What the model prefills must be the visitor's. */
+function askContactDetails(
+  args: Record<string, unknown>,
+  ctx: ToolContext,
+): ToolResult {
+  const said = (ctx.visitorWords ?? '').toLowerCase();
+  const given = (key: 'name' | 'email') => {
+    const value = String(args[key] ?? '').trim();
+    return value && said.includes(value.toLowerCase()) ? value : '';
+  };
+  const phone = normalisePhone(String(args.phone ?? ''));
+  const purpose = String(args.purpose ?? '');
+  return {
+    tool: 'ask_contact_details',
+    ok: true,
+    data: {
+      purpose: CONTACT_PURPOSES.includes(purpose) ? purpose : 'message',
+      summary: String(args.summary ?? '')
+        .trim()
+        .slice(0, 200),
+      name: given('name'),
+      email: given('email'),
+      phone: phone && gavePhone(said, phone) ? phone : '',
+      note: 'The form is on their screen. Write one short line asking them to fill it in, then stop. Do not book or send anything yet.',
     },
   };
 }
@@ -524,6 +691,8 @@ async function bookCall(
     subject: `${BOOKING_PREFIX} ${parsed.date} ${parsed.time} (website chat)`,
     message: parsed.topic,
     slot: { date: parsed.date, time: parsed.time },
+    transcript: ctx.transcript,
+    page: ctx.page,
     ipHash: ctx.ipHash,
     userAgent: ctx.userAgent,
   });
@@ -537,6 +706,7 @@ async function bookCall(
       date: parsed.date,
       time: parsed.time,
       name: parsed.name,
+      phone: parsed.phone,
       email: parsed.email,
       confirmationEmailSent: Boolean(saved.visitorNotified),
     },
@@ -579,6 +749,8 @@ async function requestQuote(
     phone: parsed.phone,
     subject: `Quote request: ${label}${parsed.company ? ` for ${parsed.company}` : ''}`,
     message: lines.join('\n'),
+    transcript: ctx.transcript,
+    page: ctx.page,
     ipHash: ctx.ipHash,
     userAgent: ctx.userAgent,
   });
@@ -590,8 +762,10 @@ async function requestQuote(
       reference: saved.reference,
       projectType: label,
       name: parsed.name,
+      phone: parsed.phone,
       email: parsed.email,
-      reply: 'The founders reply by email, usually within one working day.',
+      reply:
+        'The founders get back by phone or email, usually within one working day.',
     },
   };
 }
@@ -609,6 +783,8 @@ async function messageTeam(
     phone: parsed.phone,
     subject: 'Message from the website chat',
     message: parsed.message,
+    transcript: ctx.transcript,
+    page: ctx.page,
     ipHash: ctx.ipHash,
     userAgent: ctx.userAgent,
   });
@@ -619,8 +795,10 @@ async function messageTeam(
     data: {
       reference: saved.reference,
       name: parsed.name,
+      phone: parsed.phone,
       email: parsed.email,
-      reply: 'The founders reply by email, usually within one working day.',
+      reply:
+        'The founders get back by phone or email, usually within one working day.',
     },
   };
 }
@@ -628,6 +806,9 @@ async function messageTeam(
 /* ------------------------------------------------------------------------ */
 /* Catalog                                                                  */
 /* ------------------------------------------------------------------------ */
+
+/** About 1,500 tokens: a whole service page, with room to spare. */
+const MAX_SERVICE_CHARS = 6_000;
 
 /**
  * Services and products from the CMS, the same rows the site shows. If the
@@ -652,6 +833,23 @@ export function cmsCatalog(): Catalog {
         console.warn('[ai] services from CMS failed:', err);
       }
       return fallbackServices();
+    },
+    async service(slug) {
+      try {
+        const { getService } = await import('@/lib/cms/public-queries');
+        const row = await getService(slug);
+        return row
+          ? {
+              title: row.title,
+              text: `${row.summary ?? ''}\n\n${row.body}`
+                .trim()
+                .slice(0, MAX_SERVICE_CHARS),
+            }
+          : null;
+      } catch (err) {
+        console.warn('[ai] service page from CMS failed:', err);
+        return null;
+      }
     },
     async products() {
       const upcoming = UPCOMING_PRODUCTS.map((p) => ({

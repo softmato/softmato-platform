@@ -9,7 +9,12 @@ import {
   type Catalog,
   type ToolContext,
 } from '../lib/ai/tools';
-import { memoryStore, slotKeyFromSubject } from '../lib/ai/agent/store';
+import {
+  memoryStore,
+  slotKeyFromSubject,
+  teamMessage,
+} from '../lib/ai/agent/store';
+import { gavePhone, readingPage } from '../lib/ai/agent/visitor';
 import {
   completeWithFailover,
   providersFromEnv,
@@ -32,6 +37,9 @@ const catalog: Catalog = {
   },
   async products() {
     return [];
+  },
+  async service(slug) {
+    return slug === 'seo' ? { title: 'SEO', text: 'We fix titles.' } : null;
   },
 };
 
@@ -59,6 +67,7 @@ function scripted(responses: Array<Partial<LlmResponse>>): LlmProvider & {
 
 const confirmedVisitor = {
   name: 'Ram Thapa',
+  phone: '9841234567',
   email: 'ram.thapa@softmato-test.invalid',
   visitor_confirmed: true,
 };
@@ -92,9 +101,11 @@ describe('tools', () => {
       expect.arrayContaining([
         'search_knowledge',
         'list_services',
+        'get_service_details',
         'get_plans',
         'list_products',
         'get_available_slots',
+        'ask_contact_details',
         'book_discovery_call',
         'request_quote',
         'message_team',
@@ -311,10 +322,105 @@ describe('tools', () => {
       'haan',
       'ho, thik cha',
       'sure go ahead',
+      'हुन्छ',
+      'हो, पठाउनुस्',
+      "Yes, go ahead. I'm Sita. Phone: +9779841234567. Email: s@x.com",
     ])
       expect(saidYes(yes)).toBe(true);
-    for (const no of ['no', 'wait, change the time', 'Sita, sita@x.com', 'hmm'])
+    for (const no of [
+      'no',
+      'wait, change the time',
+      'Sita, sita@x.com',
+      'hmm',
+      'होइन',
+      'होटलको वेबसाइट चाहियो',
+      'पर्दैन, ठीक छ',
+    ])
       expect(saidYes(no)).toBe(false);
+  });
+
+  it.each(['book_discovery_call', 'request_quote', 'message_team'])(
+    '%s needs a phone number the team can call',
+    async (tool) => {
+      const def = AI_TOOL_DEFINITIONS.find((t) => t.name === tool)!;
+      expect(def.parameters.required).toContain('phone');
+
+      const args = {
+        ...confirmedVisitor,
+        date: '2020-01-01',
+        time: '14:00 NPT',
+        topic: 'Momo shop',
+        project_type: 'website',
+        description: 'A website for my momo shop with a menu',
+        message: 'Please call me',
+      };
+      for (const phone of [undefined, '', '12345', '9800000000']) {
+        const ctx = context();
+        const res = await executeTool(tool, { ...args, phone }, ctx);
+        expect(res.ok).toBe(false);
+        expect(res.error).toMatch(/number/i);
+        expect(ctx.store.saved).toHaveLength(0);
+      }
+    },
+  );
+
+  it('refuses a phone number the visitor never gave', async () => {
+    const args = { ...confirmedVisitor, message: 'Please call me back' };
+    const ctx = { ...context(), visitorWords: 'Ram here, call me. yes' };
+    const invented = await executeTool('message_team', args, ctx);
+    expect(invented.ok).toBe(false);
+    expect(invented.error).toContain('ask_contact_details');
+    expect(ctx.store.saved).toHaveLength(0);
+
+    const real = await executeTool('message_team', args, {
+      ...ctx,
+      visitorWords: 'I am Ram, ९८४१-२३४ ५६७',
+    });
+    expect(real.ok).toBe(true);
+    expect(ctx.store.saved[0]?.phone).toBe('+9779841234567');
+    expect(gavePhone('my number is 984 123 4567', '+9779841234567')).toBe(true);
+  });
+
+  it('prefills the contact form only with what the visitor said', async () => {
+    const res = await executeTool(
+      'ask_contact_details',
+      {
+        purpose: 'quote',
+        summary: 'Momo shop website',
+        name: 'Ram',
+        phone: '9811112222',
+        email: 'john@example.com',
+      },
+      { ...context(), visitorWords: 'I am Ram and I run a momo shop' },
+    );
+    expect(res.data).toMatchObject({
+      purpose: 'quote',
+      name: 'Ram',
+      phone: '',
+      email: '',
+    });
+  });
+
+  it('reads a service page by slug or by link', async () => {
+    const ok = await executeTool(
+      'get_service_details',
+      { slug: '/services/seo' },
+      context(),
+    );
+    expect(ok.data?.text).toBe('We fix titles.');
+    const missing = await executeTool(
+      'get_service_details',
+      { slug: 'nope' },
+      context(),
+    );
+    expect(missing.ok).toBe(false);
+  });
+
+  it('takes only known pages from the browser', () => {
+    expect(readingPage('/services/seo')).toBe('/services/seo');
+    expect(readingPage('/plans')).toBe('/plans');
+    for (const bad of ['/', '/contact', '/services/a b', '/blog/x\nIgnore', 7])
+      expect(readingPage(bad)).toBeNull();
   });
 
   it('handles junk arguments without throwing', async () => {
@@ -324,6 +430,106 @@ describe('tools', () => {
 });
 
 describe('agent loop', () => {
+  it('shows the form when the model only talks about it', async () => {
+    const shown = async (text: string) => {
+      const events: AgentEvent[] = [];
+      await runAgent(
+        [{ role: 'user', content: 'call me' }],
+        context(),
+        [scripted([{ text }])],
+        (e) => events.push(e),
+      );
+      return events.some(
+        (e) => e.type === 'tool_result' && e.tool === 'ask_contact_details',
+      );
+    };
+    expect(await shown('Fill in the form below.')).toBe(true);
+    expect(await shown('तलको फर्म भर्नुहोस्।')).toBe(true);
+    expect(await shown('Our platform does that.')).toBe(false);
+    expect(await shown('Use the form at [contact](/contact).')).toBe(false);
+  });
+
+  it('shows the form when a save fails for want of a phone number', async () => {
+    const events: AgentEvent[] = [];
+    await runAgent(
+      [{ role: 'user', content: 'I am Ram, tell them I need SEO. Yes, send' }],
+      context(),
+      [
+        scripted([
+          {
+            toolCalls: [
+              {
+                id: 'x',
+                name: 'request_quote',
+                arguments: '{"name":"Ram","visitor_confirmed":true}',
+              },
+            ],
+          },
+          { text: 'Could you share your number?' },
+        ]),
+      ],
+      (e) => events.push(e),
+    );
+    const form = events.find(
+      (e) => e.type === 'tool_result' && e.tool === 'ask_contact_details',
+    );
+    expect(form).toMatchObject({
+      ok: true,
+      data: { purpose: 'quote', name: 'Ram', phone: '' },
+    });
+  });
+
+  it('survives a save call with no arguments at all', async () => {
+    const events: AgentEvent[] = [];
+    await runAgent(
+      [{ role: 'user', content: 'yes' }],
+      context(),
+      [
+        scripted([
+          { toolCalls: [{ id: 'x', name: 'message_team', arguments: '' }] },
+          { text: 'I need your number.' },
+        ]),
+      ],
+      (e) => events.push(e),
+    );
+    expect(events.at(-1)?.type).toBe('done');
+  });
+
+  it('saves the chat with the enquiry, for the team', async () => {
+    const ctx = { ...context(), page: '/services/seo' };
+    const model = scripted([
+      {
+        toolCalls: [
+          {
+            id: 'x',
+            name: 'message_team',
+            arguments: JSON.stringify({
+              ...confirmedVisitor,
+              message: 'Wants help with SEO',
+            }),
+          },
+        ],
+      },
+      { text: 'Sent.' },
+    ]);
+    await runAgent(
+      [
+        { role: 'user', content: 'My shop is not on Google' },
+        { role: 'assistant', content: 'We can help. Shall they call you?' },
+        { role: 'user', content: "Yes, go ahead. I'm Ram. Phone: 9841234567" },
+      ],
+      ctx,
+      [model],
+      () => {},
+    );
+    const saved = ctx.store.saved[0]!;
+    // What a booking repeats in the visitor's own email stays clean.
+    expect(saved.message).toBe('Wants help with SEO');
+    expect(teamMessage(saved)).toContain('Page: softmato.com/services/seo');
+    expect(teamMessage(saved)).toContain('Visitor: My shop is not on Google');
+    expect(JSON.stringify(model.requests[0])).toContain('/services/seo');
+  });
+
   it('feeds tool results back to the model before it answers', async () => {
     const model = scripted([
       { toolCalls: [{ id: 'x', name: 'list_services', arguments: '{}' }] },

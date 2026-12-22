@@ -33,6 +33,7 @@ import type { AgentEvent, ChatTurn } from './run';
 export const CACHEABLE_TOOLS = new Set([
   'search_knowledge',
   'list_services',
+  'get_service_details',
   'get_plans',
   'list_products',
 ]);

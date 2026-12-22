@@ -35,6 +35,10 @@ export interface EnquiryInput {
   message: string;
   /** For bookings: the slot, so it can be marked taken. */
   slot?: { date: string; time: string } | undefined;
+  /** The chat behind it. For the team only, never in the visitor's email. */
+  transcript?: string | undefined;
+  /** The page the visitor was reading. */
+  page?: string | null | undefined;
   ipHash?: string | null | undefined;
   userAgent?: string | null | undefined;
 }
@@ -114,6 +118,7 @@ export function databaseStore(): EnquiryStore {
 
     async save(input) {
       const { contactSubmissions, db } = await import('@softmato/db');
+      const forTeam = teamMessage(input);
       const [saved] = await db
         .insert(contactSubmissions)
         .values({
@@ -121,7 +126,7 @@ export function databaseStore(): EnquiryStore {
           email: input.email,
           phone: input.phone ?? null,
           subject: input.subject,
-          message: input.message,
+          message: forTeam,
           ipHash: input.ipHash ?? null,
           userAgent: input.userAgent ?? null,
         })
@@ -141,7 +146,7 @@ export function databaseStore(): EnquiryStore {
         email: input.email,
         phone: input.phone ?? null,
         subject: input.subject,
-        message: input.message,
+        message: forTeam,
       }).catch(() => ({ sent: false }));
 
       let visitorNotified: boolean | undefined;
@@ -171,6 +176,17 @@ export function databaseStore(): EnquiryStore {
       };
     },
   };
+}
+
+/** What the founders read: the enquiry, then how the chat got there. */
+export function teamMessage(input: EnquiryInput): string {
+  return [
+    input.message,
+    input.page ? `Page: softmato.com${input.page}` : null,
+    input.transcript ? `--- Chat with Mato ---\n${input.transcript}` : null,
+  ]
+    .filter(Boolean)
+    .join('\n\n');
 }
 
 function mirrorToMemory(input: EnquiryInput, reference: string): void {

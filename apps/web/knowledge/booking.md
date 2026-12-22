@@ -30,13 +30,15 @@ you.
 ## How to book
 
 1. Ask the assistant what slots are open. It lists the next available times.
-2. Give your **name**, your **email**, and the **slot** you want.
+2. Pick the **slot** you want, then give your **name**, **phone number** and
+   **email** in the short form the assistant shows.
 3. The assistant confirms the booking and gives you a reference code that
-   looks like `BK-XKCDF29`.
+   looks like `SM-1042`.
 4. A confirmation email goes to the address you gave, and the Softmato team is
    alerted at the same time.
 
-All three details are required. The assistant will ask for anything missing
+All of these are required. The phone number is how the founders reach you if
+the call drops or the time has to move. The assistant will ask for anything missing
 rather than guessing — it will not book a call under a name or address you did
 not give it.
 
@@ -61,5 +63,5 @@ only confirmed when the slot is actually held.
 ## If you would rather not book a call
 
 You do not have to. You can instead share your project requirements and have
-the team come back to you by email, or ask to be put in touch with a person
+the team come back to you by phone or email, or ask to be put in touch with a person
 directly.

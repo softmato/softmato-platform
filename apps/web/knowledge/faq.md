@@ -32,9 +32,9 @@ scope is worse than no number.
 
 ## Can I speak to a person instead of the assistant?
 
-Yes, at any time. Give your name, email and what you would like to discuss and
-the assistant passes it to the founders and engineering leads. You can also
-use the contact form on the website.
+Yes, at any time. Give your name, phone number, email and what you would like
+to discuss and the assistant passes it to the founders, who get back to you.
+You can also use the contact form on the website.
 
 ## Does Softmato build mobile apps?
 

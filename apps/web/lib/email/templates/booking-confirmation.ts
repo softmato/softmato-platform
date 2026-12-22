@@ -1,5 +1,6 @@
 import { formatBsWithAd } from '@/lib/format/date';
 import type { EmailCategory } from '../categories';
+import { escapeHtml } from '../html';
 import type { EmailTemplate } from '../types';
 
 /**
@@ -70,15 +71,15 @@ https://softmato.com
 <body>
   <div class="card">
     <div class="header">✓ Meeting Confirmed!</div>
-    <p>Hi <strong>${data.name}</strong>,</p>
+    <p>Hi <strong>${escapeHtml(data.name)}</strong>,</p>
     <p>Your 15-minute discovery call with the <strong>Softmato Technology</strong> engineering team is officially locked in.</p>
     
     <div style="background: #0f172a; padding: 16px; border-radius: 8px; margin: 20px 0;">
       <div class="detail-row"><span class="detail-label">Reference ID:</span> <span class="badge">${data.bookingId}</span></div>
       <div class="detail-row"><span class="detail-label">Date:</span> <strong>${meetingDay(data.date)}</strong></div>
       <div class="detail-row"><span class="detail-label">Time:</span> <strong>${data.time}</strong></div>
-      ${data.phone ? `<div class="detail-row"><span class="detail-label">Contact Phone:</span> <strong>${data.phone}</strong></div>` : ''}
-      ${data.details ? `<div class="detail-row"><span class="detail-label">Topic / Notes:</span> ${data.details}</div>` : ''}
+      ${data.phone ? `<div class="detail-row"><span class="detail-label">Contact Phone:</span> <strong>${escapeHtml(data.phone)}</strong></div>` : ''}
+      ${data.details ? `<div class="detail-row"><span class="detail-label">Topic / Notes:</span> ${escapeHtml(data.details)}</div>` : ''}
     </div>
 
     <p style="font-size: 14px; color: #cbd5e1;">We look forward to learning more about your project goals and discussing technical options.</p>

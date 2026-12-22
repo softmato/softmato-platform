@@ -14,6 +14,17 @@ this file tracks what was delivered.
 
 ### Added
 
+- **Mato always gets a phone number the team can call.** Every booking, quote
+  request and message from the website chat now needs one. A short form in the
+  chat takes name, phone and email together, and its button is the visitor's
+  yes. Numbers are checked and stored as `+977…` (`lib/contact/phone.ts`), and
+  one the visitor never typed is refused, so the model cannot make one up. The
+  founders get the whole chat and the page it happened on with each enquiry,
+  and `/admin/enquiries` has Call and WhatsApp buttons.
+- **Mato knows more.** It knows which service, product, plan or blog page the
+  visitor is reading, can read a whole service page, answers in English, Nepali
+  or romanised Nepali, and takes "हुन्छ" as a yes. "Get a call back" is on the
+  chat's first screen.
 - **Deploy tracking for client sites.** A project can be linked to its own
   Vercel project (`prj_…`, admin project page). A GitHub organisation webhook
   ("Deployment statuses" → `/api/webhooks/github`, HMAC-SHA256 signed with
@@ -36,6 +47,8 @@ this file tracks what was delivered.
 
 ### Fixed
 
+- **Text typed in the chat went into the booking email as raw HTML.** The
+  visitor's name and topic are now escaped.
 - **A preview address went on the wrong Vercel project.** Saving one always
   added `<slug>.softmato.com` to Softmato's own project, taking it from the
   client site's project. It now goes on the linked Vercel project, on

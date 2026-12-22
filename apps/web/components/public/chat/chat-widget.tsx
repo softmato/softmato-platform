@@ -9,6 +9,7 @@ import {
   Layers,
   LayoutGrid,
   Mic,
+  PhoneCall,
   RotateCcw,
   Square,
   X,
@@ -36,6 +37,12 @@ const STARTERS = [
     title: 'Book a call',
     hint: '15 minutes with the founders',
     prompt: 'I want to book a call with the founders.',
+  },
+  {
+    icon: PhoneCall,
+    title: 'Get a call back',
+    hint: 'Leave your number for the founders',
+    prompt: 'I want the founders to call me back.',
   },
   {
     icon: Layers,
@@ -399,6 +406,7 @@ function AssistantMessage({
             card={card}
             onSend={onSend}
             disabled={busy}
+            last={last}
           />
         ))}
 
@@ -423,7 +431,21 @@ function FollowUps({
   onSend: (text: string) => void;
 }) {
   const tools = new Set((message.cards ?? []).map((c) => c.tool));
+  // "Shall I send it?" gets its answer as a button.
+  const asksToConfirm = /\bshall i\b[^?]*\?/i.test(message.content);
+  if (asksToConfirm) {
+    return (
+      <Chips
+        options={[
+          ['Yes, go ahead', 'Yes, go ahead.'],
+          ['Not yet', 'Not yet, I have a question.'],
+        ]}
+        onSend={onSend}
+      />
+    );
+  }
   if (
+    tools.has('ask_contact_details') ||
     tools.has('get_available_slots') ||
     tools.has('book_discovery_call') ||
     tools.has('request_quote') ||
@@ -443,9 +465,19 @@ function FollowUps({
       'I want to talk to a person from the team.',
     ]);
 
+  return <Chips options={options.slice(0, 3)} onSend={onSend} />;
+}
+
+function Chips({
+  options,
+  onSend,
+}: {
+  options: Array<[string, string]>;
+  onSend: (text: string) => void;
+}) {
   return (
     <div className="flex flex-wrap gap-1.5 pt-0.5">
-      {options.slice(0, 3).map(([label, prompt]) => (
+      {options.map(([label, prompt]) => (
         <button
           key={label}
           type="button"
@@ -462,18 +494,19 @@ function FollowUps({
 function Welcome({ onSend }: { onSend: (text: string) => void }) {
   return (
     <div className="flex min-h-full flex-col">
-      <div className="pt-2">
-        <MatoAvatar size="xl" />
-        <p className="mt-4 text-[21px] font-semibold leading-tight tracking-tight">
-          Namaste, I&apos;m Mato.
-        </p>
-        <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
-          Softmato&apos;s AI assistant. I can tell you what we build and which
-          plan fits, book a 15-minute call with the founders, or send them your
-          project for a quote.
+      <div className="pt-1">
+        <div className="flex items-center gap-3">
+          <MatoAvatar size="xl" />
+          <p className="text-[21px] font-semibold leading-tight tracking-tight">
+            Namaste, I&apos;m Mato.
+          </p>
+        </div>
+        <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">
+          Ask me what we build and which plan fits, or leave your number and the
+          founders will call you.
         </p>
       </div>
-      <p className="mt-6 mb-2 text-[12px] font-medium text-muted-foreground">
+      <p className="mt-5 mb-2 text-[12px] font-medium text-muted-foreground">
         Start with
       </p>
       <div className="shrink-0 overflow-hidden rounded-2xl border border-border bg-card">
@@ -482,7 +515,7 @@ function Welcome({ onSend }: { onSend: (text: string) => void }) {
             key={title}
             type="button"
             onClick={() => onSend(prompt)}
-            className={`group flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-surface ${i > 0 ? 'border-t border-border' : ''}`}
+            className={`group flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors hover:bg-surface ${i > 0 ? 'border-t border-border' : ''}`}
           >
             <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-surface text-primary transition-colors group-hover:bg-background">
               <Icon className="size-[18px]" aria-hidden />
@@ -651,8 +684,7 @@ function Composer({
             exit={{ opacity: 0 }}
             className="mt-2 text-center text-[11px] text-muted-foreground"
           >
-            AI answers can be wrong. The founders confirm anything important by
-            email.
+            AI answers can be wrong. The founders confirm what matters.
           </motion.p>
         )}
       </AnimatePresence>

@@ -14,6 +14,7 @@ import {
   type EnquiryFilter,
   type EnquiryRow,
 } from '@/lib/admin/enquiries-queries';
+import { normalisePhone } from '@/lib/contact/phone';
 import { enquiryTitle } from '@/lib/email/templates/contact-enquiry';
 import { cn } from '@/lib/cn';
 import { Badge } from '@/components/ui/badge';
@@ -116,6 +117,7 @@ function EnquiryCard({ enquiry }: { enquiry: EnquiryRow }) {
   const title = enquiryTitle(enquiry);
   const handled = enquiry.handledAt !== null;
   const spam = enquiry.spamReason !== null;
+  const phone = enquiry.phone ? normalisePhone(enquiry.phone) : null;
   const reply = `mailto:${enquiry.email}?subject=${encodeURIComponent(`Re: ${title}`)}`;
 
   return (
@@ -161,6 +163,24 @@ function EnquiryCard({ enquiry }: { enquiry: EnquiryRow }) {
         <a href={reply} className={buttonClasses('secondary', 'sm')}>
           Reply by email
         </a>
+        {phone ? (
+          <>
+            <a
+              href={`tel:${phone}`}
+              className={buttonClasses('secondary', 'sm')}
+            >
+              Call
+            </a>
+            <a
+              href={`https://wa.me/${phone.slice(1)}`}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonClasses('secondary', 'sm')}
+            >
+              WhatsApp
+            </a>
+          </>
+        ) : null}
 
         {spam ? null : (
           <form action={setEnquiryHandledAction}>

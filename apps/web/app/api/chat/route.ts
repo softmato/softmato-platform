@@ -2,6 +2,7 @@ import { sharedAnswerCache } from '@/lib/ai/agent/answer-cache';
 import { runAgent, type AgentEvent, type ChatTurn } from '@/lib/ai/agent/run';
 import { providersFromEnv } from '@/lib/ai/agent/llm';
 import { databaseStore } from '@/lib/ai/agent/store';
+import { readingPage } from '@/lib/ai/agent/visitor';
 import { cmsCatalog, executeTool, type ToolContext } from '@/lib/ai/tools';
 import {
   allowBooking,
@@ -16,7 +17,7 @@ export const dynamic = 'force-dynamic';
 /**
  * The website assistant.
  *
- * Takes `{ messages: [{ role, content }] }` and answers with newline-delimited
+ * Takes `{ messages: [{ role, content }], page }` and answers with newline-delimited
  * JSON events (see `AgentEvent`), so the widget can show each step as it
  * happens instead of a spinner followed by a wall of text.
  */
@@ -34,8 +35,13 @@ export async function POST(req: Request) {
   }
 
   let turns: ChatTurn[];
+  let page: string | null;
   try {
-    const body = (await req.json()) as { messages?: ChatTurn[] };
+    const body = (await req.json()) as {
+      messages?: ChatTurn[];
+      page?: unknown;
+    };
+    page = readingPage(body.page);
     turns = Array.isArray(body.messages) ? body.messages : [];
   } catch {
     return Response.json({ error: 'Invalid JSON' }, { status: 400 });
@@ -48,6 +54,7 @@ export async function POST(req: Request) {
     store: databaseStore(),
     catalog: cmsCatalog(),
     now: new Date(),
+    page,
     allowWrite: () => allowBooking(caller),
     ipHash: caller,
     userAgent: req.headers.get('user-agent'),
@@ -61,7 +68,9 @@ export async function POST(req: Request) {
 
       // A first question asked before (in any words) is answered from the
       // cache instead of the model. See lib/ai/agent/answer-cache.ts.
-      const cache = sharedAnswerCache();
+      // Not while they read a particular page: "how much is this?" has a
+      // different answer on each one.
+      const cache = page ? null : sharedAnswerCache();
       const question = cache?.questionFor(turns) ?? null;
 
       try {

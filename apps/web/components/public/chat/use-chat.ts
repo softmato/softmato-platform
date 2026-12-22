@@ -147,7 +147,10 @@ export function useChat() {
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: history }),
+          body: JSON.stringify({
+            messages: history,
+            page: window.location.pathname,
+          }),
           signal: controller.signal,
         });
         if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
@@ -186,6 +189,11 @@ export function useChat() {
                           card.ok &&
                           card.tool === 'book_discovery_call' &&
                           c.tool === 'get_available_slots'
+                        ) &&
+                        // Once saved, so has the contact form.
+                        !(
+                          card.data?.reference &&
+                          c.tool === 'ask_contact_details'
                         ),
                     ),
                     card,

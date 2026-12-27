@@ -40,8 +40,15 @@ import { FonepayClient } from './client';
 const HOSTS: Record<ProviderEnv, string> = {
   sandbox:
     'https://dev-external-gateway-new.fonepay.com/merchantThirdparty/api/merchant/third-party/v2',
-  // Issued by the bank with our merchant credentials (2026-09-21).
-  live: 'https://thirdparty-merchantapi.fonepay.com/api/merchant/third-party/v2',
+  /*
+   * Fonepay's own live host is
+   * https://thirdparty-merchantapi.fonepay.com/api/merchant/third-party/v2, and
+   * it answers only addresses in Nepal (2026-12-27: every foreign one timed
+   * out). We run on Vercel in Mumbai, so live calls go through HostelPalika's
+   * server in Kathmandu. It passes on only bodies our key signed: a new key
+   * pair must also go in there (server/internal/modules/gateway/fonepayrelay.go).
+   */
+  live: 'https://api.hostelpalika.com/api/v1/integrations/softmato/fonepay',
 };
 
 /**

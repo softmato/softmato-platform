@@ -27,6 +27,7 @@ import {
 
 import { recordAudit } from '@/lib/audit';
 import { qrSvg } from '@/lib/enrolment/qr';
+import { logPaymentError } from '@/lib/payments/log';
 import { ensureProvidersRegistered } from '@/lib/payments/providers';
 
 export type BeginPaymentResult =
@@ -109,6 +110,7 @@ export async function beginPayment(
      * returned `err.message` directly.
      */
     if (isPaymentError(error)) {
+      logPaymentError('checkout.begin', error);
       return { ok: false, message: error.publicMessage };
     }
 

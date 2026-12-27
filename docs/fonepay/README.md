@@ -30,6 +30,13 @@ the QR call answers **202**; a fresh, unscanned QR's status is **`timeout`**
 reference label is a **500**; the bank list ignores the signature; dev bank
 icons are relative paths (dropped).
 
+**The live host answers only Nepal** (2026-12-27: Mumbai, Singapore, Frankfurt
+and New York all timed out, Kathmandu answered). Vercel is not in Nepal, so live
+calls go to `api.hostelpalika.com/api/v1/integrations/softmato/fonepay`, on the
+Kathmandu server, which forwards the four calls we make and only bodies signed
+with our key. **A new key pair must also go in there** (HostelPalika,
+`server/internal/modules/gateway/fonepayrelay.go`).
+
 **Use `qrType: "DYNAMIC_QR"`, not the documented `INTENT_QR`.** On production an
 INTENT_QR scan fails in eSewa and every bank app tried ("internal server error"):
 it adds `26-11 = 15` and a `62-10` token that issuer scanners reject. DYNAMIC_QR

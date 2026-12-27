@@ -12,6 +12,15 @@ this file tracks what was delivered.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Fonepay on the checkout.** Fonepay stopped answering addresses outside
+  Nepal, so the checkout (Vercel, Mumbai) said "The payment provider is
+  unavailable" to everybody. Live calls now go through HostelPalika's server in
+  Kathmandu, which passes on only what our key signed.
+- A payment that cannot start, or cannot be checked, now logs why
+  (`lib/payments/log.ts`). It used to log nothing.
+
 ### Added
 
 - **Mato always gets a phone number the team can call.** Every booking, quote

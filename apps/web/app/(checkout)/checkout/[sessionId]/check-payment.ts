@@ -12,6 +12,7 @@
 import { isPaymentError } from '@softmato/payment-core';
 
 import { confirmSessionPayment } from '@/lib/checkout/confirm';
+import { logPaymentError } from '@/lib/payments/log';
 
 export async function checkPayment(
   sessionId: string,
@@ -25,7 +26,10 @@ export async function checkPayment(
     return outcome.state === 'settled' ? 'paid' : 'done';
   } catch (error) {
     // Fonepay down or slow. The attempt is untouched; the customer can retry.
-    if (isPaymentError(error)) return 'unreachable';
+    if (isPaymentError(error)) {
+      logPaymentError('checkout.check', error);
+      return 'unreachable';
+    }
 
     throw error;
   }

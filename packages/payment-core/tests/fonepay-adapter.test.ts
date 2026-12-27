@@ -238,6 +238,33 @@ describe('FonepayProviderAdapter', () => {
     ).toThrow(PaymentError);
   });
 
+  it('goes to Fonepay live through the server in Nepal', async () => {
+    const urls: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        urls.push(url);
+        return new Response(
+          JSON.stringify({
+            accessToken: 'Bearer tok',
+            expiresIn: 3600,
+            paymentStatus: 'pending',
+            totalTransactionAmount: '1.00',
+          }),
+        );
+      }),
+    );
+
+    await new FonepayProviderAdapter({ ...CONFIG, env: 'live' }).poll(txn);
+
+    const relay =
+      'https://api.hostelpalika.com/api/v1/integrations/softmato/fonepay';
+    expect(urls).toEqual([
+      `${relay}/login`,
+      `${relay}/thirdPartyDynamicQrGetStatus`,
+    ]);
+  });
+
   it('refuses to run without credentials', () => {
     expect(
       () => new FonepayProviderAdapter({ ...CONFIG, password: ' ' }),

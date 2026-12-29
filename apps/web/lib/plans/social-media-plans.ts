@@ -3,7 +3,8 @@ import type { ServicePlans } from './service-plan-types';
 /**
  * The tiers and their prices are the founder's, from the handwritten plan
  * sheet given on 2026-12-14 (it replaced the Basic / Standard / Premium sheet
- * of 2026-12-11). Prices are "starting from", per month, in rupees.
+ * of 2026-12-11). The video and photo counts are from the newer sheet of
+ * 2026-12-29, which gave no prices. Prices are "starting from", per month, in rupees.
  */
 export const socialMediaPlans: ServicePlans = {
   note: 'These are starting prices, per month. Tell us about your business and we will confirm the exact quote.',
@@ -17,7 +18,8 @@ export const socialMediaPlans: ServicePlans = {
         '8 to 10 engaging posts a month',
         'Content design',
         'Hashtag research',
-        '4 real videos and 4 AI videos',
+        '2 real videos and 2 AI videos',
+        '4 photos',
         'Audience engagement',
         'Ad management on Facebook and Instagram',
         'Monthly performance report',
@@ -29,9 +31,9 @@ export const socialMediaPlans: ServicePlans = {
       tagline: 'For growing businesses.',
       features: [
         '10 to 16 engaging posts a month',
-        '6 real videos and 6 AI videos',
+        '3 real videos and 3 AI videos',
         'Target audience growth',
-        '6 professional photos',
+        '6 photos',
         'Detailed monthly report',
       ],
     },
@@ -44,8 +46,9 @@ export const socialMediaPlans: ServicePlans = {
         'Advanced ad campaigns',
         'Lead generation campaigns',
         'Weekly reports and a strategy call',
-        '16 or more videos, with more fresh short-form content',
-        'More professional photos and video',
+        '4 real videos and 4 AI videos',
+        '10 graphic photos',
+        'Short, fresh content',
       ],
     },
   ],

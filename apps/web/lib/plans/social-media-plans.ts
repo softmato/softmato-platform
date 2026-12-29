@@ -48,7 +48,7 @@ export const socialMediaPlans: ServicePlans = {
         'Weekly reports and a strategy call',
         '4 real videos and 4 AI videos',
         '10 graphic photos',
-        'Short, fresh content',
+        'Extra short, fresh videos when you need more, charged per video',
       ],
     },
   ],

@@ -16,7 +16,7 @@ export interface PageDesign {
   tint: string;
 }
 
-export type Chapter = 'fit' | 'points' | 'steps' | 'impact' | 'trust';
+export type Chapter = 'fit' | 'points' | 'steps' | 'impact' | 'trust' | 'work';
 
 export const DESIGN = {
   'product-engineering': {
@@ -83,7 +83,7 @@ export const DESIGN = {
     fit: 'cards',
     steps: 'right',
     impact: 'pair',
-    order: ['impact', 'steps', 'points', 'fit', 'trust'],
+    order: ['work', 'impact', 'steps', 'points', 'fit', 'trust'],
     tint: '#fbedeb',
   },
 } satisfies Record<string, PageDesign>;

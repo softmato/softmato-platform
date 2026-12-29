@@ -16,6 +16,7 @@ import { PlanTable } from './plan-table';
 import { PointList } from './point-list';
 import { ShowcaseSection } from './section';
 import { TrustTiles } from './trust-tiles';
+import { WorkFilms } from './work-films';
 import { WorkSteps } from './work-steps';
 
 /** A service's chapters and hero, from its copy and its page design. */
@@ -80,6 +81,16 @@ export function buildShowcase(slug: ShowcaseSlug, c: ShowcaseConfig): Showcase {
         <TrustTiles own={c.trust} />
       </ShowcaseSection>
     ),
+    work: c.work ? (
+      <ShowcaseSection
+        id="work"
+        label="Our work"
+        title={c.work.title}
+        lead={c.work.lead}
+      >
+        <WorkFilms films={c.work.films} />
+      </ShowcaseSection>
+    ) : null,
   };
 
   return {

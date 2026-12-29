@@ -1,5 +1,9 @@
 import type { ShowcaseConfig } from '../config';
 
+/** The public R2 bucket. A new film goes here under a new name: it is cached for a year. */
+const FILMS =
+  'https://pub-3d01d4bb7da543bc8632b3193a3c7321.r2.dev/company/videos/work';
+
 export const socialMediaMarketing: ShowcaseConfig = {
   chip: 'Facebook · Instagram · TikTok · LinkedIn',
   checks: ['Registered in Nepal', 'Scope in writing', 'Honest numbers'],
@@ -75,6 +79,33 @@ export const socialMediaMarketing: ShowcaseConfig = {
       'A plan for the month, posted on the day',
       'Comments and messages answered',
       'A monthly report in plain words',
+    ],
+  },
+  work: {
+    title: 'Ads we have made',
+    lead: 'One for our own company, one for our app HostelPalika, and one for a hostel in Kathmandu. Tap a video to play it with sound.',
+    films: [
+      {
+        name: 'Softmato',
+        kind: 'Company ad',
+        length: '0:41',
+        src: `${FILMS}/softmato-ad-092a94a6.mp4`,
+        poster: '/services/work/softmato-ad.webp',
+      },
+      {
+        name: 'HostelPalika',
+        kind: 'App ad',
+        length: '0:51',
+        src: `${FILMS}/hostelpalika-ad-419fa3cc.mp4`,
+        poster: '/services/work/hostelpalika-ad.webp',
+      },
+      {
+        name: "Eakata Girls' Hostel",
+        kind: 'Hostel ad',
+        length: '0:56',
+        src: `${FILMS}/eakata-girls-hostel-a4e5866d.mp4`,
+        poster: '/services/work/eakata-girls-hostel.webp',
+      },
     ],
   },
   trust: {
